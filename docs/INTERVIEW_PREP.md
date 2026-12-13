@@ -398,11 +398,117 @@ request, so one small client works for all of them and switching provider is a c
 
 ---
 
-## Upcoming phases: questions to answer once implemented
+## Phase 5: Custom NLP intent classifier
 
-**Phase 5 (NLP):** TF-IDF + Logistic Regression vs LinearSVC; self-attention, Q/K/V,
-multi-head attention; BERT vs DistilBERT vs GPT; fine-tuning loop (tokenizer, attention
-masks, cross-entropy, AdamW, scheduler, early stopping); leakage prevention; macro-F1.
+### Concepts in plain language
+
+**Intent classification.** Deciding what kind of message this is (a policy question, an IT
+problem, a request to do something, an emergency, a greeting, something off-topic) so it
+goes to the right handler. It is a routing decision, not an answer.
+
+**TF-IDF.** Turn text into a long sparse vector: one dimension per word or character
+n-gram, weighted by how often it appears here (TF) and down-weighted if it appears in every
+message (IDF). Character n-grams (2–5 letters) make it tolerant of typos like "pasword".
+
+**Logistic regression vs linear SVM.** Both draw straight-line (hyperplane) boundaries in
+that vector space. LR is trained to output probabilities (log loss). An SVM maximises the
+margin between classes and outputs only scores, so we wrapped it in Platt (sigmoid) scaling
+to get probabilities. On this data they were close (dev macro-F1 0.719 vs 0.709).
+
+**Sentence embeddings as features.** Run each message through the frozen MiniLM encoder
+(384 numbers that capture meaning), then train LR on those. "My laptop won't boot" and
+"PC is dead" land close together even with no shared words, which TF-IDF cannot do. This was
+our best dev model (0.823) and trains in 13 s.
+
+**Self-attention, Q/K/V.** Each token makes a query ("what am I looking for?"), a key ("what
+do I contain?") and a value ("what I pass on"). A token's new representation is the
+average of all values, weighted by softmax(query · key / √d). That is how "it" in "reset it"
+can pull in meaning from "password" earlier in the sentence. Multi-head attention runs several
+of these in parallel so different heads can track different relations.
+
+**BERT vs DistilBERT vs GPT.** BERT is an encoder: it reads the whole sentence in both
+directions, which suits classification. DistilBERT is BERT compressed by knowledge
+distillation (6 layers instead of 12, about 40% smaller and 60% faster, keeping most of the
+accuracy). GPT-style models are decoders that predict the next token left to right. They are
+built for generation and are too large and slow to be a 15 ms router.
+
+**Fine-tuning loop.** Tokenise with padding and an attention mask (so padding is ignored).
+Put a linear layer on the [CLS] representation and apply cross-entropy loss against the label.
+Use AdamW (Adam with decoupled weight decay), a learning rate that warms up and then decays
+linearly, and clip gradients at 1.0. After each epoch, evaluate dev macro-F1, keep the best
+checkpoint, and stop after 2 epochs with no gain (early stopping).
+
+**Data leakage.** If paraphrases of the same sentence end up in both train and test, the
+test only measures memory. We split by **paraphrase group**, augment only train, and
+report exact and near duplicates (Jaccard on content words) between splits.
+
+**Macro-F1.** F1 per class, then a plain average, so the 9 escalation items count as much as the
+15 knowledge questions. Accuracy would hide a model that never predicts escalation.
+
+**Calibration and ECE.** A model is calibrated if, among the answers it gives with 80%
+confidence, about 80% are right. ECE is the average gap between confidence and accuracy,
+taken over confidence bins. DistilBERT had low ECE on dev but was still over-confident on its
+errors: every dev item, including all 13 mistakes, had max probability ≥ 0.5.
+
+**Confidence routing.** Act on a prediction only when confidence is high enough. Otherwise fall
+back to the safe default (RAG). The thresholds are asymmetric because the errors cost different
+amounts: a wrong "decline" leaves the user with nothing, so short-circuits need 0.6; a missed
+emergency is serious, so a low 0.15 probability of escalation is enough to add a notice.
+
+### Questions and answers
+
+1. **Why build your own classifier instead of asking the LLM to classify?**
+   It costs 6.5 ms on CPU instead of an LLM call (hundreds of ms and a token bill on every
+   message), it is deterministic, it works without a key, and its probabilities can be
+   thresholded. It also lets smalltalk and off-topic messages skip retrieval and the LLM entirely.
+
+2. **Which model did you deploy and why not the fine-tuned transformer?**
+   MiniLM + LR. It tied DistilBERT on dev (0.823 vs 0.810, about one item), is 2× faster,
+   trains 19× faster and reuses the encoder we already load. DistilBERT was over-confident,
+   so a threshold could never route its errors to the fallback.
+
+3. **But DistilBERT scored higher on test. Did you make the wrong choice?**
+   On test, yes, it was better (0.889 vs 0.812). On the harder challenge set and the real
+   retrieval questions it was worse, and it wrongly declined 6 genuine company questions. I
+   did not switch after seeing test, because then test would no longer be an unbiased estimate.
+   The right next step is a fresh split or cross-validation to compare them again.
+
+4. **How did you prevent leakage?**
+   Split by paraphrase group, augment only train, assert zero group overlap in the build script,
+   and report exact and near duplicates per split. The external set has 1 exact and 4 near
+   duplicates of training seeds, and that is disclosed.
+
+5. **Why macro-F1 and not accuracy?**
+   The classes are imbalanced and the small classes (escalation) matter most. Macro-F1 weights
+   every class equally.
+
+6. **How do you handle low confidence?**
+   Below 0.5 the message goes to RAG, which can answer from documents or abstain. On dev that
+   still routed 78% of messages by intent, with 88.5% accuracy on those.
+
+7. **What is the weakest part?**
+   Escalation. About 1 in 10 escalations get no notice (for example "my manager asked me to
+   change the test report"). In production I would put a keyword safety net for self-harm and
+   physical danger in front of the model, because 144 training examples cannot cover every
+   phrasing.
+
+8. **What does attention compute?**
+   softmax(QKᵀ/√d)·V. Every token scores every other token, the scores become weights, and the
+   output is a weighted mix of value vectors. The √d keeps the dot products from growing with
+   dimension and saturating the softmax.
+
+9. **Why warm-up and weight decay?**
+   Warm-up avoids large, destructive updates while the new classification head is still random.
+   Weight decay keeps weights small, which reduces overfitting on a 1,170-example training set.
+
+10. **How would you get real training data?**
+    Log routed messages with consent, sample low-confidence and disagreed cases for human
+    labelling (active learning), keep a frozen test set from real traffic, and retrain on a
+    schedule with the same leakage checks.
+
+---
+
+## Upcoming phases: questions to answer once implemented
 
 **Phase 6–8 (agents, MCP, security):** Agent vs chatbot; why LangGraph; state; loops and
 step limits; tool failures; MCP host/client/server, tools/resources/prompts, MCP vs function

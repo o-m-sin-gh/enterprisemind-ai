@@ -76,17 +76,38 @@ hybrid + rerank, top 5, prompt `rag-v3`, temperature 0, score gate −7.5.
 The lexical key-fact heuristic (dev 0.48) is reported in the JSON but is not trusted: the manual
 review found it both over- and under-credits answers.
 
+## Intent classifier (Phase 5)
+
+Dataset v1: 546 synthetic seed utterances in 182 paraphrase groups, 7 intents; train 1,170
+(with train-only augmentation), dev 78, test 78, challenge 70, external 60 (the Phase 2
+retrieval questions). Model and thresholds were chosen on dev; test, challenge and external
+were run once.
+
+| Model | Dev macro-F1 | Test acc / macro-F1 | Challenge acc / macro-F1 | External acc / macro-F1 | Per-query latency (CPU) |
+|---|---|---|---|---|---|
+| TF-IDF + LR | 0.719 | 0.705 / 0.714 | 0.714 / 0.713 | 0.667 / 0.391 | 1.5 ms |
+| TF-IDF + LinearSVC (calibrated) | 0.709 | 0.667 / 0.673 | 0.686 / 0.690 | 0.683 / 0.530 | 3.9 ms |
+| **MiniLM + LR (deployed)** | **0.823** | 0.808 / 0.812 | 0.829 / 0.824 | 0.783 / 0.757 | 6.5 ms |
+| DistilBERT fine-tuned | 0.810 | 0.885 / 0.889 | 0.800 / 0.803 | 0.850 / 0.647 | 14.5 ms |
+
+Routing safety for the deployed model (thresholds 0.5 / 0.6 short-circuit / 0.15 escalation
+floor): escalations flagged test 8/9, challenge 9/10, external 1/1; wrong short-circuits
+1 / 0 / 0. DistilBERT had 0 / 2 / 6 wrong short-circuits. External macro-F1 covers only three
+classes (one of them a single item), so it is unstable. Sources: `reports/intent/dev_comparison.md`,
+`reports/intent/final_evaluation.md`, docs/PHASE5_REPORT.md.
+
 ## Tests
 
 | Suite | Result | Command |
 |---|---|---|
-| Unit + API (SQLite, hashing encoder, fake reranker, fake LLM) | 125 passed, 8 skipped | `pytest` |
-| Including PostgreSQL + pgvector integration and real-model tests | 133 passed | `pytest` with `TEST_DATABASE_URL` and `EM_RUN_MODEL_TESTS=1` |
+| Unit + API (SQLite, hashing encoder, fake reranker, fake LLM, fake intent model) | 141 passed, 8 skipped (Phase 5) | `pytest` |
+| Including PostgreSQL + pgvector integration and real-model tests | 133 passed (Phase 4; not re-run in Phase 5) | `pytest` with `TEST_DATABASE_URL` and `EM_RUN_MODEL_TESTS=1` |
 | Lint / format | clean | `ruff check .`, `ruff format --check .` |
 | Docker Compose stack (Phase 1) | `/health` ok, `/ready` reports database ok, schema ok, pgvector 1.0.0 | `docker compose up -d --build` |
 | Docker Compose stack (Phase 2) | API image built with `PRELOAD_MODEL=false`; container healthy; `/ready` ok; `POST /api/v1/search/semantic` returned ranked hits (warm query 54.6 ms total; first query 11.3 s incl. model load). The default `PRELOAD_MODEL=true` build failed in the sandbox while downloading model weights (network); not verified elsewhere | `docker compose build --build-arg PRELOAD_MODEL=false api` then `docker compose up -d` |
 | Docker Compose stack (Phase 3) | Rebuilt image (`PRELOAD_MODEL=false`, both models copied into the cache volume); migration 0003 applied (`alembic current` = 0003); `/api/v1/search`, `/keyword` and `/hybrid` returned the P1 service-level section first. Warm hybrid + rerank query 206 ms; the first query took 50.3 s (both models loading cold) | same as Phase 2 |
 | Docker Compose stack (Phase 4) | Image rebuilt; `/ready` ok; `POST /api/v1/ask` without a key returns 503 `llm_unavailable` with a clear message. The first rebuild crashed at startup because `httpx` was only a dev dependency; fixed by adding it to the runtime requirements. No answer was generated in the container (no key) | same as Phase 2 |
+| Docker Compose stack (Phase 5) | Image rebuilt; host-trained `minilm_lr` mounted read-only; `/ready` ok. `POST /api/v1/intent` returned `it_action` 0.47 (low confidence → RAG, escalation flag) for an MFA-reset message; first call 52.8 s (encoder loading cold), warm call 22.6 ms classify time. `/ask` answered "hi there!" with the smalltalk reply (no retrieval) and declined "write me a poem about cats" (out_of_scope 0.91); a policy question went to RAG and returned 503 `llm_unavailable` (no key) | same as Phase 2 |
 
 CI (`.github/workflows/ci.yml`) is defined but has not run yet, because the repository has
 not been pushed to GitHub.
@@ -94,6 +115,6 @@ not been pushed to GitHub.
 ## Not measured yet (later phases)
 
 Groq/OpenAI answer quality and latency · automated
-faithfulness (LLM judge) · intent dataset size, accuracy and macro-F1 · functional
+faithfulness (LLM judge) · intent accuracy on real user messages · functional
 agents · MCP tools · agent task completion · unauthorized-access test results ·
 end-to-end response latency.

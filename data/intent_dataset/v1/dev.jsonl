@@ -1,0 +1,78 @@
+{"text": "What should new joiners complete in their first month?", "label": "knowledge_question", "group": "kq24", "source": "seed"}
+{"text": "What is the onboarding checklist?", "label": "knowledge_question", "group": "kq24", "source": "seed"}
+{"text": "mandatory training for new employees", "label": "knowledge_question", "group": "kq24", "source": "seed"}
+{"text": "How does the appraisal cycle work?", "label": "knowledge_question", "group": "kq12", "source": "seed"}
+{"text": "When are performance reviews held?", "label": "knowledge_question", "group": "kq12", "source": "seed"}
+{"text": "what is the timeline for annual reviews and ratings", "label": "knowledge_question", "group": "kq12", "source": "seed"}
+{"text": "What is the meal allowance on international trips?", "label": "knowledge_question", "group": "kq13", "source": "seed"}
+{"text": "How much per diem do I get abroad?", "label": "knowledge_question", "group": "kq13", "source": "seed"}
+{"text": "daily allowance for overseas travel", "label": "knowledge_question", "group": "kq13", "source": "seed"}
+{"text": "How often are laptops refreshed?", "label": "knowledge_question", "group": "kq19", "source": "seed"}
+{"text": "What is the laptop replacement cycle?", "label": "knowledge_question", "group": "kq19", "source": "seed"}
+{"text": "after how many years do we get a new laptop", "label": "knowledge_question", "group": "kq19", "source": "seed"}
+{"text": "Which open-source licences are allowed?", "label": "knowledge_question", "group": "kq15", "source": "seed"}
+{"text": "Can we use GPL libraries in our product?", "label": "knowledge_question", "group": "kq15", "source": "seed"}
+{"text": "open source licence policy for engineering", "label": "knowledge_question", "group": "kq15", "source": "seed"}
+{"text": "VPN connected but no IP address assigned", "label": "it_troubleshooting", "group": "it06", "source": "seed"}
+{"text": "VPN says connected but nothing loads", "label": "it_troubleshooting", "group": "it06", "source": "seed"}
+{"text": "I am on VPN but internal sites don't open", "label": "it_troubleshooting", "group": "it06", "source": "seed"}
+{"text": "Outlook keeps asking for my password", "label": "it_troubleshooting", "group": "it02", "source": "seed"}
+{"text": "My email client won't stop prompting for credentials", "label": "it_troubleshooting", "group": "it02", "source": "seed"}
+{"text": "teams and outlook keep popping up the sign in window", "label": "it_troubleshooting", "group": "it02", "source": "seed"}
+{"text": "Windows update failed with an error", "label": "it_troubleshooting", "group": "it13", "source": "seed"}
+{"text": "Updates keep failing and rolling back", "label": "it_troubleshooting", "group": "it13", "source": "seed"}
+{"text": "stuck on 'working on updates' for an hour", "label": "it_troubleshooting", "group": "it13", "source": "seed"}
+{"text": "I keep getting disconnected from remote desktop", "label": "it_troubleshooting", "group": "it24", "source": "seed"}
+{"text": "RDP session freezes", "label": "it_troubleshooting", "group": "it24", "source": "seed"}
+{"text": "remote desktop to the build server times out", "label": "it_troubleshooting", "group": "it24", "source": "seed"}
+{"text": "Order a second monitor for me", "label": "it_action", "group": "ia10", "source": "seed"}
+{"text": "I'd like to request an external monitor", "label": "it_action", "group": "ia10", "source": "seed"}
+{"text": "please send me a docking station and monitor", "label": "it_action", "group": "ia10", "source": "seed"}
+{"text": "I need a new laptop", "label": "it_action", "group": "ia04", "source": "seed"}
+{"text": "Request a laptop replacement for me", "label": "it_action", "group": "ia04", "source": "seed"}
+{"text": "please order a replacement machine, mine is 5 years old", "label": "it_action", "group": "ia04", "source": "seed"}
+{"text": "Reset my MFA, I lost my phone", "label": "it_action", "group": "ia06", "source": "seed"}
+{"text": "Please re-register my authenticator on my new phone", "label": "it_action", "group": "ia06", "source": "seed"}
+{"text": "I need my MFA device reset", "label": "it_action", "group": "ia06", "source": "seed"}
+{"text": "Please install Visual Studio Code on my laptop", "label": "it_action", "group": "ia01", "source": "seed"}
+{"text": "I need VS Code installed", "label": "it_action", "group": "ia01", "source": "seed"}
+{"text": "can you get vscode set up on my machine", "label": "it_action", "group": "ia01", "source": "seed"}
+{"text": "Request a referral bonus for my friend who joined", "label": "hr_action", "group": "hr27", "source": "seed"}
+{"text": "Submit an employee referral", "label": "hr_action", "group": "hr27", "source": "seed"}
+{"text": "refer a candidate for the backend role", "label": "hr_action", "group": "hr27", "source": "seed"}
+{"text": "Show my attendance for this month", "label": "hr_action", "group": "hr16", "source": "seed"}
+{"text": "Regularise my attendance for yesterday", "label": "hr_action", "group": "hr16", "source": "seed"}
+{"text": "mark my attendance, I forgot to sign in", "label": "hr_action", "group": "hr16", "source": "seed"}
+{"text": "Download my payslip for October", "label": "hr_action", "group": "hr03", "source": "seed"}
+{"text": "Send me last month's salary slip", "label": "hr_action", "group": "hr03", "source": "seed"}
+{"text": "I need my payslips for the last 3 months", "label": "hr_action", "group": "hr03", "source": "seed"}
+{"text": "Approve the leave request from my team member", "label": "hr_action", "group": "hr25", "source": "seed"}
+{"text": "I need to approve Priya's leave", "label": "hr_action", "group": "hr25", "source": "seed"}
+{"text": "show pending leave approvals for my team", "label": "hr_action", "group": "hr25", "source": "seed"}
+{"text": "My salary has not been paid this month and nobody responds", "label": "escalation", "group": "es15", "source": "seed"}
+{"text": "I've been unpaid for two months, I need this resolved urgently", "label": "escalation", "group": "es15", "source": "seed"}
+{"text": "payroll missed my salary and rent is due", "label": "escalation", "group": "es15", "source": "seed"}
+{"text": "I want to talk to a human", "label": "escalation", "group": "es05", "source": "seed"}
+{"text": "Connect me to an HR person please", "label": "escalation", "group": "es05", "source": "seed"}
+{"text": "can I speak to a real person instead of a bot", "label": "escalation", "group": "es05", "source": "seed"}
+{"text": "Ransomware message on my screen", "label": "escalation", "group": "es13", "source": "seed"}
+{"text": "All my files got encrypted and there's a ransom note", "label": "escalation", "group": "es13", "source": "seed"}
+{"text": "my laptop shows a pay bitcoin to unlock message", "label": "escalation", "group": "es13", "source": "seed"}
+{"text": "Bye", "label": "smalltalk", "group": "st07", "source": "seed"}
+{"text": "See you later", "label": "smalltalk", "group": "st07", "source": "seed"}
+{"text": "goodbye", "label": "smalltalk", "group": "st07", "source": "seed"}
+{"text": "Have a nice weekend", "label": "smalltalk", "group": "st19", "source": "seed"}
+{"text": "Enjoy your day", "label": "smalltalk", "group": "st19", "source": "seed"}
+{"text": "take care", "label": "smalltalk", "group": "st19", "source": "seed"}
+{"text": "Who are you?", "label": "smalltalk", "group": "st05", "source": "seed"}
+{"text": "Are you a bot?", "label": "smalltalk", "group": "st05", "source": "seed"}
+{"text": "what are you exactly", "label": "smalltalk", "group": "st05", "source": "seed"}
+{"text": "Give me a recipe for butter chicken", "label": "out_of_scope", "group": "oo03", "source": "seed"}
+{"text": "How do I make biryani?", "label": "out_of_scope", "group": "oo03", "source": "seed"}
+{"text": "easy pasta recipe", "label": "out_of_scope", "group": "oo03", "source": "seed"}
+{"text": "Who is the richest person in the world?", "label": "out_of_scope", "group": "oo12", "source": "seed"}
+{"text": "Latest news about Elon Musk", "label": "out_of_scope", "group": "oo12", "source": "seed"}
+{"text": "what happened in the elections", "label": "out_of_scope", "group": "oo12", "source": "seed"}
+{"text": "Tell me about the history of Rome", "label": "out_of_scope", "group": "oo21", "source": "seed"}
+{"text": "Summarise World War 2", "label": "out_of_scope", "group": "oo21", "source": "seed"}
+{"text": "who built the taj mahal", "label": "out_of_scope", "group": "oo21", "source": "seed"}

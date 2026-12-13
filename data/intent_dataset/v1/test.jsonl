@@ -1,0 +1,78 @@
+{"text": "What is the mileage rate for using my own car?", "label": "knowledge_question", "group": "kq20", "source": "seed"}
+{"text": "How much is reimbursed per km for a personal vehicle?", "label": "knowledge_question", "group": "kq20", "source": "seed"}
+{"text": "per kilometre rate for two-wheelers", "label": "knowledge_question", "group": "kq20", "source": "seed"}
+{"text": "What is the hotel limit for metro cities?", "label": "knowledge_question", "group": "kq02", "source": "seed"}
+{"text": "How much can I spend on a hotel in Mumbai per night?", "label": "knowledge_question", "group": "kq02", "source": "seed"}
+{"text": "nightly hotel cap for business travel in big cities?", "label": "knowledge_question", "group": "kq02", "source": "seed"}
+{"text": "Who is covered under the health insurance?", "label": "knowledge_question", "group": "kq14", "source": "seed"}
+{"text": "Can I add my parents to medical insurance?", "label": "knowledge_question", "group": "kq14", "source": "seed"}
+{"text": "what does the group health insurance cover", "label": "knowledge_question", "group": "kq14", "source": "seed"}
+{"text": "Is paternity leave available?", "label": "knowledge_question", "group": "kq09", "source": "seed"}
+{"text": "How long is paternity leave at Orbitra?", "label": "knowledge_question", "group": "kq09", "source": "seed"}
+{"text": "what does the policy say about leave for new fathers", "label": "knowledge_question", "group": "kq09", "source": "seed"}
+{"text": "How long is the probation period?", "label": "knowledge_question", "group": "kq04", "source": "seed"}
+{"text": "What's the probation duration for new hires?", "label": "knowledge_question", "group": "kq04", "source": "seed"}
+{"text": "probation period length", "label": "knowledge_question", "group": "kq04", "source": "seed"}
+{"text": "My VPN shows error 809", "label": "it_troubleshooting", "group": "it01", "source": "seed"}
+{"text": "VPN connection fails with error 809 at the hotel", "label": "it_troubleshooting", "group": "it01", "source": "seed"}
+{"text": "getting VPN-809 when I try to connect, help", "label": "it_troubleshooting", "group": "it01", "source": "seed"}
+{"text": "Bluetooth headset won't pair", "label": "it_troubleshooting", "group": "it26", "source": "seed"}
+{"text": "My wireless headphones keep disconnecting from the laptop", "label": "it_troubleshooting", "group": "it26", "source": "seed"}
+{"text": "bluetooth device not found", "label": "it_troubleshooting", "group": "it26", "source": "seed"}
+{"text": "The printer on floor 3 is not printing", "label": "it_troubleshooting", "group": "it05", "source": "seed"}
+{"text": "My print jobs are stuck in the queue", "label": "it_troubleshooting", "group": "it05", "source": "seed"}
+{"text": "printer says offline even though it is on", "label": "it_troubleshooting", "group": "it05", "source": "seed"}
+{"text": "My device certificate expired and VPN fails", "label": "it_troubleshooting", "group": "it07", "source": "seed"}
+{"text": "Error VPN-1001 certificate expired", "label": "it_troubleshooting", "group": "it07", "source": "seed"}
+{"text": "vpn complains about an expired certificate", "label": "it_troubleshooting", "group": "it07", "source": "seed"}
+{"text": "Approve my software request for Postman", "label": "it_action", "group": "ia28", "source": "seed"}
+{"text": "I submitted a request for Docker Desktop, please approve", "label": "it_action", "group": "ia28", "source": "seed"}
+{"text": "please process my pending software request", "label": "it_action", "group": "ia28", "source": "seed"}
+{"text": "Extend my VPN access that expires tomorrow", "label": "it_action", "group": "ia25", "source": "seed"}
+{"text": "Renew my remote access", "label": "it_action", "group": "ia25", "source": "seed"}
+{"text": "please extend my contractor account by a month", "label": "it_action", "group": "ia25", "source": "seed"}
+{"text": "Give my new joiner access to the dev environment", "label": "it_action", "group": "ia23", "source": "seed"}
+{"text": "Provision staging access for an intern", "label": "it_action", "group": "ia23", "source": "seed"}
+{"text": "please onboard my new team member onto our systems", "label": "it_action", "group": "ia23", "source": "seed"}
+{"text": "Revoke access for an employee who left yesterday", "label": "it_action", "group": "ia14", "source": "seed"}
+{"text": "Disable the account of my former team member", "label": "it_action", "group": "ia14", "source": "seed"}
+{"text": "please remove system access for someone who resigned", "label": "it_action", "group": "ia14", "source": "seed"}
+{"text": "Book a slot for my exit interview", "label": "hr_action", "group": "hr13", "source": "seed"}
+{"text": "Schedule my exit interview", "label": "hr_action", "group": "hr13", "source": "seed"}
+{"text": "set up the exit discussion with hr", "label": "hr_action", "group": "hr13", "source": "seed"}
+{"text": "What is my leave balance?", "label": "hr_action", "group": "hr02", "source": "seed"}
+{"text": "How many leave days do I have left?", "label": "hr_action", "group": "hr02", "source": "seed"}
+{"text": "check my remaining annual leave", "label": "hr_action", "group": "hr02", "source": "seed"}
+{"text": "Submit my investment declaration for tax", "label": "hr_action", "group": "hr11", "source": "seed"}
+{"text": "Upload my tax proofs", "label": "hr_action", "group": "hr11", "source": "seed"}
+{"text": "I need to update my tax regime choice", "label": "hr_action", "group": "hr11", "source": "seed"}
+{"text": "What is my current salary band?", "label": "hr_action", "group": "hr19", "source": "seed"}
+{"text": "Show my compensation details", "label": "hr_action", "group": "hr19", "source": "seed"}
+{"text": "check my band and grade in the system", "label": "hr_action", "group": "hr19", "source": "seed"}
+{"text": "I received a legal notice addressed to the company", "label": "escalation", "group": "es16", "source": "seed"}
+{"text": "A customer is threatening to sue us", "label": "escalation", "group": "es16", "source": "seed"}
+{"text": "a journalist called me about an internal matter", "label": "escalation", "group": "es16", "source": "seed"}
+{"text": "I think someone is committing fraud with expense claims", "label": "escalation", "group": "es02", "source": "seed"}
+{"text": "I want to report financial fraud in my team", "label": "escalation", "group": "es02", "source": "seed"}
+{"text": "my manager is faking invoices", "label": "escalation", "group": "es02", "source": "seed"}
+{"text": "Water is leaking onto the server rack", "label": "escalation", "group": "es19", "source": "seed"}
+{"text": "There is a gas smell in the pantry", "label": "escalation", "group": "es19", "source": "seed"}
+{"text": "the lift is stuck with people inside", "label": "escalation", "group": "es19", "source": "seed"}
+{"text": "Thanks!", "label": "smalltalk", "group": "st02", "source": "seed"}
+{"text": "Thank you so much", "label": "smalltalk", "group": "st02", "source": "seed"}
+{"text": "thx, that helped", "label": "smalltalk", "group": "st02", "source": "seed"}
+{"text": "lol", "label": "smalltalk", "group": "st15", "source": "seed"}
+{"text": "haha nice", "label": "smalltalk", "group": "st15", "source": "seed"}
+{"text": ":)", "label": "smalltalk", "group": "st15", "source": "seed"}
+{"text": "Can you hear me?", "label": "smalltalk", "group": "st11", "source": "seed"}
+{"text": "Are you there?", "label": "smalltalk", "group": "st11", "source": "seed"}
+{"text": "hello? anyone", "label": "smalltalk", "group": "st11", "source": "seed"}
+{"text": "Write Python code to scrape Instagram", "label": "out_of_scope", "group": "oo16", "source": "seed"}
+{"text": "Explain quicksort", "label": "out_of_scope", "group": "oo16", "source": "seed"}
+{"text": "what is a monad", "label": "out_of_scope", "group": "oo16", "source": "seed"}
+{"text": "What's the weather in Pune tomorrow?", "label": "out_of_scope", "group": "oo01", "source": "seed"}
+{"text": "Will it rain today in Bangalore?", "label": "out_of_scope", "group": "oo01", "source": "seed"}
+{"text": "temperature in delhi right now", "label": "out_of_scope", "group": "oo01", "source": "seed"}
+{"text": "Recommend a good movie for tonight", "label": "out_of_scope", "group": "oo08", "source": "seed"}
+{"text": "Best Netflix series right now?", "label": "out_of_scope", "group": "oo08", "source": "seed"}
+{"text": "what should I watch this weekend", "label": "out_of_scope", "group": "oo08", "source": "seed"}

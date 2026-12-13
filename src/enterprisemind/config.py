@@ -78,6 +78,13 @@ class Settings(BaseSettings):
     # Chosen on dev (reports/rag/rag_dev_qwen1.5b_v3.md, D-026); None disables the gate.
     rag_min_rerank_score: float | None = -7.5
     rag_require_citations: bool = True
+    # Intent classification (Phase 5). Train with scripts/train_intent.py; artifacts are not
+    # committed. If the directory is missing, intent routing is simply switched off.
+    intent_model_dir: Path = PROJECT_ROOT / "artifacts" / "intent" / "minilm_lr"
+    intent_threshold: float = Field(default=0.5, ge=0, le=1)
+    intent_shortcircuit_threshold: float = Field(default=0.6, ge=0, le=1)
+    intent_escalation_floor: float = Field(default=0.15, ge=0, le=1)
+    intent_routing: bool = True
 
     @property
     def max_upload_bytes(self) -> int:

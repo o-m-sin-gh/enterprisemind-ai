@@ -248,3 +248,40 @@ Format: context → decision → consequences. Newest last.
 - **Why:** A judge needs a second (stronger) model and its own validation; the manual review
   showed the lexical heuristic both misses paraphrases and gives false credit (D11 contains the
   right words but draws the wrong conclusion), so it is reported next to the manual verdicts.
+
+## D-028 Seven intents and a group-split synthetic dataset (Phase 5)
+
+- **Decision:** Labels `knowledge_question`, `it_troubleshooting`, `it_action`, `hr_action`,
+  `escalation`, `smalltalk`, `out_of_scope`, chosen to match the handlers that exist or are
+  planned (RAG, IT/HR agents in Phase 6, a human). 546 hand-written seed utterances in 182
+  paraphrase groups; splits are made **by group** (70/15/15, stratified), augmentation
+  (casing, polite prefix/suffix, one typo) only on train. Two extra test sets: a 70-item
+  challenge set written later to be harder, and the 60 Phase 2 retrieval questions as an
+  external set.
+- **Why:** Splitting by sentence would put paraphrases of a test item in train and inflate
+  scores. The build script asserts zero group overlap and reports exact/near duplicates
+  (external set: 1 exact, 4 near duplicates of training seeds, disclosed).
+- **Caveat:** All utterances were written by one author, so even the challenge set shares
+  their style. Real user messages will be messier; expect lower scores in production.
+
+## D-029 Deployed intent model: MiniLM embeddings + logistic regression (Phase 5)
+
+- **Decision:** Use `minilm_lr`, chosen on dev before any test split was run.
+- **Evidence (dev, 78 items):** macro-F1 tfidf_lr 0.719, tfidf_svc 0.709, **minilm_lr 0.823**,
+  distilbert (fine-tuned, 4 epochs to best) 0.810. Latency per query 6.5 ms vs 14.5 ms,
+  training 13 s vs 248 s on CPU, and it reuses the embedding model the API already loads.
+- **Why not DistilBERT:** No measurable gain on dev (one item ≈ 0.013 macro-F1) for 66M extra
+  parameters, slower inference, and over-confidence (its max probability was ≥ 0.5 on every dev
+  item, including all 13 errors), which makes confidence routing useless.
+
+## D-030 Confidence routing with asymmetric thresholds (Phase 5)
+
+- **Decision:** confidence < 0.5 → fall back to RAG; smalltalk/out-of-scope may skip
+  retrieval only at ≥ 0.6; if p(escalation) ≥ 0.15 the reply carries an escalation notice even
+  when another label wins. Only smalltalk and out-of-scope short-circuit; every other intent
+  still goes through RAG (agents are Phase 6), with a notice.
+- **Why:** Errors have different costs. A wrong short-circuit leaves the user with nothing;
+  a missed escalation is serious; a false escalation notice costs one extra sentence.
+- **Evidence (dev):** at 0.5, 78% of messages are routed by intent with 88.5% accuracy;
+  short-circuit at 0.6 kept 15/18 correct with 0 wrong; escalation floor 0.15 flagged 7/9
+  escalations with 7/69 false notices. Escalation was the weakest class (dev F1 0.47).

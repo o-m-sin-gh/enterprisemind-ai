@@ -6,8 +6,8 @@
 | 2 Semantic retrieval | **Complete** (2026-12-13) | See PHASE2_REPORT.md |
 | 3 Hybrid retrieval and reranking | **Complete** (2026-12-13) | See PHASE3_REPORT.md |
 | 4 RAG | **Complete** (2026-12-13) | See PHASE4_REPORT.md; Groq path not yet measured (no key in sandbox) |
-| 5 Custom NLP models | Next | Intent classifier |
-| 6 Agentic AI | Not started | |
+| 5 Custom NLP models | **Complete** (2026-12-13) | See PHASE5_REPORT.md; synthetic data only |
+| 6 Agentic AI | Next | LangGraph IT/HR agents behind the intent router |
 | 7 MCP and enterprise tools | Not started | |
 | 8 Security and approvals | Not started | |
 | 9 Frontend | Not started | |
@@ -71,3 +71,18 @@
   versions on dev, gate chosen on dev, held-out once, manual review of every answer, and an
   indirect prompt-injection probe.
 - 133 tests passing (125 default + 3 PostgreSQL + 5 real-model).
+
+### 2026-12-13: Phase 5
+
+- Built intent dataset v1: 7 intents, 546 seeds in 182 paraphrase groups, group-level split,
+  train-only augmentation, plus a 70-item challenge set and the 60 retrieval questions as an
+  external set.
+- Trained TF-IDF + LR, TF-IDF + calibrated LinearSVC, MiniLM + LR and a fine-tuned DistilBERT;
+  chose MiniLM + LR and the routing thresholds on dev (D-029, D-030), then ran test, challenge
+  and external once. Deployed model test macro-F1 0.812; DistilBERT was higher on test (0.889)
+  but worse on challenge/external and short-circuited real questions. Reported as measured.
+- Added `/api/v1/intent` and intent routing in `/api/v1/ask` (smalltalk and out-of-scope skip
+  retrieval; escalation notice; fallback to RAG below 0.5 confidence).
+- 141 tests passing by default (16 new), 8 skipped (PostgreSQL / real-model suites, not
+  re-run this phase).
+- Open: escalation keyword safety net; re-compare MiniLM vs DistilBERT on a fresh split.

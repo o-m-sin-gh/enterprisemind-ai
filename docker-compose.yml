@@ -37,11 +37,15 @@ services:
       EM_LLM_MODEL: ${EM_LLM_MODEL:-}
       EM_LLM_API_KEY: ${EM_LLM_API_KEY:-}
       EM_LLM_BASE_URL: ${EM_LLM_BASE_URL:-}
+      # Intent routing (Phase 5). The model is trained on the host and mounted read-only.
+      EM_INTENT_ROUTING: ${EM_INTENT_ROUTING:-true}
+      EM_INTENT_THRESHOLD: ${EM_INTENT_THRESHOLD:-0.5}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
       - docstore:/app/storage/documents
       - hfcache:/home/appuser/.cache/huggingface
+      - ./artifacts/intent:/app/artifacts/intent:ro
     depends_on:
       db:
         condition: service_healthy

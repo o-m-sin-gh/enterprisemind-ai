@@ -26,6 +26,8 @@ def settings(tmp_path: Path) -> Settings:
         log_json=False,
         log_level="WARNING",
         ingestion_config_path=PROJECT_ROOT / "configs" / "ingestion.yaml",
+        intent_model_dir=tmp_path / "no-intent-model",
+        llm_provider="none",
     )
 
 

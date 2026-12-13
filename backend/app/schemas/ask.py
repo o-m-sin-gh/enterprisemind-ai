@@ -24,6 +24,21 @@ class CitationOut(BaseModel):
     snippet: str
 
 
+class IntentIn(BaseModel):
+    text: str = Field(min_length=1, max_length=1000)
+
+
+class IntentOut(BaseModel):
+    label: str
+    confidence: float
+    route: str = Field(description="rag | it_agent | hr_agent | human | smalltalk | decline")
+    low_confidence: bool
+    escalation_flag: bool
+    probabilities: dict[str, float]
+    model: str
+    latency_ms: float
+
+
 class AskOut(BaseModel):
     question: str
     answer: str
@@ -37,3 +52,5 @@ class AskOut(BaseModel):
     llm: dict
     timings_ms: dict
     prompt_version: str
+    intent: IntentOut | None = None
+    notice: str | None = Field(None, description="Escalation or action guidance, if any")

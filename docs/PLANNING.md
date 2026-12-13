@@ -191,7 +191,7 @@ enterprisemind-ai/
 │   ├── documents/corpus/             # implemented: MD/TXT committed, PDFs generated
 │   ├── documents/pdf_sources/        # implemented: Markdown sources of the PDFs
 │   ├── synthetic/                    # planned (P6–P8): employees, leave, tickets seed data
-│   ├── intent_dataset/               # planned (P5)
+│   ├── intent_dataset/               # implemented (P5): seeds, challenge, external labels, v1 splits
 │   └── evaluation/                   # planned (P2): retrieval eval sets
 ├── src/enterprisemind/
 │   ├── config.py, logging_setup.py   # implemented

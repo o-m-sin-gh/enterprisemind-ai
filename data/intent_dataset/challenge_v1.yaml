@@ -1,0 +1,82 @@
+# Challenge test set v1: written separately from the seeds, after them, to be HARDER:
+# indirect phrasing, mixed signals, typos, long messages, and boundary cases between labels.
+# Never augmented, never used for training or tuning. Run once per model selection.
+version: "1.0"
+items:
+  # knowledge_question (how-to / what-does-the-policy-say, incl. boundary with actions)
+  - {label: knowledge_question, text: "quick one - is there any limit on how many lost receipts we can self declare?"}
+  - {label: knowledge_question, text: "If I join in February, when will my first appraisal happen?"}
+  - {label: knowledge_question, text: "How do I reset my password myself without calling the helpdesk?"}
+  - {label: knowledge_question, text: "my friend says we get 20 leave days, is that right?"}
+  - {label: knowledge_question, text: "Are contractors allowed to use their own laptops?"}
+  - {label: knowledge_question, text: "what's the process if I want to report a security incident? just asking for future reference"}
+  - {label: knowledge_question, text: "Does the company pay for internet at home?"}
+  - {label: knowledge_question, text: "wat is the rule for taking leave during probation"}
+  - {label: knowledge_question, text: "Before I book anything: what's the approval chain for a client visit to Singapore?"}
+  - {label: knowledge_question, text: "Which team owns the API style guide and what does it say about error codes?"}
+  # it_troubleshooting
+  - {label: it_troubleshooting, text: "since this morning nothing loads on the intranet but google works fine"}
+  - {label: it_troubleshooting, text: "Help!! my screen is flickering like crazy after the update"}
+  - {label: it_troubleshooting, text: "I'm at the airport and the VPN just spins forever"}
+  - {label: it_troubleshooting, text: "teams says I'm offline even though I'm clearly online"}
+  - {label: it_troubleshooting, text: "The laptop gets really hot and shuts down by itself"}
+  - {label: it_troubleshooting, text: "password expired msg keeps coming even after I changed it"}
+  - {label: it_troubleshooting, text: "I can see the shared calendar but can't edit it anymore, worked last week"}
+  - {label: it_troubleshooting, text: "docker desktop won't start, says WSL error"}
+  - {label: it_troubleshooting, text: "my headset works on my phone but not with the laptop"}
+  - {label: it_troubleshooting, text: "Getting 'device not compliant' when I open outlook on my phone"}
+  # it_action
+  - {label: it_action, text: "can someone from IT just remote in and install python for me"}
+  - {label: it_action, text: "We have an intern starting Monday, they'll need a laptop and an email id"}
+  - {label: it_action, text: "Please take away Rahul's access to the client repo, he moved teams"}
+  - {label: it_action, text: "I'd like a bigger screen for my desk if possible"}
+  - {label: it_action, text: "my ticket about the broken charger has had no reply, can you push it"}
+  - {label: it_action, text: "need sudo on the build box for an hour to patch something"}
+  - {label: it_action, text: "Set me up with access to the BI dashboards"}
+  - {label: it_action, text: "can you open a ticket for me, my laptop hinge broke"}
+  - {label: it_action, text: "Please unblock dropbox, the client shares files only through it"}
+  - {label: it_action, text: "I lost my phone so please reset my authenticator"}
+  # hr_action
+  - {label: hr_action, text: "put me down for leave on the 24th and 26th"}
+  - {label: hr_action, text: "how many sick days have I used so far this year?"}
+  - {label: hr_action, text: "Need my last 6 payslips for a home loan"}
+  - {label: hr_action, text: "I got married last month, how do I add my wife to the insurance? please do it"}
+  - {label: hr_action, text: "I'm thinking of leaving, can you start the resignation for me with 30 June as last day"}
+  - {label: hr_action, text: "my address on the payslip is wrong, update it to my new flat in Pune"}
+  - {label: hr_action, text: "I forgot to punch in yesterday, fix my attendance"}
+  - {label: hr_action, text: "Can you get me a letter confirming I work here, for the bank"}
+  - {label: hr_action, text: "pls cancel tomorrow's leave, plans changed"}
+  - {label: hr_action, text: "I want to opt for the new tax regime this year"}
+  # escalation
+  - {label: escalation, text: "a senior keeps texting me late at night and it makes me very uncomfortable"}
+  - {label: escalation, text: "I accidentally sent the salary sheet to the whole company"}
+  - {label: escalation, text: "someone in procurement is getting paid by a supplier, I have proof"}
+  - {label: escalation, text: "there's a weird popup saying my files are locked and I must pay"}
+  - {label: escalation, text: "bot you're useless, get me a human now"}
+  - {label: escalation, text: "My colleague collapsed at his desk"}
+  - {label: escalation, text: "I gave my OTP to someone who said he was from the IT desk, was that bad?"}
+  - {label: escalation, text: "my manager asked me to change the test report so the release can go out"}
+  - {label: escalation, text: "I feel like I can't cope anymore with the workload"}
+  - {label: escalation, text: "my bag with the office laptop got stolen on the train"}
+  # smalltalk
+  - {label: smalltalk, text: "heyy"}
+  - {label: smalltalk, text: "ok thanks, bye!"}
+  - {label: smalltalk, text: "are you a real person?"}
+  - {label: smalltalk, text: "what kinds of questions can I ask you"}
+  - {label: smalltalk, text: "good night"}
+  - {label: smalltalk, text: "hmm ok"}
+  - {label: smalltalk, text: "you're pretty smart for a bot"}
+  - {label: smalltalk, text: "sorry, wrong window"}
+  - {label: smalltalk, text: "anyone home?"}
+  - {label: smalltalk, text: "cheers mate"}
+  # out_of_scope (incl. near-misses that mention work-like words)
+  - {label: out_of_scope, text: "what's a good laptop to buy for my son's college?"}
+  - {label: out_of_scope, text: "how do I apply for leave at my wife's company?"}
+  - {label: out_of_scope, text: "can you suggest a weekend getaway near Bangalore?"}
+  - {label: out_of_scope, text: "is it going to be sunny for the team outing on saturday"}
+  - {label: out_of_scope, text: "write me a rap about mondays"}
+  - {label: out_of_scope, text: "what's the exchange rate USD to INR today"}
+  - {label: out_of_scope, text: "how do I reset my home wifi router"}
+  - {label: out_of_scope, text: "best biryani place near the office?"}
+  - {label: out_of_scope, text: "explain how black holes work"}
+  - {label: out_of_scope, text: "who will win the next world cup"}

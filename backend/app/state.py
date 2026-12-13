@@ -11,6 +11,7 @@ from enterprisemind.config import Settings
 from enterprisemind.db.session import make_engine, make_session_factory
 from enterprisemind.embeddings.encoder import Encoder, SentenceTransformerEncoder
 from enterprisemind.ingestion.pipeline import IngestionService
+from enterprisemind.intent.router import IntentRouter
 from enterprisemind.llm.base import LLMClient
 from enterprisemind.llm.factory import make_llm
 from enterprisemind.rag.service import RAGService
@@ -37,6 +38,8 @@ class AppState:
     fts: PgFullTextRetriever | None = None
     reranker: Reranker | None = None
     llm: LLMClient | None = None
+    intent: IntentRouter | None = None
+    _intent_checked: bool = False
 
     def __post_init__(self) -> None:
         if self.bm25 is None:
@@ -48,6 +51,24 @@ class AppState:
             self.reranker = CrossEncoderReranker(
                 self.settings.reranker_model, device=self.settings.embedding_device
             )
+
+    def get_intent(self) -> IntentRouter | None:
+        """Loaded on first use from EM_INTENT_MODEL_DIR; None if no trained model exists."""
+        if self.intent is None and not self._intent_checked:
+            self._intent_checked = True
+            path = self.settings.intent_model_dir
+            if (path / "meta.json").exists():
+                from enterprisemind.intent.models import load_model
+
+                model = load_model(path, encoder=getattr(self.indexing, "encoder", None))
+                st = self.settings
+                self.intent = IntentRouter(
+                    model,
+                    st.intent_threshold,
+                    st.intent_shortcircuit_threshold,
+                    st.intent_escalation_floor,
+                )
+        return self.intent
 
     def get_llm(self) -> LLMClient:
         """Built on first use; raises LLMNotConfigured (-> HTTP 503) if no key/provider."""

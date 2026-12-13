@@ -20,3 +20,5 @@ torch==2.15.0
 transformers==5.27.1
 # Phase 4: LLM provider client (Groq / OpenAI / Ollama)
 httpx==0.29.0
+scikit-learn==1.10.0
+joblib==1.6.0

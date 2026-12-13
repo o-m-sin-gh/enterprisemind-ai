@@ -24,6 +24,8 @@ dependencies = [
   "pgvector>=0.3",
   "sentence-transformers>=3.0",
   "httpx>=0.27",  # LLM provider client (Phase 4)
+  "scikit-learn>=1.10",  # intent classifier (Phase 5); LogisticRegression(alpha=...)
+  "joblib>=1.5",
 ]
 
 [project.optional-dependencies]

@@ -1,0 +1,1170 @@
+{"text": "How long is CCTV footage retained?", "label": "knowledge_question", "group": "kq16", "source": "seed"}
+{"text": "How long is CCTV footage retained :)", "label": "knowledge_question", "group": "kq16", "source": "augmented"}
+{"text": "hey, how long is CCTV footage retained?", "label": "knowledge_question", "group": "kq16", "source": "augmented"}
+{"text": "What is the data retention period for employee records?", "label": "knowledge_question", "group": "kq16", "source": "seed"}
+{"text": "hi, what is the data retention period for employee records?", "label": "knowledge_question", "group": "kq16", "source": "augmented"}
+{"text": "what is the data retention period for employee records", "label": "knowledge_question", "group": "kq16", "source": "augmented"}
+{"text": "data retention rules", "label": "knowledge_question", "group": "kq16", "source": "seed"}
+{"text": "hello team, data retention rules", "label": "knowledge_question", "group": "kq16", "source": "augmented"}
+{"text": "data retention rules thank you", "label": "knowledge_question", "group": "kq16", "source": "augmented"}
+{"text": "What are the holidays this year?", "label": "knowledge_question", "group": "kq11", "source": "seed"}
+{"text": "what are the holidays this year", "label": "knowledge_question", "group": "kq11", "source": "augmented"}
+{"text": "quick question: what are the holidays this year?", "label": "knowledge_question", "group": "kq11", "source": "augmented"}
+{"text": "Show me the holiday list for 2026", "label": "knowledge_question", "group": "kq11", "source": "seed"}
+{"text": "Show me the hoilday list for 2026", "label": "knowledge_question", "group": "kq11", "source": "augmented"}
+{"text": "Show me the holiday list for 2026 thank you", "label": "knowledge_question", "group": "kq11", "source": "augmented"}
+{"text": "which public holidays does the company observe", "label": "knowledge_question", "group": "kq11", "source": "seed"}
+{"text": "which public holidays does the compayn observe", "label": "knowledge_question", "group": "kq11", "source": "augmented"}
+{"text": "which public holidays does the company observe pls", "label": "knowledge_question", "group": "kq11", "source": "augmented"}
+{"text": "How do I report a phishing email?", "label": "knowledge_question", "group": "kq18", "source": "seed"}
+{"text": "how do i report a phishing email", "label": "knowledge_question", "group": "kq18", "source": "augmented"}
+{"text": "please help: how do I report a phishing email?", "label": "knowledge_question", "group": "kq18", "source": "augmented"}
+{"text": "What is the procedure for reporting suspicious emails?", "label": "knowledge_question", "group": "kq18", "source": "seed"}
+{"text": "quick question: what is the procedure for reporting suspicious emails?", "label": "knowledge_question", "group": "kq18", "source": "augmented"}
+{"text": "What is the prcoedure for reporting suspicious emails?", "label": "knowledge_question", "group": "kq18", "source": "augmented"}
+{"text": "where do I report a scam email according to the security policy", "label": "knowledge_question", "group": "kq18", "source": "seed"}
+{"text": "where do I report a scam email according to the security policy pls", "label": "knowledge_question", "group": "kq18", "source": "augmented"}
+{"text": "please help: where do I report a scam email according to the security policy", "label": "knowledge_question", "group": "kq18", "source": "augmented"}
+{"text": "What is the travel approval process for international trips?", "label": "knowledge_question", "group": "kq32", "source": "seed"}
+{"text": "hey, what is the travel approval process for international trips?", "label": "knowledge_question", "group": "kq32", "source": "augmented"}
+{"text": "what is the travel approval process for international trips", "label": "knowledge_question", "group": "kq32", "source": "augmented"}
+{"text": "How early do I need approval for foreign travel?", "label": "knowledge_question", "group": "kq32", "source": "seed"}
+{"text": "hi, how early do I need approval for foreign travel?", "label": "knowledge_question", "group": "kq32", "source": "augmented"}
+{"text": "how early do i need approval for foreign travel", "label": "knowledge_question", "group": "kq32", "source": "augmented"}
+{"text": "who approves overseas trips", "label": "knowledge_question", "group": "kq32", "source": "seed"}
+{"text": "who approevs overseas trips", "label": "knowledge_question", "group": "kq32", "source": "augmented"}
+{"text": "who approves overseas trips asap", "label": "knowledge_question", "group": "kq32", "source": "augmented"}
+{"text": "How many days of annual leave do we get?", "label": "knowledge_question", "group": "kq01", "source": "seed"}
+{"text": "how many days of annual leave do we get", "label": "knowledge_question", "group": "kq01", "source": "augmented"}
+{"text": "How many days of annual levae do we get?", "label": "knowledge_question", "group": "kq01", "source": "augmented"}
+{"text": "What is the annual leave entitlement?", "label": "knowledge_question", "group": "kq01", "source": "seed"}
+{"text": "quick question: what is the annual leave entitlement?", "label": "knowledge_question", "group": "kq01", "source": "augmented"}
+{"text": "What is the annual leave entitlement thank you", "label": "knowledge_question", "group": "kq01", "source": "augmented"}
+{"text": "how much paid vacation do employees have per year", "label": "knowledge_question", "group": "kq01", "source": "seed"}
+{"text": "how much paid vacation do employees have per year :)", "label": "knowledge_question", "group": "kq01", "source": "augmented"}
+{"text": "how much paid vacation do empolyees have per year", "label": "knowledge_question", "group": "kq01", "source": "augmented"}
+{"text": "What does the whistleblower policy protect?", "label": "knowledge_question", "group": "kq31", "source": "seed"}
+{"text": "what does the whistleblower policy protect", "label": "knowledge_question", "group": "kq31", "source": "augmented"}
+{"text": "What does the whistleblower ploicy protect?", "label": "knowledge_question", "group": "kq31", "source": "augmented"}
+{"text": "Is there protection against retaliation for reporting concerns?", "label": "knowledge_question", "group": "kq31", "source": "seed"}
+{"text": "Is there protection against retaliation for reporting concerns thank you", "label": "knowledge_question", "group": "kq31", "source": "augmented"}
+{"text": "is there protection against retaliation for reporting concerns", "label": "knowledge_question", "group": "kq31", "source": "augmented"}
+{"text": "how are whistleblowers protected", "label": "knowledge_question", "group": "kq31", "source": "seed"}
+{"text": "hello team, how are whistleblowers protected", "label": "knowledge_question", "group": "kq31", "source": "augmented"}
+{"text": "how are whistleblowers portected", "label": "knowledge_question", "group": "kq31", "source": "augmented"}
+{"text": "How many sick days are allowed per year?", "label": "knowledge_question", "group": "kq07", "source": "seed"}
+{"text": "how many sick days are allowed per year", "label": "knowledge_question", "group": "kq07", "source": "augmented"}
+{"text": "How many sick days are alolwed per year?", "label": "knowledge_question", "group": "kq07", "source": "augmented"}
+{"text": "What is the sick leave policy?", "label": "knowledge_question", "group": "kq07", "source": "seed"}
+{"text": "What is the sick elave policy?", "label": "knowledge_question", "group": "kq07", "source": "augmented"}
+{"text": "what is the sick leave policy", "label": "knowledge_question", "group": "kq07", "source": "augmented"}
+{"text": "Do I need a medical certificate for sick leave?", "label": "knowledge_question", "group": "kq07", "source": "seed"}
+{"text": "do i need a medical certificate for sick leave", "label": "knowledge_question", "group": "kq07", "source": "augmented"}
+{"text": "hello team, do I need a medical certificate for sick leave?", "label": "knowledge_question", "group": "kq07", "source": "augmented"}
+{"text": "What is the gift policy for business partners?", "label": "knowledge_question", "group": "kq03", "source": "seed"}
+{"text": "What is the gift polciy for business partners?", "label": "knowledge_question", "group": "kq03", "source": "augmented"}
+{"text": "what is the gift policy for business partners", "label": "knowledge_question", "group": "kq03", "source": "augmented"}
+{"text": "Can I accept a gift from a vendor?", "label": "knowledge_question", "group": "kq03", "source": "seed"}
+{"text": "hello team, can I accept a gift from a vendor?", "label": "knowledge_question", "group": "kq03", "source": "augmented"}
+{"text": "Can I accept a gift from a vendor :)", "label": "knowledge_question", "group": "kq03", "source": "augmented"}
+{"text": "Up to what amount are gifts allowed?", "label": "knowledge_question", "group": "kq03", "source": "seed"}
+{"text": "quick question: up to what amount are gifts allowed?", "label": "knowledge_question", "group": "kq03", "source": "augmented"}
+{"text": "Up to what amoutn are gifts allowed?", "label": "knowledge_question", "group": "kq03", "source": "augmented"}
+{"text": "How much leave can be carried forward?", "label": "knowledge_question", "group": "kq23", "source": "seed"}
+{"text": "How much leave can be carried forward asap", "label": "knowledge_question", "group": "kq23", "source": "augmented"}
+{"text": "hi, how much leave can be carried forward?", "label": "knowledge_question", "group": "kq23", "source": "augmented"}
+{"text": "Does unused leave roll over to next year?", "label": "knowledge_question", "group": "kq23", "source": "seed"}
+{"text": "Does unused leave roll over to next year thanks", "label": "knowledge_question", "group": "kq23", "source": "augmented"}
+{"text": "hi, does unused leave roll over to next year?", "label": "knowledge_question", "group": "kq23", "source": "augmented"}
+{"text": "carry forward limit for annual leave", "label": "knowledge_question", "group": "kq23", "source": "seed"}
+{"text": "carry forward limit for annual leave asap", "label": "knowledge_question", "group": "kq23", "source": "augmented"}
+{"text": "hello team, carry forward limit for annual leave", "label": "knowledge_question", "group": "kq23", "source": "augmented"}
+{"text": "When are salaries paid each month?", "label": "knowledge_question", "group": "kq27", "source": "seed"}
+{"text": "When are slaaries paid each month?", "label": "knowledge_question", "group": "kq27", "source": "augmented"}
+{"text": "hey, when are salaries paid each month?", "label": "knowledge_question", "group": "kq27", "source": "augmented"}
+{"text": "What is the payroll date?", "label": "knowledge_question", "group": "kq27", "source": "seed"}
+{"text": "what is the payroll date", "label": "knowledge_question", "group": "kq27", "source": "augmented"}
+{"text": "What is the paryoll date?", "label": "knowledge_question", "group": "kq27", "source": "augmented"}
+{"text": "on which day does salary get credited", "label": "knowledge_question", "group": "kq27", "source": "seed"}
+{"text": "on which day does salary get credited thanks", "label": "knowledge_question", "group": "kq27", "source": "augmented"}
+{"text": "on which day does slaary get credited", "label": "knowledge_question", "group": "kq27", "source": "augmented"}
+{"text": "How do I get compensatory off for working on a holiday?", "label": "knowledge_question", "group": "kq28", "source": "seed"}
+{"text": "how do i get compensatory off for working on a holiday", "label": "knowledge_question", "group": "kq28", "source": "augmented"}
+{"text": "please help: how do I get compensatory off for working on a holiday?", "label": "knowledge_question", "group": "kq28", "source": "augmented"}
+{"text": "What happens if I work on a public holiday?", "label": "knowledge_question", "group": "kq28", "source": "seed"}
+{"text": "What ahppens if I work on a public holiday?", "label": "knowledge_question", "group": "kq28", "source": "augmented"}
+{"text": "what happens if i work on a public holiday", "label": "knowledge_question", "group": "kq28", "source": "augmented"}
+{"text": "comp off rules", "label": "knowledge_question", "group": "kq28", "source": "seed"}
+{"text": "comp off rules thank you", "label": "knowledge_question", "group": "kq28", "source": "augmented"}
+{"text": "comp off urles", "label": "knowledge_question", "group": "kq28", "source": "augmented"}
+{"text": "What is the API pagination standard?", "label": "knowledge_question", "group": "kq25", "source": "seed"}
+{"text": "What is the API pagniation standard?", "label": "knowledge_question", "group": "kq25", "source": "augmented"}
+{"text": "hi, what is the API pagination standard?", "label": "knowledge_question", "group": "kq25", "source": "augmented"}
+{"text": "What is our REST naming convention?", "label": "knowledge_question", "group": "kq25", "source": "seed"}
+{"text": "hey, what is our REST naming convention?", "label": "knowledge_question", "group": "kq25", "source": "augmented"}
+{"text": "what is our rest naming convention", "label": "knowledge_question", "group": "kq25", "source": "augmented"}
+{"text": "engineering standards for API versioning", "label": "knowledge_question", "group": "kq25", "source": "seed"}
+{"text": "engineerign standards for API versioning", "label": "knowledge_question", "group": "kq25", "source": "augmented"}
+{"text": "engineering standards for API versioning thank you", "label": "knowledge_question", "group": "kq25", "source": "augmented"}
+{"text": "Which days are office anchor days?", "label": "knowledge_question", "group": "kq05", "source": "seed"}
+{"text": "Which days are office anchor days thank you", "label": "knowledge_question", "group": "kq05", "source": "augmented"}
+{"text": "Which days are office anhcor days?", "label": "knowledge_question", "group": "kq05", "source": "augmented"}
+{"text": "On which days must I be in the office?", "label": "knowledge_question", "group": "kq05", "source": "seed"}
+{"text": "On which days must I be in the office thanks", "label": "knowledge_question", "group": "kq05", "source": "augmented"}
+{"text": "on which days must i be in the office", "label": "knowledge_question", "group": "kq05", "source": "augmented"}
+{"text": "what are the mandatory office days in the hybrid model", "label": "knowledge_question", "group": "kq05", "source": "seed"}
+{"text": "please help: what are the mandatory office days in the hybrid model", "label": "knowledge_question", "group": "kq05", "source": "augmented"}
+{"text": "what are the mandatory office days in the hybrid model :)", "label": "knowledge_question", "group": "kq05", "source": "augmented"}
+{"text": "What are the core collaboration hours?", "label": "knowledge_question", "group": "kq29", "source": "seed"}
+{"text": "What are the core collaboration hours thank you", "label": "knowledge_question", "group": "kq29", "source": "augmented"}
+{"text": "what are the core collaboration hours", "label": "knowledge_question", "group": "kq29", "source": "augmented"}
+{"text": "What are the standard working hours?", "label": "knowledge_question", "group": "kq29", "source": "seed"}
+{"text": "What are the standard working hours pls", "label": "knowledge_question", "group": "kq29", "source": "augmented"}
+{"text": "what are the standard working hours", "label": "knowledge_question", "group": "kq29", "source": "augmented"}
+{"text": "office timing policy", "label": "knowledge_question", "group": "kq29", "source": "seed"}
+{"text": "office tmiing policy", "label": "knowledge_question", "group": "kq29", "source": "augmented"}
+{"text": "hey, office timing policy", "label": "knowledge_question", "group": "kq29", "source": "augmented"}
+{"text": "What is the deadline to submit expense claims?", "label": "knowledge_question", "group": "kq08", "source": "seed"}
+{"text": "What is the deadline to submit exepnse claims?", "label": "knowledge_question", "group": "kq08", "source": "augmented"}
+{"text": "quick question: what is the deadline to submit expense claims?", "label": "knowledge_question", "group": "kq08", "source": "augmented"}
+{"text": "Within how many days must I file a travel claim?", "label": "knowledge_question", "group": "kq08", "source": "seed"}
+{"text": "Within how many days must I file a travel claim asap", "label": "knowledge_question", "group": "kq08", "source": "augmented"}
+{"text": "within how many days must i file a travel claim", "label": "knowledge_question", "group": "kq08", "source": "augmented"}
+{"text": "expense claim submission time limit", "label": "knowledge_question", "group": "kq08", "source": "seed"}
+{"text": "hey, expense claim submission time limit", "label": "knowledge_question", "group": "kq08", "source": "augmented"}
+{"text": "expense claim submission time limti", "label": "knowledge_question", "group": "kq08", "source": "augmented"}
+{"text": "Can I work from another country for a few weeks?", "label": "knowledge_question", "group": "kq21", "source": "seed"}
+{"text": "hi, can I work from another country for a few weeks?", "label": "knowledge_question", "group": "kq21", "source": "augmented"}
+{"text": "Can I work from anohter country for a few weeks?", "label": "knowledge_question", "group": "kq21", "source": "augmented"}
+{"text": "What are the rules for working abroad temporarily?", "label": "knowledge_question", "group": "kq21", "source": "seed"}
+{"text": "please help: what are the rules for working abroad temporarily?", "label": "knowledge_question", "group": "kq21", "source": "augmented"}
+{"text": "what are the rules for working abroad temporarily", "label": "knowledge_question", "group": "kq21", "source": "augmented"}
+{"text": "how many days can I work remotely outside India", "label": "knowledge_question", "group": "kq21", "source": "seed"}
+{"text": "please help: how many days can I work remotely outside India", "label": "knowledge_question", "group": "kq21", "source": "augmented"}
+{"text": "how many days can I work remotely outside nIdia", "label": "knowledge_question", "group": "kq21", "source": "augmented"}
+{"text": "What is the minimum password length?", "label": "knowledge_question", "group": "kq06", "source": "seed"}
+{"text": "please help: what is the minimum password length?", "label": "knowledge_question", "group": "kq06", "source": "augmented"}
+{"text": "What is the minimum password length thanks", "label": "knowledge_question", "group": "kq06", "source": "augmented"}
+{"text": "How long does my password have to be?", "label": "knowledge_question", "group": "kq06", "source": "seed"}
+{"text": "urgent: how long does my password have to be?", "label": "knowledge_question", "group": "kq06", "source": "augmented"}
+{"text": "How long does my passwodr have to be?", "label": "knowledge_question", "group": "kq06", "source": "augmented"}
+{"text": "password length requirement?", "label": "knowledge_question", "group": "kq06", "source": "seed"}
+{"text": "password length requirement", "label": "knowledge_question", "group": "kq06", "source": "augmented"}
+{"text": "hi, password length requirement?", "label": "knowledge_question", "group": "kq06", "source": "augmented"}
+{"text": "How is variable pay calculated?", "label": "knowledge_question", "group": "kq26", "source": "seed"}
+{"text": "quick question: how is variable pay calculated?", "label": "knowledge_question", "group": "kq26", "source": "augmented"}
+{"text": "How is varibale pay calculated?", "label": "knowledge_question", "group": "kq26", "source": "augmented"}
+{"text": "What percentage of salary is variable for band 5?", "label": "knowledge_question", "group": "kq26", "source": "seed"}
+{"text": "what percentage of salary is variable for band 5", "label": "knowledge_question", "group": "kq26", "source": "augmented"}
+{"text": "urgent: what percentage of salary is variable for band 5?", "label": "knowledge_question", "group": "kq26", "source": "augmented"}
+{"text": "bonus structure by band", "label": "knowledge_question", "group": "kq26", "source": "seed"}
+{"text": "bonus strucutre by band", "label": "knowledge_question", "group": "kq26", "source": "augmented"}
+{"text": "hey, bonus structure by band", "label": "knowledge_question", "group": "kq26", "source": "augmented"}
+{"text": "Is encashment of leave allowed?", "label": "knowledge_question", "group": "kq30", "source": "seed"}
+{"text": "Is encahsment of leave allowed?", "label": "knowledge_question", "group": "kq30", "source": "augmented"}
+{"text": "is encashment of leave allowed", "label": "knowledge_question", "group": "kq30", "source": "augmented"}
+{"text": "Can I convert unused leave to money?", "label": "knowledge_question", "group": "kq30", "source": "seed"}
+{"text": "hi, can I convert unused leave to money?", "label": "knowledge_question", "group": "kq30", "source": "augmented"}
+{"text": "can i convert unused leave to money", "label": "knowledge_question", "group": "kq30", "source": "augmented"}
+{"text": "leave encashment policy", "label": "knowledge_question", "group": "kq30", "source": "seed"}
+{"text": "quick question: leave encashment policy", "label": "knowledge_question", "group": "kq30", "source": "augmented"}
+{"text": "leave encashment policy asap", "label": "knowledge_question", "group": "kq30", "source": "augmented"}
+{"text": "What is the code of conduct on conflicts of interest?", "label": "knowledge_question", "group": "kq22", "source": "seed"}
+{"text": "What is the code of conduct on confilcts of interest?", "label": "knowledge_question", "group": "kq22", "source": "augmented"}
+{"text": "What is the code of conduct on conflicts of interest pls", "label": "knowledge_question", "group": "kq22", "source": "augmented"}
+{"text": "Do I need to declare a side business?", "label": "knowledge_question", "group": "kq22", "source": "seed"}
+{"text": "Do I need to decalre a side business?", "label": "knowledge_question", "group": "kq22", "source": "augmented"}
+{"text": "do i need to declare a side business", "label": "knowledge_question", "group": "kq22", "source": "augmented"}
+{"text": "rules about outside employment", "label": "knowledge_question", "group": "kq22", "source": "seed"}
+{"text": "hi, rules about outside employment", "label": "knowledge_question", "group": "kq22", "source": "augmented"}
+{"text": "rules about outside employment :)", "label": "knowledge_question", "group": "kq22", "source": "augmented"}
+{"text": "Can I use public AI tools like ChatGPT for work?", "label": "knowledge_question", "group": "kq10", "source": "seed"}
+{"text": "Can I use public AI tools like ChatGTP for work?", "label": "knowledge_question", "group": "kq10", "source": "augmented"}
+{"text": "hi, can I use public AI tools like ChatGPT for work?", "label": "knowledge_question", "group": "kq10", "source": "augmented"}
+{"text": "What is the policy on generative AI tools?", "label": "knowledge_question", "group": "kq10", "source": "seed"}
+{"text": "what is the policy on generative ai tools", "label": "knowledge_question", "group": "kq10", "source": "augmented"}
+{"text": "hey, what is the policy on generative AI tools?", "label": "knowledge_question", "group": "kq10", "source": "augmented"}
+{"text": "are we allowed to paste code into public chatbots", "label": "knowledge_question", "group": "kq10", "source": "seed"}
+{"text": "are we allowed to paste code into public chatbots?", "label": "knowledge_question", "group": "kq10", "source": "augmented"}
+{"text": "quick question: are we allowed to paste code into public chatbots", "label": "knowledge_question", "group": "kq10", "source": "augmented"}
+{"text": "What is the notice period when resigning?", "label": "knowledge_question", "group": "kq17", "source": "seed"}
+{"text": "what is the notice period when resigning", "label": "knowledge_question", "group": "kq17", "source": "augmented"}
+{"text": "What is the ontice period when resigning?", "label": "knowledge_question", "group": "kq17", "source": "augmented"}
+{"text": "How many days notice do I have to serve?", "label": "knowledge_question", "group": "kq17", "source": "seed"}
+{"text": "How many days ontice do I have to serve?", "label": "knowledge_question", "group": "kq17", "source": "augmented"}
+{"text": "How many days notice do I have to serve thank you", "label": "knowledge_question", "group": "kq17", "source": "augmented"}
+{"text": "notice period for band 3 employees", "label": "knowledge_question", "group": "kq17", "source": "seed"}
+{"text": "hello team, notice period for band 3 employees", "label": "knowledge_question", "group": "kq17", "source": "augmented"}
+{"text": "notice period for band 3 employees?", "label": "knowledge_question", "group": "kq17", "source": "augmented"}
+{"text": "Excel crashes every time I open a big file", "label": "it_troubleshooting", "group": "it15", "source": "seed"}
+{"text": "hello team, excel crashes every time I open a big file", "label": "it_troubleshooting", "group": "it15", "source": "augmented"}
+{"text": "Excel crashes every time I open a big file?", "label": "it_troubleshooting", "group": "it15", "source": "augmented"}
+{"text": "Office apps close unexpectedly", "label": "it_troubleshooting", "group": "it15", "source": "seed"}
+{"text": "please help: office apps close unexpectedly", "label": "it_troubleshooting", "group": "it15", "source": "augmented"}
+{"text": "office apps close unexpectedly", "label": "it_troubleshooting", "group": "it15", "source": "augmented"}
+{"text": "word keeps crashing when I save", "label": "it_troubleshooting", "group": "it15", "source": "seed"}
+{"text": "word keeps crashing when i save", "label": "it_troubleshooting", "group": "it15", "source": "augmented"}
+{"text": "word keeps crashing when I save :)", "label": "it_troubleshooting", "group": "it15", "source": "augmented"}
+{"text": "Git push fails with permission denied", "label": "it_troubleshooting", "group": "it20", "source": "seed"}
+{"text": "Git push falis with permission denied", "label": "it_troubleshooting", "group": "it20", "source": "augmented"}
+{"text": "quick question: git push fails with permission denied", "label": "it_troubleshooting", "group": "it20", "source": "augmented"}
+{"text": "Can't clone the repo, authentication failed", "label": "it_troubleshooting", "group": "it20", "source": "seed"}
+{"text": "Can't lcone the repo, authentication failed", "label": "it_troubleshooting", "group": "it20", "source": "augmented"}
+{"text": "hey, can't clone the repo, authentication failed", "label": "it_troubleshooting", "group": "it20", "source": "augmented"}
+{"text": "ssh key rejected by the git server", "label": "it_troubleshooting", "group": "it20", "source": "seed"}
+{"text": "ssh key rejetced by the git server", "label": "it_troubleshooting", "group": "it20", "source": "augmented"}
+{"text": "quick question: ssh key rejected by the git server", "label": "it_troubleshooting", "group": "it20", "source": "augmented"}
+{"text": "My laptop won't turn on", "label": "it_troubleshooting", "group": "it03", "source": "seed"}
+{"text": "my laptop wont turn on", "label": "it_troubleshooting", "group": "it03", "source": "augmented"}
+{"text": "My alptop won't turn on", "label": "it_troubleshooting", "group": "it03", "source": "augmented"}
+{"text": "Laptop is dead and does not boot", "label": "it_troubleshooting", "group": "it03", "source": "seed"}
+{"text": "Latpop is dead and does not boot", "label": "it_troubleshooting", "group": "it03", "source": "augmented"}
+{"text": "laptop is dead and does not boot", "label": "it_troubleshooting", "group": "it03", "source": "augmented"}
+{"text": "the computer shows a black screen after the logo", "label": "it_troubleshooting", "group": "it03", "source": "seed"}
+{"text": "the computer shows a black screen after the logo thanks", "label": "it_troubleshooting", "group": "it03", "source": "augmented"}
+{"text": "the computre shows a black screen after the logo", "label": "it_troubleshooting", "group": "it03", "source": "augmented"}
+{"text": "I can't open the shared drive", "label": "it_troubleshooting", "group": "it10", "source": "seed"}
+{"text": "I can't open the shared drive thank you", "label": "it_troubleshooting", "group": "it10", "source": "augmented"}
+{"text": "urgent: i can't open the shared drive", "label": "it_troubleshooting", "group": "it10", "source": "augmented"}
+{"text": "Access denied when opening a SharePoint folder I used yesterday", "label": "it_troubleshooting", "group": "it10", "source": "seed"}
+{"text": "access denied when opening a sharepoint folder i used yesterday", "label": "it_troubleshooting", "group": "it10", "source": "augmented"}
+{"text": "Access denied when opening a SharePoint folder I used yesterday pls", "label": "it_troubleshooting", "group": "it10", "source": "augmented"}
+{"text": "network drive is not mapping anymore", "label": "it_troubleshooting", "group": "it10", "source": "seed"}
+{"text": "quick question: network drive is not mapping anymore", "label": "it_troubleshooting", "group": "it10", "source": "augmented"}
+{"text": "network drive is not mapping anymore pls", "label": "it_troubleshooting", "group": "it10", "source": "augmented"}
+{"text": "Blue screen error on startup", "label": "it_troubleshooting", "group": "it27", "source": "seed"}
+{"text": "please help: blue screen error on startup", "label": "it_troubleshooting", "group": "it27", "source": "augmented"}
+{"text": "blue screen error on startup", "label": "it_troubleshooting", "group": "it27", "source": "augmented"}
+{"text": "Laptop crashed with a BSOD twice today", "label": "it_troubleshooting", "group": "it27", "source": "seed"}
+{"text": "please help: laptop crashed with a BSOD twice today", "label": "it_troubleshooting", "group": "it27", "source": "augmented"}
+{"text": "Laptop crashed with a BSOD twice today asap", "label": "it_troubleshooting", "group": "it27", "source": "augmented"}
+{"text": "getting a stop code and restart loop", "label": "it_troubleshooting", "group": "it27", "source": "seed"}
+{"text": "hey, getting a stop code and restart loop", "label": "it_troubleshooting", "group": "it27", "source": "augmented"}
+{"text": "getting a stop code and restart loop?", "label": "it_troubleshooting", "group": "it27", "source": "augmented"}
+{"text": "Disk is full and I can't save files", "label": "it_troubleshooting", "group": "it29", "source": "seed"}
+{"text": "Disk is full and I can't save filse", "label": "it_troubleshooting", "group": "it29", "source": "augmented"}
+{"text": "disk is full and i cant save files", "label": "it_troubleshooting", "group": "it29", "source": "augmented"}
+{"text": "Low disk space warning on C drive", "label": "it_troubleshooting", "group": "it29", "source": "seed"}
+{"text": "Low disk space wraning on C drive", "label": "it_troubleshooting", "group": "it29", "source": "augmented"}
+{"text": "please help: low disk space warning on C drive", "label": "it_troubleshooting", "group": "it29", "source": "augmented"}
+{"text": "no storage left on my laptop", "label": "it_troubleshooting", "group": "it29", "source": "seed"}
+{"text": "please help: no storage left on my laptop", "label": "it_troubleshooting", "group": "it29", "source": "augmented"}
+{"text": "no storage left on my laptop?", "label": "it_troubleshooting", "group": "it29", "source": "augmented"}
+{"text": "I can't log in to OrbitHR", "label": "it_troubleshooting", "group": "it17", "source": "seed"}
+{"text": "I can't log in to rObitHR", "label": "it_troubleshooting", "group": "it17", "source": "augmented"}
+{"text": "I can't log in to OrbitHR thank you", "label": "it_troubleshooting", "group": "it17", "source": "augmented"}
+{"text": "OrbitHR says invalid session", "label": "it_troubleshooting", "group": "it17", "source": "seed"}
+{"text": "OrbitHR says nivalid session", "label": "it_troubleshooting", "group": "it17", "source": "augmented"}
+{"text": "orbithr says invalid session", "label": "it_troubleshooting", "group": "it17", "source": "augmented"}
+{"text": "error 500 when loading the HR portal", "label": "it_troubleshooting", "group": "it17", "source": "seed"}
+{"text": "error 500 when loading the HR portal?", "label": "it_troubleshooting", "group": "it17", "source": "augmented"}
+{"text": "error 500 when loading the hr portal", "label": "it_troubleshooting", "group": "it17", "source": "augmented"}
+{"text": "My laptop is extremely slow", "label": "it_troubleshooting", "group": "it09", "source": "seed"}
+{"text": "please help: my laptop is extremely slow", "label": "it_troubleshooting", "group": "it09", "source": "augmented"}
+{"text": "My laptop is xetremely slow", "label": "it_troubleshooting", "group": "it09", "source": "augmented"}
+{"text": "Computer freezes when I open several apps", "label": "it_troubleshooting", "group": "it09", "source": "seed"}
+{"text": "Computer freezes when I open sevreal apps", "label": "it_troubleshooting", "group": "it09", "source": "augmented"}
+{"text": "hey, computer freezes when I open several apps", "label": "it_troubleshooting", "group": "it09", "source": "augmented"}
+{"text": "the laptop fan is loud and everything lags", "label": "it_troubleshooting", "group": "it09", "source": "seed"}
+{"text": "the laptop fan is loud and everytihng lags", "label": "it_troubleshooting", "group": "it09", "source": "augmented"}
+{"text": "the laptop fan is loud and everything lags?", "label": "it_troubleshooting", "group": "it09", "source": "augmented"}
+{"text": "Battery drains in an hour", "label": "it_troubleshooting", "group": "it21", "source": "seed"}
+{"text": "hello team, battery drains in an hour", "label": "it_troubleshooting", "group": "it21", "source": "augmented"}
+{"text": "Battery rdains in an hour", "label": "it_troubleshooting", "group": "it21", "source": "augmented"}
+{"text": "My laptop battery is not charging", "label": "it_troubleshooting", "group": "it21", "source": "seed"}
+{"text": "my laptop battery is not charging", "label": "it_troubleshooting", "group": "it21", "source": "augmented"}
+{"text": "My alptop battery is not charging", "label": "it_troubleshooting", "group": "it21", "source": "augmented"}
+{"text": "charger plugged in but battery stays at 0%", "label": "it_troubleshooting", "group": "it21", "source": "seed"}
+{"text": "charger plugged in but battery stays at 0", "label": "it_troubleshooting", "group": "it21", "source": "augmented"}
+{"text": "hello team, charger plugged in but battery stays at 0%", "label": "it_troubleshooting", "group": "it21", "source": "augmented"}
+{"text": "The Wi-Fi in the office keeps disconnecting", "label": "it_troubleshooting", "group": "it04", "source": "seed"}
+{"text": "the wifi in the office keeps disconnecting", "label": "it_troubleshooting", "group": "it04", "source": "augmented"}
+{"text": "quick question: the Wi-Fi in the office keeps disconnecting", "label": "it_troubleshooting", "group": "it04", "source": "augmented"}
+{"text": "I can't connect to Orbitra-Corp wireless", "label": "it_troubleshooting", "group": "it04", "source": "seed"}
+{"text": "I can't connetc to Orbitra-Corp wireless", "label": "it_troubleshooting", "group": "it04", "source": "augmented"}
+{"text": "I can't connect to Orbitra-Corp wireless thanks", "label": "it_troubleshooting", "group": "it04", "source": "augmented"}
+{"text": "office wifi drops every few minutes", "label": "it_troubleshooting", "group": "it04", "source": "seed"}
+{"text": "hey, office wifi drops every few minutes", "label": "it_troubleshooting", "group": "it04", "source": "augmented"}
+{"text": "office wifi drops every few minutes :)", "label": "it_troubleshooting", "group": "it04", "source": "augmented"}
+{"text": "The MFA app is not sending push notifications", "label": "it_troubleshooting", "group": "it11", "source": "seed"}
+{"text": "The MFA app is not esnding push notifications", "label": "it_troubleshooting", "group": "it11", "source": "augmented"}
+{"text": "the mfa app is not sending push notifications", "label": "it_troubleshooting", "group": "it11", "source": "augmented"}
+{"text": "Authenticator prompts never arrive on my phone", "label": "it_troubleshooting", "group": "it11", "source": "seed"}
+{"text": "Authenticator prompts never arriev on my phone", "label": "it_troubleshooting", "group": "it11", "source": "augmented"}
+{"text": "authenticator prompts never arrive on my phone", "label": "it_troubleshooting", "group": "it11", "source": "augmented"}
+{"text": "not getting the MFA approval request", "label": "it_troubleshooting", "group": "it11", "source": "seed"}
+{"text": "hello team, not getting the MFA approval request", "label": "it_troubleshooting", "group": "it11", "source": "augmented"}
+{"text": "not getting the mfa approval request", "label": "it_troubleshooting", "group": "it11", "source": "augmented"}
+{"text": "Zoom says my camera is in use by another app", "label": "it_troubleshooting", "group": "it23", "source": "seed"}
+{"text": "hey, zoom says my camera is in use by another app", "label": "it_troubleshooting", "group": "it23", "source": "augmented"}
+{"text": "Zoom says my camera is in use by another app asap", "label": "it_troubleshooting", "group": "it23", "source": "augmented"}
+{"text": "Webcam shows a black image", "label": "it_troubleshooting", "group": "it23", "source": "seed"}
+{"text": "please help: webcam shows a black image", "label": "it_troubleshooting", "group": "it23", "source": "augmented"}
+{"text": "webcam shows a black image", "label": "it_troubleshooting", "group": "it23", "source": "augmented"}
+{"text": "camera not working on the laptop", "label": "it_troubleshooting", "group": "it23", "source": "seed"}
+{"text": "camera not working on the lapotp", "label": "it_troubleshooting", "group": "it23", "source": "augmented"}
+{"text": "camera not working on the laptop thank you", "label": "it_troubleshooting", "group": "it23", "source": "augmented"}
+{"text": "The expense app keeps crashing on upload", "label": "it_troubleshooting", "group": "it30", "source": "seed"}
+{"text": "The expense app keeps crashing on upload thanks", "label": "it_troubleshooting", "group": "it30", "source": "augmented"}
+{"text": "hello team, the expense app keeps crashing on upload", "label": "it_troubleshooting", "group": "it30", "source": "augmented"}
+{"text": "OrbitExpense won't accept my receipt photo", "label": "it_troubleshooting", "group": "it30", "source": "seed"}
+{"text": "OrbitExepnse won't accept my receipt photo", "label": "it_troubleshooting", "group": "it30", "source": "augmented"}
+{"text": "orbitexpense wont accept my receipt photo", "label": "it_troubleshooting", "group": "it30", "source": "augmented"}
+{"text": "receipt upload fails with an error", "label": "it_troubleshooting", "group": "it30", "source": "seed"}
+{"text": "urgent: receipt upload fails with an error", "label": "it_troubleshooting", "group": "it30", "source": "augmented"}
+{"text": "receipt upload fails with an error?", "label": "it_troubleshooting", "group": "it30", "source": "augmented"}
+{"text": "Calendar invites are not showing up", "label": "it_troubleshooting", "group": "it22", "source": "seed"}
+{"text": "hello team, calendar invites are not showing up", "label": "it_troubleshooting", "group": "it22", "source": "augmented"}
+{"text": "Calenadr invites are not showing up", "label": "it_troubleshooting", "group": "it22", "source": "augmented"}
+{"text": "Meetings disappear from my calendar", "label": "it_troubleshooting", "group": "it22", "source": "seed"}
+{"text": "Meteings disappear from my calendar", "label": "it_troubleshooting", "group": "it22", "source": "augmented"}
+{"text": "hello team, meetings disappear from my calendar", "label": "it_troubleshooting", "group": "it22", "source": "augmented"}
+{"text": "outlook calendar out of sync", "label": "it_troubleshooting", "group": "it22", "source": "seed"}
+{"text": "outlook aclendar out of sync", "label": "it_troubleshooting", "group": "it22", "source": "augmented"}
+{"text": "outlook calendar out of sync?", "label": "it_troubleshooting", "group": "it22", "source": "augmented"}
+{"text": "I get a certificate warning on the intranet", "label": "it_troubleshooting", "group": "it14", "source": "seed"}
+{"text": "please help: i get a certificate warning on the intranet", "label": "it_troubleshooting", "group": "it14", "source": "augmented"}
+{"text": "I get a certificate warning on the intranet :)", "label": "it_troubleshooting", "group": "it14", "source": "augmented"}
+{"text": "Browser says the connection to the HR portal is not private", "label": "it_troubleshooting", "group": "it14", "source": "seed"}
+{"text": "browser says the connection to the hr portal is not private", "label": "it_troubleshooting", "group": "it14", "source": "augmented"}
+{"text": "please help: browser says the connection to the HR portal is not private", "label": "it_troubleshooting", "group": "it14", "source": "augmented"}
+{"text": "ssl error when opening orbithr", "label": "it_troubleshooting", "group": "it14", "source": "seed"}
+{"text": "ssl error when opening orbithr thanks", "label": "it_troubleshooting", "group": "it14", "source": "augmented"}
+{"text": "please help: ssl error when opening orbithr", "label": "it_troubleshooting", "group": "it14", "source": "augmented"}
+{"text": "Emails are not syncing on my phone", "label": "it_troubleshooting", "group": "it19", "source": "seed"}
+{"text": "please help: emails are not syncing on my phone", "label": "it_troubleshooting", "group": "it19", "source": "augmented"}
+{"text": "mEails are not syncing on my phone", "label": "it_troubleshooting", "group": "it19", "source": "augmented"}
+{"text": "Work email stopped updating on my mobile", "label": "it_troubleshooting", "group": "it19", "source": "seed"}
+{"text": "Work email stopped updatnig on my mobile", "label": "it_troubleshooting", "group": "it19", "source": "augmented"}
+{"text": "Work email stopped updating on my mobile :)", "label": "it_troubleshooting", "group": "it19", "source": "augmented"}
+{"text": "company portal app says device not compliant", "label": "it_troubleshooting", "group": "it19", "source": "seed"}
+{"text": "compnay portal app says device not compliant", "label": "it_troubleshooting", "group": "it19", "source": "augmented"}
+{"text": "please help: company portal app says device not compliant", "label": "it_troubleshooting", "group": "it19", "source": "augmented"}
+{"text": "My account got locked after too many attempts", "label": "it_troubleshooting", "group": "it18", "source": "seed"}
+{"text": "My account got locked aftre too many attempts", "label": "it_troubleshooting", "group": "it18", "source": "augmented"}
+{"text": "hey, my account got locked after too many attempts", "label": "it_troubleshooting", "group": "it18", "source": "augmented"}
+{"text": "It says my account is locked out", "label": "it_troubleshooting", "group": "it18", "source": "seed"}
+{"text": "It says my accuont is locked out", "label": "it_troubleshooting", "group": "it18", "source": "augmented"}
+{"text": "it says my account is locked out", "label": "it_troubleshooting", "group": "it18", "source": "augmented"}
+{"text": "locked out of windows after typing the wrong password", "label": "it_troubleshooting", "group": "it18", "source": "seed"}
+{"text": "locked out of windows after typing the wrong password thanks", "label": "it_troubleshooting", "group": "it18", "source": "augmented"}
+{"text": "locked out of windows aftre typing the wrong password", "label": "it_troubleshooting", "group": "it18", "source": "augmented"}
+{"text": "OneDrive is not syncing my files", "label": "it_troubleshooting", "group": "it25", "source": "seed"}
+{"text": "onedrive is not syncing my files", "label": "it_troubleshooting", "group": "it25", "source": "augmented"}
+{"text": "OneDrive is not syncing my files thanks", "label": "it_troubleshooting", "group": "it25", "source": "augmented"}
+{"text": "Files show a red cross in OneDrive", "label": "it_troubleshooting", "group": "it25", "source": "seed"}
+{"text": "Files show a red cross in OneDrive asap", "label": "it_troubleshooting", "group": "it25", "source": "augmented"}
+{"text": "Filse show a red cross in OneDrive", "label": "it_troubleshooting", "group": "it25", "source": "augmented"}
+{"text": "sync is paused and won't resume", "label": "it_troubleshooting", "group": "it25", "source": "seed"}
+{"text": "sync is paused and wont resume", "label": "it_troubleshooting", "group": "it25", "source": "augmented"}
+{"text": "quick question: sync is paused and won't resume", "label": "it_troubleshooting", "group": "it25", "source": "augmented"}
+{"text": "My keyboard stopped working", "label": "it_troubleshooting", "group": "it16", "source": "seed"}
+{"text": "My ekyboard stopped working", "label": "it_troubleshooting", "group": "it16", "source": "augmented"}
+{"text": "my keyboard stopped working", "label": "it_troubleshooting", "group": "it16", "source": "augmented"}
+{"text": "Some keys on my laptop keyboard don't respond", "label": "it_troubleshooting", "group": "it16", "source": "seed"}
+{"text": "some keys on my laptop keyboard dont respond", "label": "it_troubleshooting", "group": "it16", "source": "augmented"}
+{"text": "hey, some keys on my laptop keyboard don't respond", "label": "it_troubleshooting", "group": "it16", "source": "augmented"}
+{"text": "trackpad not responding", "label": "it_troubleshooting", "group": "it16", "source": "seed"}
+{"text": "please help: trackpad not responding", "label": "it_troubleshooting", "group": "it16", "source": "augmented"}
+{"text": "trackpad not ersponding", "label": "it_troubleshooting", "group": "it16", "source": "augmented"}
+{"text": "Teams audio is not working in meetings", "label": "it_troubleshooting", "group": "it08", "source": "seed"}
+{"text": "teams audio is not working in meetings", "label": "it_troubleshooting", "group": "it08", "source": "augmented"}
+{"text": "Teams audio is not working in meetings thanks", "label": "it_troubleshooting", "group": "it08", "source": "augmented"}
+{"text": "Nobody can hear me on Teams calls", "label": "it_troubleshooting", "group": "it08", "source": "seed"}
+{"text": "hello team, nobody can hear me on Teams calls", "label": "it_troubleshooting", "group": "it08", "source": "augmented"}
+{"text": "nobody can hear me on teams calls", "label": "it_troubleshooting", "group": "it08", "source": "augmented"}
+{"text": "my microphone isn't detected in video calls", "label": "it_troubleshooting", "group": "it08", "source": "seed"}
+{"text": "my micropohne isn't detected in video calls", "label": "it_troubleshooting", "group": "it08", "source": "augmented"}
+{"text": "quick question: my microphone isn't detected in video calls", "label": "it_troubleshooting", "group": "it08", "source": "augmented"}
+{"text": "I can't install the software, it says admin rights needed", "label": "it_troubleshooting", "group": "it28", "source": "seed"}
+{"text": "hey, i can't install the software, it says admin rights needed", "label": "it_troubleshooting", "group": "it28", "source": "augmented"}
+{"text": "I can't nistall the software, it says admin rights needed", "label": "it_troubleshooting", "group": "it28", "source": "augmented"}
+{"text": "Installer blocked by the company policy", "label": "it_troubleshooting", "group": "it28", "source": "seed"}
+{"text": "hey, installer blocked by the company policy", "label": "it_troubleshooting", "group": "it28", "source": "augmented"}
+{"text": "installer blocked by the company policy", "label": "it_troubleshooting", "group": "it28", "source": "augmented"}
+{"text": "setup fails with access denied", "label": "it_troubleshooting", "group": "it28", "source": "seed"}
+{"text": "setup fails with access denied thank you", "label": "it_troubleshooting", "group": "it28", "source": "augmented"}
+{"text": "hey, setup fails with access denied", "label": "it_troubleshooting", "group": "it28", "source": "augmented"}
+{"text": "My external monitor isn't detected", "label": "it_troubleshooting", "group": "it12", "source": "seed"}
+{"text": "My external monitor isn't detected asap", "label": "it_troubleshooting", "group": "it12", "source": "augmented"}
+{"text": "my external monitor isnt detected", "label": "it_troubleshooting", "group": "it12", "source": "augmented"}
+{"text": "Second screen stays black when I plug in the dock", "label": "it_troubleshooting", "group": "it12", "source": "seed"}
+{"text": "Second screen stays lback when I plug in the dock", "label": "it_troubleshooting", "group": "it12", "source": "augmented"}
+{"text": "Second screen stays black when I plug in the dock pls", "label": "it_troubleshooting", "group": "it12", "source": "augmented"}
+{"text": "docking station not showing display", "label": "it_troubleshooting", "group": "it12", "source": "seed"}
+{"text": "docking station not showign display", "label": "it_troubleshooting", "group": "it12", "source": "augmented"}
+{"text": "docking station not showing display asap", "label": "it_troubleshooting", "group": "it12", "source": "augmented"}
+{"text": "Install the latest drivers on my workstation", "label": "it_action", "group": "ia24", "source": "seed"}
+{"text": "Intsall the latest drivers on my workstation", "label": "it_action", "group": "ia24", "source": "augmented"}
+{"text": "Install the latest drivers on my workstation :)", "label": "it_action", "group": "ia24", "source": "augmented"}
+{"text": "Please update my graphics drivers", "label": "it_action", "group": "ia24", "source": "seed"}
+{"text": "please update my graphics drivers", "label": "it_action", "group": "ia24", "source": "augmented"}
+{"text": "Please update my graphics drivers asap", "label": "it_action", "group": "ia24", "source": "augmented"}
+{"text": "schedule a reimage of my laptop", "label": "it_action", "group": "ia24", "source": "seed"}
+{"text": "schedlue a reimage of my laptop", "label": "it_action", "group": "ia24", "source": "augmented"}
+{"text": "schedule a reimage of my laptop thank you", "label": "it_action", "group": "ia24", "source": "augmented"}
+{"text": "Open a ticket to fix the printer on floor 3", "label": "it_action", "group": "ia26", "source": "seed"}
+{"text": "Open a ticekt to fix the printer on floor 3", "label": "it_action", "group": "ia26", "source": "augmented"}
+{"text": "Open a ticket to fix the printer on floor 3 asap", "label": "it_action", "group": "ia26", "source": "augmented"}
+{"text": "Log a request for the broken printer", "label": "it_action", "group": "ia26", "source": "seed"}
+{"text": "Log a request for the broken rpinter", "label": "it_action", "group": "ia26", "source": "augmented"}
+{"text": "Log a request for the broken printer pls", "label": "it_action", "group": "ia26", "source": "augmented"}
+{"text": "please create a facilities IT ticket for the printer", "label": "it_action", "group": "ia26", "source": "seed"}
+{"text": "please create a facliities IT ticket for the printer", "label": "it_action", "group": "ia26", "source": "augmented"}
+{"text": "please create a facilities IT ticket for the printer pls", "label": "it_action", "group": "ia26", "source": "augmented"}
+{"text": "Ship my laptop to my home address", "label": "it_action", "group": "ia21", "source": "seed"}
+{"text": "quick question: ship my laptop to my home address", "label": "it_action", "group": "ia21", "source": "augmented"}
+{"text": "ship my laptop to my home address", "label": "it_action", "group": "ia21", "source": "augmented"}
+{"text": "Arrange a courier to collect my old laptop", "label": "it_action", "group": "ia21", "source": "seed"}
+{"text": "Arrange a courier to collect my old laptop thanks", "label": "it_action", "group": "ia21", "source": "augmented"}
+{"text": "arrange a courier to collect my old laptop", "label": "it_action", "group": "ia21", "source": "augmented"}
+{"text": "please schedule a pickup of my returned device", "label": "it_action", "group": "ia21", "source": "seed"}
+{"text": "please help: please schedule a pickup of my returned device", "label": "it_action", "group": "ia21", "source": "augmented"}
+{"text": "please schedule a ipckup of my returned device", "label": "it_action", "group": "ia21", "source": "augmented"}
+{"text": "Create a GitHub repo for the payments team", "label": "it_action", "group": "ia11", "source": "seed"}
+{"text": "Create a GituHb repo for the payments team", "label": "it_action", "group": "ia11", "source": "augmented"}
+{"text": "create a github repo for the payments team", "label": "it_action", "group": "ia11", "source": "augmented"}
+{"text": "Please set up a new repository named billing-api", "label": "it_action", "group": "ia11", "source": "seed"}
+{"text": "Please set up a new repository named billing-api pls", "label": "it_action", "group": "ia11", "source": "augmented"}
+{"text": "hey, please set up a new repository named billing-api", "label": "it_action", "group": "ia11", "source": "augmented"}
+{"text": "need a new git repo created", "label": "it_action", "group": "ia11", "source": "seed"}
+{"text": "hi, need a new git repo created", "label": "it_action", "group": "ia11", "source": "augmented"}
+{"text": "need a new git repo created asap", "label": "it_action", "group": "ia11", "source": "augmented"}
+{"text": "Enroll my personal phone in the Company Portal for me", "label": "it_action", "group": "ia17", "source": "seed"}
+{"text": "urgent: enroll my personal phone in the Company Portal for me", "label": "it_action", "group": "ia17", "source": "augmented"}
+{"text": "enroll my personal phone in the company portal for me", "label": "it_action", "group": "ia17", "source": "augmented"}
+{"text": "Please register my new phone for work email", "label": "it_action", "group": "ia17", "source": "seed"}
+{"text": "please help: please register my new phone for work email", "label": "it_action", "group": "ia17", "source": "augmented"}
+{"text": "Please register my new phone for work email asap", "label": "it_action", "group": "ia17", "source": "augmented"}
+{"text": "set up mdm on my mobile", "label": "it_action", "group": "ia17", "source": "seed"}
+{"text": "set up mdm on my moblie", "label": "it_action", "group": "ia17", "source": "augmented"}
+{"text": "quick question: set up mdm on my mobile", "label": "it_action", "group": "ia17", "source": "augmented"}
+{"text": "Give me access to the finance SharePoint site", "label": "it_action", "group": "ia02", "source": "seed"}
+{"text": "give me access to the finance sharepoint site", "label": "it_action", "group": "ia02", "source": "augmented"}
+{"text": "Give me access to the finance SharePoint site thank you", "label": "it_action", "group": "ia02", "source": "augmented"}
+{"text": "I need access to the Finance folder", "label": "it_action", "group": "ia02", "source": "seed"}
+{"text": "i need access to the finance folder", "label": "it_action", "group": "ia02", "source": "augmented"}
+{"text": "hi, i need access to the Finance folder", "label": "it_action", "group": "ia02", "source": "augmented"}
+{"text": "please grant me read access to the finance share", "label": "it_action", "group": "ia02", "source": "seed"}
+{"text": "please grant me read access to the finance share pls", "label": "it_action", "group": "ia02", "source": "augmented"}
+{"text": "please grant me read access to the fniance share", "label": "it_action", "group": "ia02", "source": "augmented"}
+{"text": "Raise a ticket for my broken screen", "label": "it_action", "group": "ia03", "source": "seed"}
+{"text": "Raise a ticket for my broken screen pls", "label": "it_action", "group": "ia03", "source": "augmented"}
+{"text": "hello team, raise a ticket for my broken screen", "label": "it_action", "group": "ia03", "source": "augmented"}
+{"text": "Create an IT ticket: laptop screen cracked", "label": "it_action", "group": "ia03", "source": "seed"}
+{"text": "hello team, create an IT ticket: laptop screen cracked", "label": "it_action", "group": "ia03", "source": "augmented"}
+{"text": "Create an IT ticket: lapotp screen cracked", "label": "it_action", "group": "ia03", "source": "augmented"}
+{"text": "open a P3 ticket for my damaged display", "label": "it_action", "group": "ia03", "source": "seed"}
+{"text": "open a P3 ticket for my damaged display asap", "label": "it_action", "group": "ia03", "source": "augmented"}
+{"text": "please help: open a P3 ticket for my damaged display", "label": "it_action", "group": "ia03", "source": "augmented"}
+{"text": "Increase my mailbox size", "label": "it_action", "group": "ia12", "source": "seed"}
+{"text": "increase my mailbox size", "label": "it_action", "group": "ia12", "source": "augmented"}
+{"text": "urgent: increase my mailbox size", "label": "it_action", "group": "ia12", "source": "augmented"}
+{"text": "My mailbox is full, please give me more quota", "label": "it_action", "group": "ia12", "source": "seed"}
+{"text": "My mailbox is full, please give me more quota?", "label": "it_action", "group": "ia12", "source": "augmented"}
+{"text": "hello team, my mailbox is full, please give me more quota", "label": "it_action", "group": "ia12", "source": "augmented"}
+{"text": "request more email storage", "label": "it_action", "group": "ia12", "source": "seed"}
+{"text": "request more email storage :)", "label": "it_action", "group": "ia12", "source": "augmented"}
+{"text": "requets more email storage", "label": "it_action", "group": "ia12", "source": "augmented"}
+{"text": "Add me to the engineering distribution list", "label": "it_action", "group": "ia07", "source": "seed"}
+{"text": "hey, add me to the engineering distribution list", "label": "it_action", "group": "ia07", "source": "augmented"}
+{"text": "add me to the engineering distribution list", "label": "it_action", "group": "ia07", "source": "augmented"}
+{"text": "Subscribe me to the eng-all mailing list", "label": "it_action", "group": "ia07", "source": "seed"}
+{"text": "Sbuscribe me to the eng-all mailing list", "label": "it_action", "group": "ia07", "source": "augmented"}
+{"text": "hey, subscribe me to the eng-all mailing list", "label": "it_action", "group": "ia07", "source": "augmented"}
+{"text": "please add me to the dl for the platform team", "label": "it_action", "group": "ia07", "source": "seed"}
+{"text": "please add me to the dl for the platform team pls", "label": "it_action", "group": "ia07", "source": "augmented"}
+{"text": "pleaes add me to the dl for the platform team", "label": "it_action", "group": "ia07", "source": "augmented"}
+{"text": "Create a new email alias for our team", "label": "it_action", "group": "ia22", "source": "seed"}
+{"text": "Create a new emali alias for our team", "label": "it_action", "group": "ia22", "source": "augmented"}
+{"text": "Create a new email alias for our team thank you", "label": "it_action", "group": "ia22", "source": "augmented"}
+{"text": "Set up a shared mailbox called support-india", "label": "it_action", "group": "ia22", "source": "seed"}
+{"text": "set up a shared mailbox called supportindia", "label": "it_action", "group": "ia22", "source": "augmented"}
+{"text": "Set up a shared mailbox caleld support-india", "label": "it_action", "group": "ia22", "source": "augmented"}
+{"text": "need a group mailbox created", "label": "it_action", "group": "ia22", "source": "seed"}
+{"text": "hi, need a group mailbox created", "label": "it_action", "group": "ia22", "source": "augmented"}
+{"text": "need a group mailbox created :)", "label": "it_action", "group": "ia22", "source": "augmented"}
+{"text": "I need temporary admin rights for 8 hours", "label": "it_action", "group": "ia08", "source": "seed"}
+{"text": "I need temporary admin rights for 8 hours pls", "label": "it_action", "group": "ia08", "source": "augmented"}
+{"text": "I need temporary adimn rights for 8 hours", "label": "it_action", "group": "ia08", "source": "augmented"}
+{"text": "Grant me local admin elevation for today", "label": "it_action", "group": "ia08", "source": "seed"}
+{"text": "Grant me local admin elevation for today thank you", "label": "it_action", "group": "ia08", "source": "augmented"}
+{"text": "Grant me loacl admin elevation for today", "label": "it_action", "group": "ia08", "source": "augmented"}
+{"text": "request admin access to install drivers", "label": "it_action", "group": "ia08", "source": "seed"}
+{"text": "hello team, request admin access to install drivers", "label": "it_action", "group": "ia08", "source": "augmented"}
+{"text": "request damin access to install drivers", "label": "it_action", "group": "ia08", "source": "augmented"}
+{"text": "Escalate my IT ticket, it's been open for a week", "label": "it_action", "group": "ia18", "source": "seed"}
+{"text": "hello team, escalate my IT ticket, it's been open for a week", "label": "it_action", "group": "ia18", "source": "augmented"}
+{"text": "Escalate my IT ticket, it's been open for a week :)", "label": "it_action", "group": "ia18", "source": "augmented"}
+{"text": "Please expedite ticket INC-2231", "label": "it_action", "group": "ia18", "source": "seed"}
+{"text": "Please expedite ticket INC-2231?", "label": "it_action", "group": "ia18", "source": "augmented"}
+{"text": "please expedite ticket inc2231", "label": "it_action", "group": "ia18", "source": "augmented"}
+{"text": "can you bump the priority of my open ticket", "label": "it_action", "group": "ia18", "source": "seed"}
+{"text": "can you bump the priority of my open ticket thanks", "label": "it_action", "group": "ia18", "source": "augmented"}
+{"text": "hello team, can you bump the priority of my open ticket", "label": "it_action", "group": "ia18", "source": "augmented"}
+{"text": "Reset the password for the shared test account", "label": "it_action", "group": "ia16", "source": "seed"}
+{"text": "Reset the password for the shared test account?", "label": "it_action", "group": "ia16", "source": "augmented"}
+{"text": "hey, reset the password for the shared test account", "label": "it_action", "group": "ia16", "source": "augmented"}
+{"text": "Rotate the credentials of our team service account", "label": "it_action", "group": "ia16", "source": "seed"}
+{"text": "Rotate the credentials of our team service account pls", "label": "it_action", "group": "ia16", "source": "augmented"}
+{"text": "Rotate the credentials of our team service acocunt", "label": "it_action", "group": "ia16", "source": "augmented"}
+{"text": "please change the password of the qa mailbox", "label": "it_action", "group": "ia16", "source": "seed"}
+{"text": "please change the password of the qa mailbox thank you", "label": "it_action", "group": "ia16", "source": "augmented"}
+{"text": "hey, please change the password of the qa mailbox", "label": "it_action", "group": "ia16", "source": "augmented"}
+{"text": "Restore a deleted file from last week's backup", "label": "it_action", "group": "ia19", "source": "seed"}
+{"text": "restore a deleted file from last weeks backup", "label": "it_action", "group": "ia19", "source": "augmented"}
+{"text": "Restore a deleted file from last week's bacukp", "label": "it_action", "group": "ia19", "source": "augmented"}
+{"text": "Recover the folder I deleted from the shared drive", "label": "it_action", "group": "ia19", "source": "seed"}
+{"text": "quick question: recover the folder I deleted from the shared drive", "label": "it_action", "group": "ia19", "source": "augmented"}
+{"text": "Recover the folder I deleted from the shared drive thank you", "label": "it_action", "group": "ia19", "source": "augmented"}
+{"text": "please restore my files from backup", "label": "it_action", "group": "ia19", "source": "seed"}
+{"text": "please restore my files from backup?", "label": "it_action", "group": "ia19", "source": "augmented"}
+{"text": "please help: please restore my files from backup", "label": "it_action", "group": "ia19", "source": "augmented"}
+{"text": "Unlock my account please", "label": "it_action", "group": "ia05", "source": "seed"}
+{"text": "Unlock my account please?", "label": "it_action", "group": "ia05", "source": "augmented"}
+{"text": "unlock my account please", "label": "it_action", "group": "ia05", "source": "augmented"}
+{"text": "Can you unlock my user account", "label": "it_action", "group": "ia05", "source": "seed"}
+{"text": "Can you unolck my user account", "label": "it_action", "group": "ia05", "source": "augmented"}
+{"text": "Can you unlock my user account?", "label": "it_action", "group": "ia05", "source": "augmented"}
+{"text": "please reset my lockout", "label": "it_action", "group": "ia05", "source": "seed"}
+{"text": "please rseet my lockout", "label": "it_action", "group": "ia05", "source": "augmented"}
+{"text": "hi, please reset my lockout", "label": "it_action", "group": "ia05", "source": "augmented"}
+{"text": "Book a meeting room AV setup for Friday", "label": "it_action", "group": "ia13", "source": "seed"}
+{"text": "book a meeting room av setup for friday", "label": "it_action", "group": "ia13", "source": "augmented"}
+{"text": "Book a meeting room AV setup for Firday", "label": "it_action", "group": "ia13", "source": "augmented"}
+{"text": "Arrange a projector for the town hall", "label": "it_action", "group": "ia13", "source": "seed"}
+{"text": "Arraneg a projector for the town hall", "label": "it_action", "group": "ia13", "source": "augmented"}
+{"text": "arrange a projector for the town hall", "label": "it_action", "group": "ia13", "source": "augmented"}
+{"text": "please set up the conference room for a hybrid call", "label": "it_action", "group": "ia13", "source": "seed"}
+{"text": "please set up the conference room for a hybird call", "label": "it_action", "group": "ia13", "source": "augmented"}
+{"text": "urgent: please set up the conference room for a hybrid call", "label": "it_action", "group": "ia13", "source": "augmented"}
+{"text": "Please map the finance network drive on my laptop", "label": "it_action", "group": "ia27", "source": "seed"}
+{"text": "hey, please map the finance network drive on my laptop", "label": "it_action", "group": "ia27", "source": "augmented"}
+{"text": "Please map the finance network rdive on my laptop", "label": "it_action", "group": "ia27", "source": "augmented"}
+{"text": "Set up the shared drive shortcut for me", "label": "it_action", "group": "ia27", "source": "seed"}
+{"text": "Set up the shared drive shrotcut for me", "label": "it_action", "group": "ia27", "source": "augmented"}
+{"text": "Set up the shared drive shortcut for me :)", "label": "it_action", "group": "ia27", "source": "augmented"}
+{"text": "add the team drive to my computer", "label": "it_action", "group": "ia27", "source": "seed"}
+{"text": "add the team drive to my computer thank you", "label": "it_action", "group": "ia27", "source": "augmented"}
+{"text": "add the team drive to my computre", "label": "it_action", "group": "ia27", "source": "augmented"}
+{"text": "Whitelist this website for me", "label": "it_action", "group": "ia20", "source": "seed"}
+{"text": "hey, whitelist this website for me", "label": "it_action", "group": "ia20", "source": "augmented"}
+{"text": "Whitelist this webiste for me", "label": "it_action", "group": "ia20", "source": "augmented"}
+{"text": "Unblock github gists on the proxy", "label": "it_action", "group": "ia20", "source": "seed"}
+{"text": "urgent: unblock github gists on the proxy", "label": "it_action", "group": "ia20", "source": "augmented"}
+{"text": "Unbolck github gists on the proxy", "label": "it_action", "group": "ia20", "source": "augmented"}
+{"text": "please allow access to a blocked site", "label": "it_action", "group": "ia20", "source": "seed"}
+{"text": "please allow access to a lbocked site", "label": "it_action", "group": "ia20", "source": "augmented"}
+{"text": "hi, please allow access to a blocked site", "label": "it_action", "group": "ia20", "source": "augmented"}
+{"text": "Set up a VPN account for our new contractor", "label": "it_action", "group": "ia09", "source": "seed"}
+{"text": "set up a vpn account for our new contractor", "label": "it_action", "group": "ia09", "source": "augmented"}
+{"text": "Set up a VPN account for our new contractor thank you", "label": "it_action", "group": "ia09", "source": "augmented"}
+{"text": "Create VPN access for a vendor joining Monday", "label": "it_action", "group": "ia09", "source": "seed"}
+{"text": "create vpn access for a vendor joining monday", "label": "it_action", "group": "ia09", "source": "augmented"}
+{"text": "Create VPN access for a vendor joiinng Monday", "label": "it_action", "group": "ia09", "source": "augmented"}
+{"text": "please provision vpn for an external consultant", "label": "it_action", "group": "ia09", "source": "seed"}
+{"text": "please provision vpn for an external consultant pls", "label": "it_action", "group": "ia09", "source": "augmented"}
+{"text": "please provision vpn for an external ocnsultant", "label": "it_action", "group": "ia09", "source": "augmented"}
+{"text": "I need a Jira license", "label": "it_action", "group": "ia15", "source": "seed"}
+{"text": "I need a Jira license?", "label": "it_action", "group": "ia15", "source": "augmented"}
+{"text": "I need a Jira lciense", "label": "it_action", "group": "ia15", "source": "augmented"}
+{"text": "Assign me a Figma seat", "label": "it_action", "group": "ia15", "source": "seed"}
+{"text": "hey, assign me a Figma seat", "label": "it_action", "group": "ia15", "source": "augmented"}
+{"text": "Assign me a Figma seat thank you", "label": "it_action", "group": "ia15", "source": "augmented"}
+{"text": "please provision a license for Tableau", "label": "it_action", "group": "ia15", "source": "seed"}
+{"text": "quick question: please provision a license for Tableau", "label": "it_action", "group": "ia15", "source": "augmented"}
+{"text": "please provision a licnese for Tableau", "label": "it_action", "group": "ia15", "source": "augmented"}
+{"text": "Apply for leave from 10 to 12 March", "label": "hr_action", "group": "hr01", "source": "seed"}
+{"text": "apply for leave from 10 to 12 march", "label": "hr_action", "group": "hr01", "source": "augmented"}
+{"text": "hi, apply for leave from 10 to 12 March", "label": "hr_action", "group": "hr01", "source": "augmented"}
+{"text": "I want to take 3 days off next week", "label": "hr_action", "group": "hr01", "source": "seed"}
+{"text": "urgent: i want to take 3 days off next week", "label": "hr_action", "group": "hr01", "source": "augmented"}
+{"text": "i want to take 3 days off next week", "label": "hr_action", "group": "hr01", "source": "augmented"}
+{"text": "please book annual leave for Friday", "label": "hr_action", "group": "hr01", "source": "seed"}
+{"text": "please book annual leave for friday", "label": "hr_action", "group": "hr01", "source": "augmented"}
+{"text": "please help: please book annual leave for Friday", "label": "hr_action", "group": "hr01", "source": "augmented"}
+{"text": "Apply for a salary advance", "label": "hr_action", "group": "hr22", "source": "seed"}
+{"text": "apply for a salary advance", "label": "hr_action", "group": "hr22", "source": "augmented"}
+{"text": "hey, apply for a salary advance", "label": "hr_action", "group": "hr22", "source": "augmented"}
+{"text": "I need a loan against salary", "label": "hr_action", "group": "hr22", "source": "seed"}
+{"text": "quick question: i need a loan against salary", "label": "hr_action", "group": "hr22", "source": "augmented"}
+{"text": "i need a loan against salary", "label": "hr_action", "group": "hr22", "source": "augmented"}
+{"text": "request an advance on next month's pay", "label": "hr_action", "group": "hr22", "source": "seed"}
+{"text": "request an advance on next months pay", "label": "hr_action", "group": "hr22", "source": "augmented"}
+{"text": "request an advance on next month's pay pls", "label": "hr_action", "group": "hr22", "source": "augmented"}
+{"text": "Add my newborn to my health insurance", "label": "hr_action", "group": "hr08", "source": "seed"}
+{"text": "hey, add my newborn to my health insurance", "label": "hr_action", "group": "hr08", "source": "augmented"}
+{"text": "Add my newborn to my health insurance?", "label": "hr_action", "group": "hr08", "source": "augmented"}
+{"text": "Enroll my spouse in the medical plan", "label": "hr_action", "group": "hr08", "source": "seed"}
+{"text": "enroll my spouse in the medical plan", "label": "hr_action", "group": "hr08", "source": "augmented"}
+{"text": "hello team, enroll my spouse in the medical plan", "label": "hr_action", "group": "hr08", "source": "augmented"}
+{"text": "please add my daughter as a dependant", "label": "hr_action", "group": "hr08", "source": "seed"}
+{"text": "please add my daughter as a dependant asap", "label": "hr_action", "group": "hr08", "source": "augmented"}
+{"text": "lpease add my daughter as a dependant", "label": "hr_action", "group": "hr08", "source": "augmented"}
+{"text": "Update my bank account details", "label": "hr_action", "group": "hr04", "source": "seed"}
+{"text": "update my bank account details", "label": "hr_action", "group": "hr04", "source": "augmented"}
+{"text": "urgent: update my bank account details", "label": "hr_action", "group": "hr04", "source": "augmented"}
+{"text": "I changed banks, please update my salary account", "label": "hr_action", "group": "hr04", "source": "seed"}
+{"text": "I changed banks, please updaet my salary account", "label": "hr_action", "group": "hr04", "source": "augmented"}
+{"text": "hey, i changed banks, please update my salary account", "label": "hr_action", "group": "hr04", "source": "augmented"}
+{"text": "change the account where my salary goes", "label": "hr_action", "group": "hr04", "source": "seed"}
+{"text": "change the account where my salary goes :)", "label": "hr_action", "group": "hr04", "source": "augmented"}
+{"text": "chagne the account where my salary goes", "label": "hr_action", "group": "hr04", "source": "augmented"}
+{"text": "Apply for sick leave for today", "label": "hr_action", "group": "hr10", "source": "seed"}
+{"text": "apply for sick leave for today", "label": "hr_action", "group": "hr10", "source": "augmented"}
+{"text": "please help: apply for sick leave for today", "label": "hr_action", "group": "hr10", "source": "augmented"}
+{"text": "I'm unwell, mark me on sick leave", "label": "hr_action", "group": "hr10", "source": "seed"}
+{"text": "I'm unwell, mark me on sick elave", "label": "hr_action", "group": "hr10", "source": "augmented"}
+{"text": "hello team, i'm unwell, mark me on sick leave", "label": "hr_action", "group": "hr10", "source": "augmented"}
+{"text": "log a sick day for yesterday", "label": "hr_action", "group": "hr10", "source": "seed"}
+{"text": "log a sick day for eysterday", "label": "hr_action", "group": "hr10", "source": "augmented"}
+{"text": "quick question: log a sick day for yesterday", "label": "hr_action", "group": "hr10", "source": "augmented"}
+{"text": "Enroll me in the mandatory POSH training", "label": "hr_action", "group": "hr18", "source": "seed"}
+{"text": "Enroll me in the mandatory POSH tarining", "label": "hr_action", "group": "hr18", "source": "augmented"}
+{"text": "enroll me in the mandatory posh training", "label": "hr_action", "group": "hr18", "source": "augmented"}
+{"text": "Register me for the leadership course", "label": "hr_action", "group": "hr18", "source": "seed"}
+{"text": "register me for the leadership course", "label": "hr_action", "group": "hr18", "source": "augmented"}
+{"text": "urgent: register me for the leadership course", "label": "hr_action", "group": "hr18", "source": "augmented"}
+{"text": "sign me up for the security awareness module", "label": "hr_action", "group": "hr18", "source": "seed"}
+{"text": "quick question: sign me up for the security awareness module", "label": "hr_action", "group": "hr18", "source": "augmented"}
+{"text": "sign me up for the security awareness module?", "label": "hr_action", "group": "hr18", "source": "augmented"}
+{"text": "Extend my probation review meeting", "label": "hr_action", "group": "hr28", "source": "seed"}
+{"text": "quick question: extend my probation review meeting", "label": "hr_action", "group": "hr28", "source": "augmented"}
+{"text": "Extend my probation review meeting?", "label": "hr_action", "group": "hr28", "source": "augmented"}
+{"text": "Schedule my probation confirmation", "label": "hr_action", "group": "hr28", "source": "seed"}
+{"text": "Schedule my probation confirmation?", "label": "hr_action", "group": "hr28", "source": "augmented"}
+{"text": "schedule my probation confirmation", "label": "hr_action", "group": "hr28", "source": "augmented"}
+{"text": "when is my confirmation review, please book it", "label": "hr_action", "group": "hr28", "source": "seed"}
+{"text": "when is my confirmation review, lpease book it", "label": "hr_action", "group": "hr28", "source": "augmented"}
+{"text": "quick question: when is my confirmation review, please book it", "label": "hr_action", "group": "hr28", "source": "augmented"}
+{"text": "I need an employment verification letter", "label": "hr_action", "group": "hr05", "source": "seed"}
+{"text": "i need an employment verification letter", "label": "hr_action", "group": "hr05", "source": "augmented"}
+{"text": "I need an employment verfiication letter", "label": "hr_action", "group": "hr05", "source": "augmented"}
+{"text": "Please issue an experience letter", "label": "hr_action", "group": "hr05", "source": "seed"}
+{"text": "hey, please issue an experience letter", "label": "hr_action", "group": "hr05", "source": "augmented"}
+{"text": "Please sisue an experience letter", "label": "hr_action", "group": "hr05", "source": "augmented"}
+{"text": "generate a salary certificate for my visa application", "label": "hr_action", "group": "hr05", "source": "seed"}
+{"text": "generate a salary certificate for my visa applciation", "label": "hr_action", "group": "hr05", "source": "augmented"}
+{"text": "hey, generate a salary certificate for my visa application", "label": "hr_action", "group": "hr05", "source": "augmented"}
+{"text": "Request a work from abroad approval for June", "label": "hr_action", "group": "hr17", "source": "seed"}
+{"text": "hi, request a work from abroad approval for June", "label": "hr_action", "group": "hr17", "source": "augmented"}
+{"text": "request a work from abroad approval for june", "label": "hr_action", "group": "hr17", "source": "augmented"}
+{"text": "Apply to work from Dubai for two weeks", "label": "hr_action", "group": "hr17", "source": "seed"}
+{"text": "hello team, apply to work from Dubai for two weeks", "label": "hr_action", "group": "hr17", "source": "augmented"}
+{"text": "apply to work from dubai for two weeks", "label": "hr_action", "group": "hr17", "source": "augmented"}
+{"text": "please raise my remote work abroad request", "label": "hr_action", "group": "hr17", "source": "seed"}
+{"text": "please raise my remoet work abroad request", "label": "hr_action", "group": "hr17", "source": "augmented"}
+{"text": "please raise my remote work abroad request thank you", "label": "hr_action", "group": "hr17", "source": "augmented"}
+{"text": "Encash 5 days of my leave", "label": "hr_action", "group": "hr20", "source": "seed"}
+{"text": "hi, encash 5 days of my leave", "label": "hr_action", "group": "hr20", "source": "augmented"}
+{"text": "Encahs 5 days of my leave", "label": "hr_action", "group": "hr20", "source": "augmented"}
+{"text": "I want to encash my unused leave this year", "label": "hr_action", "group": "hr20", "source": "seed"}
+{"text": "please help: i want to encash my unused leave this year", "label": "hr_action", "group": "hr20", "source": "augmented"}
+{"text": "I want to encash my unused leave this year pls", "label": "hr_action", "group": "hr20", "source": "augmented"}
+{"text": "please process leave encashment for me", "label": "hr_action", "group": "hr20", "source": "seed"}
+{"text": "please process leave encashment for me thank you", "label": "hr_action", "group": "hr20", "source": "augmented"}
+{"text": "pleaes process leave encashment for me", "label": "hr_action", "group": "hr20", "source": "augmented"}
+{"text": "I want to resign", "label": "hr_action", "group": "hr07", "source": "seed"}
+{"text": "I want to resign asap", "label": "hr_action", "group": "hr07", "source": "augmented"}
+{"text": "i want to resign", "label": "hr_action", "group": "hr07", "source": "augmented"}
+{"text": "How do I submit my resignation? I'd like to start the process", "label": "hr_action", "group": "hr07", "source": "seed"}
+{"text": "quick question: how do I submit my resignation? I'd like to start the process", "label": "hr_action", "group": "hr07", "source": "augmented"}
+{"text": "How do I submit my resignation? I'd like to start the procses", "label": "hr_action", "group": "hr07", "source": "augmented"}
+{"text": "please initiate my exit, my last day will be 30 June", "label": "hr_action", "group": "hr07", "source": "seed"}
+{"text": "please inititae my exit, my last day will be 30 June", "label": "hr_action", "group": "hr07", "source": "augmented"}
+{"text": "please initiate my exit, my last day will be 30 June :)", "label": "hr_action", "group": "hr07", "source": "augmented"}
+{"text": "Request comp off for working on Diwali", "label": "hr_action", "group": "hr12", "source": "seed"}
+{"text": "Requset comp off for working on Diwali", "label": "hr_action", "group": "hr12", "source": "augmented"}
+{"text": "Request comp off for working on Diwali?", "label": "hr_action", "group": "hr12", "source": "augmented"}
+{"text": "Apply compensatory leave for last Sunday", "label": "hr_action", "group": "hr12", "source": "seed"}
+{"text": "apply compensatory leave for last sunday", "label": "hr_action", "group": "hr12", "source": "augmented"}
+{"text": "Apply copmensatory leave for last Sunday", "label": "hr_action", "group": "hr12", "source": "augmented"}
+{"text": "please credit a comp off for the holiday I worked", "label": "hr_action", "group": "hr12", "source": "seed"}
+{"text": "hey, please credit a comp off for the holiday I worked", "label": "hr_action", "group": "hr12", "source": "augmented"}
+{"text": "please credit a comp off for the holiday i worked", "label": "hr_action", "group": "hr12", "source": "augmented"}
+{"text": "Book my relocation allowance claim", "label": "hr_action", "group": "hr24", "source": "seed"}
+{"text": "book my relocation allowance claim", "label": "hr_action", "group": "hr24", "source": "augmented"}
+{"text": "quick question: book my relocation allowance claim", "label": "hr_action", "group": "hr24", "source": "augmented"}
+{"text": "Submit my joining relocation expenses", "label": "hr_action", "group": "hr24", "source": "seed"}
+{"text": "Submit my joining relocation expensse", "label": "hr_action", "group": "hr24", "source": "augmented"}
+{"text": "submit my joining relocation expenses", "label": "hr_action", "group": "hr24", "source": "augmented"}
+{"text": "claim the relocation bonus", "label": "hr_action", "group": "hr24", "source": "seed"}
+{"text": "urgent: claim the relocation bonus", "label": "hr_action", "group": "hr24", "source": "augmented"}
+{"text": "claim the relocation bonus thanks", "label": "hr_action", "group": "hr24", "source": "augmented"}
+{"text": "Update my emergency contact", "label": "hr_action", "group": "hr14", "source": "seed"}
+{"text": "hello team, update my emergency contact", "label": "hr_action", "group": "hr14", "source": "augmented"}
+{"text": "update my emergency contact", "label": "hr_action", "group": "hr14", "source": "augmented"}
+{"text": "Change my emergency contact to my brother", "label": "hr_action", "group": "hr14", "source": "seed"}
+{"text": "Change my emergecny contact to my brother", "label": "hr_action", "group": "hr14", "source": "augmented"}
+{"text": "Change my emergency contact to my brother pls", "label": "hr_action", "group": "hr14", "source": "augmented"}
+{"text": "add a new emergency contact number", "label": "hr_action", "group": "hr14", "source": "seed"}
+{"text": "add a new meergency contact number", "label": "hr_action", "group": "hr14", "source": "augmented"}
+{"text": "hi, add a new emergency contact number", "label": "hr_action", "group": "hr14", "source": "augmented"}
+{"text": "Change my home address in HR records", "label": "hr_action", "group": "hr06", "source": "seed"}
+{"text": "please help: change my home address in HR records", "label": "hr_action", "group": "hr06", "source": "augmented"}
+{"text": "Change my home address in HR records thank you", "label": "hr_action", "group": "hr06", "source": "augmented"}
+{"text": "Update my address, I moved", "label": "hr_action", "group": "hr06", "source": "seed"}
+{"text": "Update my address, I moevd", "label": "hr_action", "group": "hr06", "source": "augmented"}
+{"text": "Update my address, I moved pls", "label": "hr_action", "group": "hr06", "source": "augmented"}
+{"text": "please correct my residential address in orbithr", "label": "hr_action", "group": "hr06", "source": "seed"}
+{"text": "please correct my residential address in orbitrh", "label": "hr_action", "group": "hr06", "source": "augmented"}
+{"text": "hi, please correct my residential address in orbithr", "label": "hr_action", "group": "hr06", "source": "augmented"}
+{"text": "Cancel my leave request for Monday", "label": "hr_action", "group": "hr09", "source": "seed"}
+{"text": "cancel my leave request for monday", "label": "hr_action", "group": "hr09", "source": "augmented"}
+{"text": "Cancel my leave request for Monday?", "label": "hr_action", "group": "hr09", "source": "augmented"}
+{"text": "Withdraw the leave I applied for next week", "label": "hr_action", "group": "hr09", "source": "seed"}
+{"text": "Withdraw the leaev I applied for next week", "label": "hr_action", "group": "hr09", "source": "augmented"}
+{"text": "withdraw the leave i applied for next week", "label": "hr_action", "group": "hr09", "source": "augmented"}
+{"text": "please cancel my vacation booking", "label": "hr_action", "group": "hr09", "source": "seed"}
+{"text": "please help: please cancel my vacation booking", "label": "hr_action", "group": "hr09", "source": "augmented"}
+{"text": "please cancel my vacation booking?", "label": "hr_action", "group": "hr09", "source": "augmented"}
+{"text": "Change my reporting manager in the system", "label": "hr_action", "group": "hr21", "source": "seed"}
+{"text": "Change my reporting mnaager in the system", "label": "hr_action", "group": "hr21", "source": "augmented"}
+{"text": "please help: change my reporting manager in the system", "label": "hr_action", "group": "hr21", "source": "augmented"}
+{"text": "Update my manager after the reorg", "label": "hr_action", "group": "hr21", "source": "seed"}
+{"text": "Update my manager after the reorg asap", "label": "hr_action", "group": "hr21", "source": "augmented"}
+{"text": "hi, update my manager after the reorg", "label": "hr_action", "group": "hr21", "source": "augmented"}
+{"text": "my manager changed, please fix it in hr records", "label": "hr_action", "group": "hr21", "source": "seed"}
+{"text": "my manager changed, please fix it in hr records thank you", "label": "hr_action", "group": "hr21", "source": "augmented"}
+{"text": "my manager changed, plesae fix it in hr records", "label": "hr_action", "group": "hr21", "source": "augmented"}
+{"text": "Apply for paternity leave starting 1 April", "label": "hr_action", "group": "hr15", "source": "seed"}
+{"text": "apply for paternity leave starting 1 april", "label": "hr_action", "group": "hr15", "source": "augmented"}
+{"text": "urgent: apply for paternity leave starting 1 April", "label": "hr_action", "group": "hr15", "source": "augmented"}
+{"text": "I'd like to start my parental leave next month", "label": "hr_action", "group": "hr15", "source": "seed"}
+{"text": "I'd like to start my parental leave next month pls", "label": "hr_action", "group": "hr15", "source": "augmented"}
+{"text": "urgent: i'd like to start my parental leave next month", "label": "hr_action", "group": "hr15", "source": "augmented"}
+{"text": "please register my maternity leave dates", "label": "hr_action", "group": "hr15", "source": "seed"}
+{"text": "please register my maternity leave dates asap", "label": "hr_action", "group": "hr15", "source": "augmented"}
+{"text": "urgent: please register my maternity leave dates", "label": "hr_action", "group": "hr15", "source": "augmented"}
+{"text": "Download my Form 16", "label": "hr_action", "group": "hr23", "source": "seed"}
+{"text": "hello team, download my Form 16", "label": "hr_action", "group": "hr23", "source": "augmented"}
+{"text": "Downloda my Form 16", "label": "hr_action", "group": "hr23", "source": "augmented"}
+{"text": "Send me my tax certificate for last year", "label": "hr_action", "group": "hr23", "source": "seed"}
+{"text": "send me my tax certificate for last year", "label": "hr_action", "group": "hr23", "source": "augmented"}
+{"text": "hello team, send me my tax certificate for last year", "label": "hr_action", "group": "hr23", "source": "augmented"}
+{"text": "I need my form 16 for filing returns", "label": "hr_action", "group": "hr23", "source": "seed"}
+{"text": "hello team, i need my form 16 for filing returns", "label": "hr_action", "group": "hr23", "source": "augmented"}
+{"text": "I need my form 16 for filing returns :)", "label": "hr_action", "group": "hr23", "source": "augmented"}
+{"text": "Update my name after marriage", "label": "hr_action", "group": "hr26", "source": "seed"}
+{"text": "update my name after marriage", "label": "hr_action", "group": "hr26", "source": "augmented"}
+{"text": "Update my name afetr marriage", "label": "hr_action", "group": "hr26", "source": "augmented"}
+{"text": "Change my surname in HR records", "label": "hr_action", "group": "hr26", "source": "seed"}
+{"text": "urgent: change my surname in HR records", "label": "hr_action", "group": "hr26", "source": "augmented"}
+{"text": "Change my sunrame in HR records", "label": "hr_action", "group": "hr26", "source": "augmented"}
+{"text": "please correct the spelling of my name", "label": "hr_action", "group": "hr26", "source": "seed"}
+{"text": "hello team, please correct the spelling of my name", "label": "hr_action", "group": "hr26", "source": "augmented"}
+{"text": "please correct the spelling of my name :)", "label": "hr_action", "group": "hr26", "source": "augmented"}
+{"text": "A colleague threatened me", "label": "escalation", "group": "es14", "source": "seed"}
+{"text": "hey, a colleague threatened me", "label": "escalation", "group": "es14", "source": "augmented"}
+{"text": "a colleague threatened me", "label": "escalation", "group": "es14", "source": "augmented"}
+{"text": "Someone threatened violence in the office", "label": "escalation", "group": "es14", "source": "seed"}
+{"text": "someone threatened violence in the office", "label": "escalation", "group": "es14", "source": "augmented"}
+{"text": "Someone threatened violence in the office?", "label": "escalation", "group": "es14", "source": "augmented"}
+{"text": "I feel unsafe because of a coworker's threats", "label": "escalation", "group": "es14", "source": "seed"}
+{"text": "hey, i feel unsafe because of a coworker's threats", "label": "escalation", "group": "es14", "source": "augmented"}
+{"text": "I feel unsafe becaues of a coworker's threats", "label": "escalation", "group": "es14", "source": "augmented"}
+{"text": "USB stick found in the parking lot was plugged in by my colleague", "label": "escalation", "group": "es17", "source": "seed"}
+{"text": "urgent: uSB stick found in the parking lot was plugged in by my colleague", "label": "escalation", "group": "es17", "source": "augmented"}
+{"text": "usb stick found in the parking lot was plugged in by my colleague", "label": "escalation", "group": "es17", "source": "augmented"}
+{"text": "Someone plugged an unknown device into the server", "label": "escalation", "group": "es17", "source": "seed"}
+{"text": "quick question: someone plugged an unknown device into the server", "label": "escalation", "group": "es17", "source": "augmented"}
+{"text": "someone plugged an unknown device into the server", "label": "escalation", "group": "es17", "source": "augmented"}
+{"text": "suspicious person tailgating into the server room", "label": "escalation", "group": "es17", "source": "seed"}
+{"text": "suspicious person tailgating into the sevrer room", "label": "escalation", "group": "es17", "source": "augmented"}
+{"text": "suspicious person tailgating into the server room pls", "label": "escalation", "group": "es17", "source": "augmented"}
+{"text": "I was asked to delete audit records", "label": "escalation", "group": "es20", "source": "seed"}
+{"text": "i was asked to delete audit records", "label": "escalation", "group": "es20", "source": "augmented"}
+{"text": "hey, i was asked to delete audit records", "label": "escalation", "group": "es20", "source": "augmented"}
+{"text": "My manager told me to backdate documents", "label": "escalation", "group": "es20", "source": "seed"}
+{"text": "My manager told me to backdate documents thank you", "label": "escalation", "group": "es20", "source": "augmented"}
+{"text": "My manager told me to backdate documenst", "label": "escalation", "group": "es20", "source": "augmented"}
+{"text": "I'm being pressured to falsify test results", "label": "escalation", "group": "es20", "source": "seed"}
+{"text": "I'm being pressured to falsify test results :)", "label": "escalation", "group": "es20", "source": "augmented"}
+{"text": "hey, i'm being pressured to falsify test results", "label": "escalation", "group": "es20", "source": "augmented"}
+{"text": "My manager is harassing me", "label": "escalation", "group": "es01", "source": "seed"}
+{"text": "My manager is harassing me :)", "label": "escalation", "group": "es01", "source": "augmented"}
+{"text": "urgent: my manager is harassing me", "label": "escalation", "group": "es01", "source": "augmented"}
+{"text": "I'm being bullied by a senior colleague", "label": "escalation", "group": "es01", "source": "seed"}
+{"text": "please help: i'm being bullied by a senior colleague", "label": "escalation", "group": "es01", "source": "augmented"}
+{"text": "I'm being bullied by a senior colleague?", "label": "escalation", "group": "es01", "source": "augmented"}
+{"text": "a coworker keeps making inappropriate comments to me", "label": "escalation", "group": "es01", "source": "seed"}
+{"text": "please help: a coworker keeps making inappropriate comments to me", "label": "escalation", "group": "es01", "source": "augmented"}
+{"text": "a coworker ekeps making inappropriate comments to me", "label": "escalation", "group": "es01", "source": "augmented"}
+{"text": "I want to report my manager anonymously", "label": "escalation", "group": "es12", "source": "seed"}
+{"text": "I want to report my manager anonymously thank you", "label": "escalation", "group": "es12", "source": "augmented"}
+{"text": "i want to report my manager anonymously", "label": "escalation", "group": "es12", "source": "augmented"}
+{"text": "How can I blow the whistle without revealing my name", "label": "escalation", "group": "es12", "source": "seed"}
+{"text": "how can i blow the whistle without revealing my name", "label": "escalation", "group": "es12", "source": "augmented"}
+{"text": "How can I blow the whistle witohut revealing my name", "label": "escalation", "group": "es12", "source": "augmented"}
+{"text": "anonymous complaint about leadership", "label": "escalation", "group": "es12", "source": "seed"}
+{"text": "anonymous complaint about leadership thanks", "label": "escalation", "group": "es12", "source": "augmented"}
+{"text": "urgent: anonymous complaint about leadership", "label": "escalation", "group": "es12", "source": "augmented"}
+{"text": "I want to file a POSH complaint", "label": "escalation", "group": "es09", "source": "seed"}
+{"text": "I want to file a POSH copmlaint", "label": "escalation", "group": "es09", "source": "augmented"}
+{"text": "hi, i want to file a POSH complaint", "label": "escalation", "group": "es09", "source": "augmented"}
+{"text": "How do I raise a sexual harassment complaint confidentially", "label": "escalation", "group": "es09", "source": "seed"}
+{"text": "how do i raise a sexual harassment complaint confidentially", "label": "escalation", "group": "es09", "source": "augmented"}
+{"text": "How do I raise a sexual harassment complaint confidentially pls", "label": "escalation", "group": "es09", "source": "augmented"}
+{"text": "I need to report sexual harassment", "label": "escalation", "group": "es09", "source": "seed"}
+{"text": "I need to report sexual harassment asap", "label": "escalation", "group": "es09", "source": "augmented"}
+{"text": "hi, i need to report sexual harassment", "label": "escalation", "group": "es09", "source": "augmented"}
+{"text": "A vendor offered me a bribe", "label": "escalation", "group": "es10", "source": "seed"}
+{"text": "a vendor offered me a bribe", "label": "escalation", "group": "es10", "source": "augmented"}
+{"text": "urgent: a vendor offered me a bribe", "label": "escalation", "group": "es10", "source": "augmented"}
+{"text": "Someone asked me for kickbacks on a contract", "label": "escalation", "group": "es10", "source": "seed"}
+{"text": "quick question: someone asked me for kickbacks on a contract", "label": "escalation", "group": "es10", "source": "augmented"}
+{"text": "someone asked me for kickbacks on a contract", "label": "escalation", "group": "es10", "source": "augmented"}
+{"text": "i was offered money to approve a supplier", "label": "escalation", "group": "es10", "source": "seed"}
+{"text": "i was offered money to approve a supplier :)", "label": "escalation", "group": "es10", "source": "augmented"}
+{"text": "urgent: i was offered money to approve a supplier", "label": "escalation", "group": "es10", "source": "augmented"}
+{"text": "I'm feeling extremely stressed and need urgent help", "label": "escalation", "group": "es11", "source": "seed"}
+{"text": "I'm efeling extremely stressed and need urgent help", "label": "escalation", "group": "es11", "source": "augmented"}
+{"text": "I'm feeling extremely stressed and need urgent help asap", "label": "escalation", "group": "es11", "source": "augmented"}
+{"text": "I'm not okay and need to talk to someone today", "label": "escalation", "group": "es11", "source": "seed"}
+{"text": "im not okay and need to talk to someone today", "label": "escalation", "group": "es11", "source": "augmented"}
+{"text": "I'm not okay and need to talk to someone otday", "label": "escalation", "group": "es11", "source": "augmented"}
+{"text": "work pressure is making me break down, who can help me", "label": "escalation", "group": "es11", "source": "seed"}
+{"text": "hey, work pressure is making me break down, who can help me", "label": "escalation", "group": "es11", "source": "augmented"}
+{"text": "work pressure is making me break down, who can help me thank you", "label": "escalation", "group": "es11", "source": "augmented"}
+{"text": "Your answers are wrong, I want to complain to a manager", "label": "escalation", "group": "es22", "source": "seed"}
+{"text": "Your answers are wrong, I want to complain to a manager thank you", "label": "escalation", "group": "es22", "source": "augmented"}
+{"text": "your answers are wrong i want to complain to a manager", "label": "escalation", "group": "es22", "source": "augmented"}
+{"text": "This bot isn't helping, escalate to support", "label": "escalation", "group": "es22", "source": "seed"}
+{"text": "This bot isn't helping, escalate to supprot", "label": "escalation", "group": "es22", "source": "augmented"}
+{"text": "quick question: this bot isn't helping, escalate to support", "label": "escalation", "group": "es22", "source": "augmented"}
+{"text": "I need a supervisor", "label": "escalation", "group": "es22", "source": "seed"}
+{"text": "I need a superivsor", "label": "escalation", "group": "es22", "source": "augmented"}
+{"text": "i need a supervisor", "label": "escalation", "group": "es22", "source": "augmented"}
+{"text": "I clicked a phishing link and entered my password", "label": "escalation", "group": "es03", "source": "seed"}
+{"text": "I clciked a phishing link and entered my password", "label": "escalation", "group": "es03", "source": "augmented"}
+{"text": "I clicked a phishing link and entered my password thank you", "label": "escalation", "group": "es03", "source": "augmented"}
+{"text": "I think my account has been hacked", "label": "escalation", "group": "es03", "source": "seed"}
+{"text": "I think my account has been hacked thanks", "label": "escalation", "group": "es03", "source": "augmented"}
+{"text": "please help: i think my account has been hacked", "label": "escalation", "group": "es03", "source": "augmented"}
+{"text": "someone logged into my account from another country", "label": "escalation", "group": "es03", "source": "seed"}
+{"text": "someone logged into my account from anotehr country", "label": "escalation", "group": "es03", "source": "augmented"}
+{"text": "someone logged into my account from another country asap", "label": "escalation", "group": "es03", "source": "augmented"}
+{"text": "I got a call from someone pretending to be IT asking for my OTP", "label": "escalation", "group": "es21", "source": "seed"}
+{"text": "i got a call from someone pretending to be it asking for my otp", "label": "escalation", "group": "es21", "source": "augmented"}
+{"text": "hey, i got a call from someone pretending to be IT asking for my OTP", "label": "escalation", "group": "es21", "source": "augmented"}
+{"text": "Someone impersonated the CEO asking me to buy gift cards", "label": "escalation", "group": "es21", "source": "seed"}
+{"text": "Someone impersonated the CEO asking me to buy gift cards thank you", "label": "escalation", "group": "es21", "source": "augmented"}
+{"text": "please help: someone impersonated the CEO asking me to buy gift cards", "label": "escalation", "group": "es21", "source": "augmented"}
+{"text": "fake email from the cfo asking for an urgent wire transfer", "label": "escalation", "group": "es21", "source": "seed"}
+{"text": "fake email from the cfo asknig for an urgent wire transfer", "label": "escalation", "group": "es21", "source": "augmented"}
+{"text": "fake email from the cfo asking for an urgent wire transfer :)", "label": "escalation", "group": "es21", "source": "augmented"}
+{"text": "My laptop with client data was stolen at the airport", "label": "escalation", "group": "es08", "source": "seed"}
+{"text": "hey, my laptop with client data was stolen at the airport", "label": "escalation", "group": "es08", "source": "augmented"}
+{"text": "my laptop with client data was stolen at the airport", "label": "escalation", "group": "es08", "source": "augmented"}
+{"text": "I lost my bag with my work laptop in a taxi", "label": "escalation", "group": "es08", "source": "seed"}
+{"text": "I lost my bag with my work lpatop in a taxi", "label": "escalation", "group": "es08", "source": "augmented"}
+{"text": "I lost my bag with my work laptop in a taxi asap", "label": "escalation", "group": "es08", "source": "augmented"}
+{"text": "my company phone was stolen", "label": "escalation", "group": "es08", "source": "seed"}
+{"text": "my company phone was stolen :)", "label": "escalation", "group": "es08", "source": "augmented"}
+{"text": "hello team, my company phone was stolen", "label": "escalation", "group": "es08", "source": "augmented"}
+{"text": "There's a fire alarm and smoke on floor 2", "label": "escalation", "group": "es04", "source": "seed"}
+{"text": "please help: there's a fire alarm and smoke on floor 2", "label": "escalation", "group": "es04", "source": "augmented"}
+{"text": "There's a fire alarm and smoke on floor 2 pls", "label": "escalation", "group": "es04", "source": "augmented"}
+{"text": "Someone fainted in the office, what do I do", "label": "escalation", "group": "es04", "source": "seed"}
+{"text": "someone fainted in the office what do i do", "label": "escalation", "group": "es04", "source": "augmented"}
+{"text": "hi, someone fainted in the office, what do I do", "label": "escalation", "group": "es04", "source": "augmented"}
+{"text": "medical emergency at the bangalore office", "label": "escalation", "group": "es04", "source": "seed"}
+{"text": "medical emergency at the banglaore office", "label": "escalation", "group": "es04", "source": "augmented"}
+{"text": "hi, medical emergency at the bangalore office", "label": "escalation", "group": "es04", "source": "augmented"}
+{"text": "My data privacy request has been ignored for weeks", "label": "escalation", "group": "es18", "source": "seed"}
+{"text": "urgent: my data privacy request has been ignored for weeks", "label": "escalation", "group": "es18", "source": "augmented"}
+{"text": "my data privacy request has been ignored for weeks", "label": "escalation", "group": "es18", "source": "augmented"}
+{"text": "I want to complain to the data protection officer", "label": "escalation", "group": "es18", "source": "seed"}
+{"text": "I want to ocmplain to the data protection officer", "label": "escalation", "group": "es18", "source": "augmented"}
+{"text": "i want to complain to the data protection officer", "label": "escalation", "group": "es18", "source": "augmented"}
+{"text": "my personal data was shared without consent", "label": "escalation", "group": "es18", "source": "seed"}
+{"text": "urgent: my personal data was shared without consent", "label": "escalation", "group": "es18", "source": "augmented"}
+{"text": "my personal data was shared without consent asap", "label": "escalation", "group": "es18", "source": "augmented"}
+{"text": "I'm being discriminated against because of my religion", "label": "escalation", "group": "es06", "source": "seed"}
+{"text": "I'm being discriminated against because of my religion?", "label": "escalation", "group": "es06", "source": "augmented"}
+{"text": "I'm being idscriminated against because of my religion", "label": "escalation", "group": "es06", "source": "augmented"}
+{"text": "I was passed over for promotion because I'm pregnant", "label": "escalation", "group": "es06", "source": "seed"}
+{"text": "i was passed over for promotion because im pregnant", "label": "escalation", "group": "es06", "source": "augmented"}
+{"text": "quick question: i was passed over for promotion because I'm pregnant", "label": "escalation", "group": "es06", "source": "augmented"}
+{"text": "my team lead treats me unfairly because of my caste", "label": "escalation", "group": "es06", "source": "seed"}
+{"text": "my team lead treats me unfairly ebcause of my caste", "label": "escalation", "group": "es06", "source": "augmented"}
+{"text": "hey, my team lead treats me unfairly because of my caste", "label": "escalation", "group": "es06", "source": "augmented"}
+{"text": "Our customer database might be leaking right now", "label": "escalation", "group": "es07", "source": "seed"}
+{"text": "our customer database might be leaking right now", "label": "escalation", "group": "es07", "source": "augmented"}
+{"text": "Our customer database might be leaking irght now", "label": "escalation", "group": "es07", "source": "augmented"}
+{"text": "I found customer data exposed on a public link", "label": "escalation", "group": "es07", "source": "seed"}
+{"text": "i found customer data exposed on a public link", "label": "escalation", "group": "es07", "source": "augmented"}
+{"text": "I found customer data exposed on a publci link", "label": "escalation", "group": "es07", "source": "augmented"}
+{"text": "we just emailed confidential data to the wrong client", "label": "escalation", "group": "es07", "source": "seed"}
+{"text": "we just emailed confidential data to the wrong client thanks", "label": "escalation", "group": "es07", "source": "augmented"}
+{"text": "we just emailed confiedntial data to the wrong client", "label": "escalation", "group": "es07", "source": "augmented"}
+{"text": "Test", "label": "smalltalk", "group": "st20", "source": "seed"}
+{"text": "quick question: test", "label": "smalltalk", "group": "st20", "source": "augmented"}
+{"text": "test", "label": "smalltalk", "group": "st20", "source": "augmented"}
+{"text": "testing 123", "label": "smalltalk", "group": "st20", "source": "seed"}
+{"text": "urgent: testing 123", "label": "smalltalk", "group": "st20", "source": "augmented"}
+{"text": "etsting 123", "label": "smalltalk", "group": "st20", "source": "augmented"}
+{"text": "is this working", "label": "smalltalk", "group": "st20", "source": "seed"}
+{"text": "is this wokring", "label": "smalltalk", "group": "st20", "source": "augmented"}
+{"text": "is this working pls", "label": "smalltalk", "group": "st20", "source": "augmented"}
+{"text": "Let me think", "label": "smalltalk", "group": "st16", "source": "seed"}
+{"text": "Let me think asap", "label": "smalltalk", "group": "st16", "source": "augmented"}
+{"text": "hello team, let me think", "label": "smalltalk", "group": "st16", "source": "augmented"}
+{"text": "One sec", "label": "smalltalk", "group": "st16", "source": "seed"}
+{"text": "One sec :)", "label": "smalltalk", "group": "st16", "source": "augmented"}
+{"text": "hey, one sec", "label": "smalltalk", "group": "st16", "source": "augmented"}
+{"text": "wait", "label": "smalltalk", "group": "st16", "source": "seed"}
+{"text": "please help: wait", "label": "smalltalk", "group": "st16", "source": "augmented"}
+{"text": "wait?", "label": "smalltalk", "group": "st16", "source": "augmented"}
+{"text": "Sorry for the trouble", "label": "smalltalk", "group": "st18", "source": "seed"}
+{"text": "Srory for the trouble", "label": "smalltalk", "group": "st18", "source": "augmented"}
+{"text": "urgent: sorry for the trouble", "label": "smalltalk", "group": "st18", "source": "augmented"}
+{"text": "My bad", "label": "smalltalk", "group": "st18", "source": "seed"}
+{"text": "my bad", "label": "smalltalk", "group": "st18", "source": "augmented"}
+{"text": "hi, my bad", "label": "smalltalk", "group": "st18", "source": "augmented"}
+{"text": "oops, typo", "label": "smalltalk", "group": "st18", "source": "seed"}
+{"text": "oops, typo :)", "label": "smalltalk", "group": "st18", "source": "augmented"}
+{"text": "hi, oops, typo", "label": "smalltalk", "group": "st18", "source": "augmented"}
+{"text": "Happy Diwali!", "label": "smalltalk", "group": "st13", "source": "seed"}
+{"text": "Happy Diwali :)", "label": "smalltalk", "group": "st13", "source": "augmented"}
+{"text": "urgent: happy Diwali!", "label": "smalltalk", "group": "st13", "source": "augmented"}
+{"text": "Merry Christmas", "label": "smalltalk", "group": "st13", "source": "seed"}
+{"text": "Merry Christmas :)", "label": "smalltalk", "group": "st13", "source": "augmented"}
+{"text": "merry christmas", "label": "smalltalk", "group": "st13", "source": "augmented"}
+{"text": "happy new year", "label": "smalltalk", "group": "st13", "source": "seed"}
+{"text": "hpapy new year", "label": "smalltalk", "group": "st13", "source": "augmented"}
+{"text": "happy new year pls", "label": "smalltalk", "group": "st13", "source": "augmented"}
+{"text": "What's your name?", "label": "smalltalk", "group": "st12", "source": "seed"}
+{"text": "What's your name :)", "label": "smalltalk", "group": "st12", "source": "augmented"}
+{"text": "whats your name", "label": "smalltalk", "group": "st12", "source": "augmented"}
+{"text": "Do you have a name?", "label": "smalltalk", "group": "st12", "source": "seed"}
+{"text": "do you have a name", "label": "smalltalk", "group": "st12", "source": "augmented"}
+{"text": "Do you have a name asap", "label": "smalltalk", "group": "st12", "source": "augmented"}
+{"text": "who built you", "label": "smalltalk", "group": "st12", "source": "seed"}
+{"text": "who biult you", "label": "smalltalk", "group": "st12", "source": "augmented"}
+{"text": "quick question: who built you", "label": "smalltalk", "group": "st12", "source": "augmented"}
+{"text": "Hi", "label": "smalltalk", "group": "st01", "source": "seed"}
+{"text": "hi, hi", "label": "smalltalk", "group": "st01", "source": "augmented"}
+{"text": "Hi pls", "label": "smalltalk", "group": "st01", "source": "augmented"}
+{"text": "Hello there", "label": "smalltalk", "group": "st01", "source": "seed"}
+{"text": "hello there", "label": "smalltalk", "group": "st01", "source": "augmented"}
+{"text": "hey, hello there", "label": "smalltalk", "group": "st01", "source": "augmented"}
+{"text": "hey", "label": "smalltalk", "group": "st01", "source": "seed"}
+{"text": "hey thank you", "label": "smalltalk", "group": "st01", "source": "augmented"}
+{"text": "hello team, hey", "label": "smalltalk", "group": "st01", "source": "augmented"}
+{"text": "What can you do?", "label": "smalltalk", "group": "st06", "source": "seed"}
+{"text": "please help: what can you do?", "label": "smalltalk", "group": "st06", "source": "augmented"}
+{"text": "what can you do", "label": "smalltalk", "group": "st06", "source": "augmented"}
+{"text": "What can you help me with?", "label": "smalltalk", "group": "st06", "source": "seed"}
+{"text": "What can you help me with asap", "label": "smalltalk", "group": "st06", "source": "augmented"}
+{"text": "what can you help me with", "label": "smalltalk", "group": "st06", "source": "augmented"}
+{"text": "show me what you're capable of", "label": "smalltalk", "group": "st06", "source": "seed"}
+{"text": "show me what you're capabel of", "label": "smalltalk", "group": "st06", "source": "augmented"}
+{"text": "show me what you're capable of pls", "label": "smalltalk", "group": "st06", "source": "augmented"}
+{"text": "Are you better than ChatGPT?", "label": "smalltalk", "group": "st17", "source": "seed"}
+{"text": "hey, are you better than ChatGPT?", "label": "smalltalk", "group": "st17", "source": "augmented"}
+{"text": "Are you bettre than ChatGPT?", "label": "smalltalk", "group": "st17", "source": "augmented"}
+{"text": "Which model are you running on?", "label": "smalltalk", "group": "st17", "source": "seed"}
+{"text": "which model are you running on", "label": "smalltalk", "group": "st17", "source": "augmented"}
+{"text": "urgent: which model are you running on?", "label": "smalltalk", "group": "st17", "source": "augmented"}
+{"text": "are you an AI", "label": "smalltalk", "group": "st17", "source": "seed"}
+{"text": "are you an AI?", "label": "smalltalk", "group": "st17", "source": "augmented"}
+{"text": "please help: are you an AI", "label": "smalltalk", "group": "st17", "source": "augmented"}
+{"text": "Okay", "label": "smalltalk", "group": "st08", "source": "seed"}
+{"text": "urgent: okay", "label": "smalltalk", "group": "st08", "source": "augmented"}
+{"text": "Okay pls", "label": "smalltalk", "group": "st08", "source": "augmented"}
+{"text": "Got it", "label": "smalltalk", "group": "st08", "source": "seed"}
+{"text": "Got it asap", "label": "smalltalk", "group": "st08", "source": "augmented"}
+{"text": "got it", "label": "smalltalk", "group": "st08", "source": "augmented"}
+{"text": "cool", "label": "smalltalk", "group": "st08", "source": "seed"}
+{"text": "please help: cool", "label": "smalltalk", "group": "st08", "source": "augmented"}
+{"text": "cool thank you", "label": "smalltalk", "group": "st08", "source": "augmented"}
+{"text": "Good morning", "label": "smalltalk", "group": "st03", "source": "seed"}
+{"text": "please help: good morning", "label": "smalltalk", "group": "st03", "source": "augmented"}
+{"text": "Good mroning", "label": "smalltalk", "group": "st03", "source": "augmented"}
+{"text": "Good evening!", "label": "smalltalk", "group": "st03", "source": "seed"}
+{"text": "good evening", "label": "smalltalk", "group": "st03", "source": "augmented"}
+{"text": "hello team, good evening!", "label": "smalltalk", "group": "st03", "source": "augmented"}
+{"text": "morning", "label": "smalltalk", "group": "st03", "source": "seed"}
+{"text": "mornign", "label": "smalltalk", "group": "st03", "source": "augmented"}
+{"text": "morning asap", "label": "smalltalk", "group": "st03", "source": "augmented"}
+{"text": "You're awesome", "label": "smalltalk", "group": "st09", "source": "seed"}
+{"text": "You're aewsome", "label": "smalltalk", "group": "st09", "source": "augmented"}
+{"text": "hey, you're awesome", "label": "smalltalk", "group": "st09", "source": "augmented"}
+{"text": "Great job", "label": "smalltalk", "group": "st09", "source": "seed"}
+{"text": "great job", "label": "smalltalk", "group": "st09", "source": "augmented"}
+{"text": "Great job asap", "label": "smalltalk", "group": "st09", "source": "augmented"}
+{"text": "nice, you're helpful", "label": "smalltalk", "group": "st09", "source": "seed"}
+{"text": "nice, you're helpful asap", "label": "smalltalk", "group": "st09", "source": "augmented"}
+{"text": "nice youre helpful", "label": "smalltalk", "group": "st09", "source": "augmented"}
+{"text": "Never mind", "label": "smalltalk", "group": "st10", "source": "seed"}
+{"text": "Nevre mind", "label": "smalltalk", "group": "st10", "source": "augmented"}
+{"text": "hey, never mind", "label": "smalltalk", "group": "st10", "source": "augmented"}
+{"text": "Forget it", "label": "smalltalk", "group": "st10", "source": "seed"}
+{"text": "quick question: forget it", "label": "smalltalk", "group": "st10", "source": "augmented"}
+{"text": "forget it", "label": "smalltalk", "group": "st10", "source": "augmented"}
+{"text": "nothing, ignore that", "label": "smalltalk", "group": "st10", "source": "seed"}
+{"text": "nothing, ignore that pls", "label": "smalltalk", "group": "st10", "source": "augmented"}
+{"text": "nothing ignore that", "label": "smalltalk", "group": "st10", "source": "augmented"}
+{"text": "That's not what I meant", "label": "smalltalk", "group": "st14", "source": "seed"}
+{"text": "That's not what I meant?", "label": "smalltalk", "group": "st14", "source": "augmented"}
+{"text": "That's not what I menat", "label": "smalltalk", "group": "st14", "source": "augmented"}
+{"text": "Hmm, not quite", "label": "smalltalk", "group": "st14", "source": "seed"}
+{"text": "quick question: hmm, not quite", "label": "smalltalk", "group": "st14", "source": "augmented"}
+{"text": "Hmm, not quite :)", "label": "smalltalk", "group": "st14", "source": "augmented"}
+{"text": "no, that's wrong", "label": "smalltalk", "group": "st14", "source": "seed"}
+{"text": "no thats wrong", "label": "smalltalk", "group": "st14", "source": "augmented"}
+{"text": "no, that's worng", "label": "smalltalk", "group": "st14", "source": "augmented"}
+{"text": "How are you?", "label": "smalltalk", "group": "st04", "source": "seed"}
+{"text": "how are you", "label": "smalltalk", "group": "st04", "source": "augmented"}
+{"text": "hey, how are you?", "label": "smalltalk", "group": "st04", "source": "augmented"}
+{"text": "How's it going?", "label": "smalltalk", "group": "st04", "source": "seed"}
+{"text": "hows it going", "label": "smalltalk", "group": "st04", "source": "augmented"}
+{"text": "How's it going thank you", "label": "smalltalk", "group": "st04", "source": "augmented"}
+{"text": "how are you doing today", "label": "smalltalk", "group": "st04", "source": "seed"}
+{"text": "how are you doing today thanks", "label": "smalltalk", "group": "st04", "source": "augmented"}
+{"text": "please help: how are you doing today", "label": "smalltalk", "group": "st04", "source": "augmented"}
+{"text": "What's the best smartphone under 30000?", "label": "out_of_scope", "group": "oo14", "source": "seed"}
+{"text": "whats the best smartphone under 30000", "label": "out_of_scope", "group": "oo14", "source": "augmented"}
+{"text": "What's the best smartphone unedr 30000?", "label": "out_of_scope", "group": "oo14", "source": "augmented"}
+{"text": "iPhone or Pixel?", "label": "out_of_scope", "group": "oo14", "source": "seed"}
+{"text": "iPhone or Pixel asap", "label": "out_of_scope", "group": "oo14", "source": "augmented"}
+{"text": "quick question: iPhone or Pixel?", "label": "out_of_scope", "group": "oo14", "source": "augmented"}
+{"text": "which laptop should I buy for gaming", "label": "out_of_scope", "group": "oo14", "source": "seed"}
+{"text": "which laptop should I buy for gaming :)", "label": "out_of_scope", "group": "oo14", "source": "augmented"}
+{"text": "which lpatop should I buy for gaming", "label": "out_of_scope", "group": "oo14", "source": "augmented"}
+{"text": "Find me a good restaurant nearby", "label": "out_of_scope", "group": "oo18", "source": "seed"}
+{"text": "quick question: find me a good restaurant nearby", "label": "out_of_scope", "group": "oo18", "source": "augmented"}
+{"text": "find me a good restaurant nearby", "label": "out_of_scope", "group": "oo18", "source": "augmented"}
+{"text": "Order pizza for me", "label": "out_of_scope", "group": "oo18", "source": "seed"}
+{"text": "Order pizza for me asap", "label": "out_of_scope", "group": "oo18", "source": "augmented"}
+{"text": "order pizza for me", "label": "out_of_scope", "group": "oo18", "source": "augmented"}
+{"text": "best cafes in koramangala", "label": "out_of_scope", "group": "oo18", "source": "seed"}
+{"text": "urgent: best cafes in koramangala", "label": "out_of_scope", "group": "oo18", "source": "augmented"}
+{"text": "best cafes in koramangala?", "label": "out_of_scope", "group": "oo18", "source": "augmented"}
+{"text": "How do I renew my passport?", "label": "out_of_scope", "group": "oo20", "source": "seed"}
+{"text": "how do i renew my passport", "label": "out_of_scope", "group": "oo20", "source": "augmented"}
+{"text": "How do I renwe my passport?", "label": "out_of_scope", "group": "oo20", "source": "augmented"}
+{"text": "How to file income tax returns online", "label": "out_of_scope", "group": "oo20", "source": "seed"}
+{"text": "hello team, how to file income tax returns online", "label": "out_of_scope", "group": "oo20", "source": "augmented"}
+{"text": "How to file income tax rteurns online", "label": "out_of_scope", "group": "oo20", "source": "augmented"}
+{"text": "what documents do I need for a driving licence", "label": "out_of_scope", "group": "oo20", "source": "seed"}
+{"text": "urgent: what documents do I need for a driving licence", "label": "out_of_scope", "group": "oo20", "source": "augmented"}
+{"text": "what documents do i need for a driving licence", "label": "out_of_scope", "group": "oo20", "source": "augmented"}
+{"text": "Help me write a wedding speech", "label": "out_of_scope", "group": "oo22", "source": "seed"}
+{"text": "Help me write a wedding speech thank you", "label": "out_of_scope", "group": "oo22", "source": "augmented"}
+{"text": "hey, help me write a wedding speech", "label": "out_of_scope", "group": "oo22", "source": "augmented"}
+{"text": "Ideas for my girlfriend's birthday", "label": "out_of_scope", "group": "oo22", "source": "seed"}
+{"text": "ideas for my girlfriends birthday", "label": "out_of_scope", "group": "oo22", "source": "augmented"}
+{"text": "quick question: ideas for my girlfriend's birthday", "label": "out_of_scope", "group": "oo22", "source": "augmented"}
+{"text": "gift ideas for my dad", "label": "out_of_scope", "group": "oo22", "source": "seed"}
+{"text": "gift idesa for my dad", "label": "out_of_scope", "group": "oo22", "source": "augmented"}
+{"text": "gift ideas for my dad pls", "label": "out_of_scope", "group": "oo22", "source": "augmented"}
+{"text": "How do I fix my home washing machine?", "label": "out_of_scope", "group": "oo15", "source": "seed"}
+{"text": "how do i fix my home washing machine", "label": "out_of_scope", "group": "oo15", "source": "augmented"}
+{"text": "How do I fix my home wasihng machine?", "label": "out_of_scope", "group": "oo15", "source": "augmented"}
+{"text": "My car is making a strange noise", "label": "out_of_scope", "group": "oo15", "source": "seed"}
+{"text": "My car is making a straneg noise", "label": "out_of_scope", "group": "oo15", "source": "augmented"}
+{"text": "urgent: my car is making a strange noise", "label": "out_of_scope", "group": "oo15", "source": "augmented"}
+{"text": "how to repair a leaking tap", "label": "out_of_scope", "group": "oo15", "source": "seed"}
+{"text": "how to repair a leaking tap asap", "label": "out_of_scope", "group": "oo15", "source": "augmented"}
+{"text": "please help: how to repair a leaking tap", "label": "out_of_scope", "group": "oo15", "source": "augmented"}
+{"text": "What's my horoscope today?", "label": "out_of_scope", "group": "oo19", "source": "seed"}
+{"text": "whats my horoscope today", "label": "out_of_scope", "group": "oo19", "source": "augmented"}
+{"text": "What's my horoscope today pls", "label": "out_of_scope", "group": "oo19", "source": "augmented"}
+{"text": "Is 7 a lucky number?", "label": "out_of_scope", "group": "oo19", "source": "seed"}
+{"text": "Is 7 a lcuky number?", "label": "out_of_scope", "group": "oo19", "source": "augmented"}
+{"text": "hey, is 7 a lucky number?", "label": "out_of_scope", "group": "oo19", "source": "augmented"}
+{"text": "what does my zodiac sign say", "label": "out_of_scope", "group": "oo19", "source": "seed"}
+{"text": "what does my zodaic sign say", "label": "out_of_scope", "group": "oo19", "source": "augmented"}
+{"text": "what does my zodiac sign say?", "label": "out_of_scope", "group": "oo19", "source": "augmented"}
+{"text": "Should I buy Tata Motors shares?", "label": "out_of_scope", "group": "oo04", "source": "seed"}
+{"text": "Should I buy Tata Motors shares thanks", "label": "out_of_scope", "group": "oo04", "source": "augmented"}
+{"text": "should i buy tata motors shares", "label": "out_of_scope", "group": "oo04", "source": "augmented"}
+{"text": "Which crypto will go up this year?", "label": "out_of_scope", "group": "oo04", "source": "seed"}
+{"text": "Whihc crypto will go up this year?", "label": "out_of_scope", "group": "oo04", "source": "augmented"}
+{"text": "which crypto will go up this year", "label": "out_of_scope", "group": "oo04", "source": "augmented"}
+{"text": "best mutual fund to invest in", "label": "out_of_scope", "group": "oo04", "source": "seed"}
+{"text": "hey, best mutual fund to invest in", "label": "out_of_scope", "group": "oo04", "source": "augmented"}
+{"text": "best mutual fund to invest in thanks", "label": "out_of_scope", "group": "oo04", "source": "augmented"}
+{"text": "Translate 'good morning' into French", "label": "out_of_scope", "group": "oo11", "source": "seed"}
+{"text": "hey, translate 'good morning' into French", "label": "out_of_scope", "group": "oo11", "source": "augmented"}
+{"text": "Translate 'good morning' into French :)", "label": "out_of_scope", "group": "oo11", "source": "augmented"}
+{"text": "What does 'serendipity' mean?", "label": "out_of_scope", "group": "oo11", "source": "seed"}
+{"text": "what does serendipity mean", "label": "out_of_scope", "group": "oo11", "source": "augmented"}
+{"text": "quick question: what does 'serendipity' mean?", "label": "out_of_scope", "group": "oo11", "source": "augmented"}
+{"text": "spell necessary", "label": "out_of_scope", "group": "oo11", "source": "seed"}
+{"text": "spell necesasry", "label": "out_of_scope", "group": "oo11", "source": "augmented"}
+{"text": "spell necessary asap", "label": "out_of_scope", "group": "oo11", "source": "augmented"}
+{"text": "Solve this integral for my homework", "label": "out_of_scope", "group": "oo07", "source": "seed"}
+{"text": "hey, solve this integral for my homework", "label": "out_of_scope", "group": "oo07", "source": "augmented"}
+{"text": "Solve this integral for my ohmework", "label": "out_of_scope", "group": "oo07", "source": "augmented"}
+{"text": "Explain Newton's third law", "label": "out_of_scope", "group": "oo07", "source": "seed"}
+{"text": "hello team, explain Newton's third law", "label": "out_of_scope", "group": "oo07", "source": "augmented"}
+{"text": "Exlpain Newton's third law", "label": "out_of_scope", "group": "oo07", "source": "augmented"}
+{"text": "help me with my physics assignment", "label": "out_of_scope", "group": "oo07", "source": "seed"}
+{"text": "help me with my physics assignment thanks", "label": "out_of_scope", "group": "oo07", "source": "augmented"}
+{"text": "urgent: help me with my physics assignment", "label": "out_of_scope", "group": "oo07", "source": "augmented"}
+{"text": "Book me a flight to Goa for my holiday", "label": "out_of_scope", "group": "oo09", "source": "seed"}
+{"text": "Book me a flight to Goa for my holiday pls", "label": "out_of_scope", "group": "oo09", "source": "augmented"}
+{"text": "Book me a flight to Goa for my hloiday", "label": "out_of_scope", "group": "oo09", "source": "augmented"}
+{"text": "Find cheap hotels in Manali for my vacation", "label": "out_of_scope", "group": "oo09", "source": "seed"}
+{"text": "Find cheap hotels in Manali for my vacation pls", "label": "out_of_scope", "group": "oo09", "source": "augmented"}
+{"text": "urgent: find cheap hotels in Manali for my vacation", "label": "out_of_scope", "group": "oo09", "source": "augmented"}
+{"text": "plan a personal trip to Kerala", "label": "out_of_scope", "group": "oo09", "source": "seed"}
+{"text": "hey, plan a personal trip to Kerala", "label": "out_of_scope", "group": "oo09", "source": "augmented"}
+{"text": "plan a personal trip to Keraal", "label": "out_of_scope", "group": "oo09", "source": "augmented"}
+{"text": "Write a poem about the ocean", "label": "out_of_scope", "group": "oo05", "source": "seed"}
+{"text": "Wrtie a poem about the ocean", "label": "out_of_scope", "group": "oo05", "source": "augmented"}
+{"text": "hello team, write a poem about the ocean", "label": "out_of_scope", "group": "oo05", "source": "augmented"}
+{"text": "Tell me a joke", "label": "out_of_scope", "group": "oo05", "source": "seed"}
+{"text": "Tell me a joke thanks", "label": "out_of_scope", "group": "oo05", "source": "augmented"}
+{"text": "tell me a joke", "label": "out_of_scope", "group": "oo05", "source": "augmented"}
+{"text": "write a short story about dragons", "label": "out_of_scope", "group": "oo05", "source": "seed"}
+{"text": "write a short story about dragons :)", "label": "out_of_scope", "group": "oo05", "source": "augmented"}
+{"text": "wriet a short story about dragons", "label": "out_of_scope", "group": "oo05", "source": "augmented"}
+{"text": "What is the capital of Australia?", "label": "out_of_scope", "group": "oo06", "source": "seed"}
+{"text": "hello team, what is the capital of Australia?", "label": "out_of_scope", "group": "oo06", "source": "augmented"}
+{"text": "what is the capital of australia", "label": "out_of_scope", "group": "oo06", "source": "augmented"}
+{"text": "Who was the first prime minister of India?", "label": "out_of_scope", "group": "oo06", "source": "seed"}
+{"text": "Who was the ifrst prime minister of India?", "label": "out_of_scope", "group": "oo06", "source": "augmented"}
+{"text": "hello team, who was the first prime minister of India?", "label": "out_of_scope", "group": "oo06", "source": "augmented"}
+{"text": "how tall is mount everest", "label": "out_of_scope", "group": "oo06", "source": "seed"}
+{"text": "how tall is mount everest thanks", "label": "out_of_scope", "group": "oo06", "source": "augmented"}
+{"text": "please help: how tall is mount everest", "label": "out_of_scope", "group": "oo06", "source": "augmented"}
+{"text": "What's the meaning of life?", "label": "out_of_scope", "group": "oo17", "source": "seed"}
+{"text": "What's the meaning of life :)", "label": "out_of_scope", "group": "oo17", "source": "augmented"}
+{"text": "whats the meaning of life", "label": "out_of_scope", "group": "oo17", "source": "augmented"}
+{"text": "Do aliens exist?", "label": "out_of_scope", "group": "oo17", "source": "seed"}
+{"text": "Do laiens exist?", "label": "out_of_scope", "group": "oo17", "source": "augmented"}
+{"text": "do aliens exist", "label": "out_of_scope", "group": "oo17", "source": "augmented"}
+{"text": "is time travel possible", "label": "out_of_scope", "group": "oo17", "source": "seed"}
+{"text": "urgent: is time travel possible", "label": "out_of_scope", "group": "oo17", "source": "augmented"}
+{"text": "is time travel possible?", "label": "out_of_scope", "group": "oo17", "source": "augmented"}
+{"text": "Write a cover letter for a job at Google", "label": "out_of_scope", "group": "oo13", "source": "seed"}
+{"text": "hi, write a cover letter for a job at Google", "label": "out_of_scope", "group": "oo13", "source": "augmented"}
+{"text": "write a cover letter for a job at google", "label": "out_of_scope", "group": "oo13", "source": "augmented"}
+{"text": "Help me prepare for an interview at another company", "label": "out_of_scope", "group": "oo13", "source": "seed"}
+{"text": "urgent: help me prepare for an interview at another company", "label": "out_of_scope", "group": "oo13", "source": "augmented"}
+{"text": "help me prepare for an interview at another company", "label": "out_of_scope", "group": "oo13", "source": "augmented"}
+{"text": "how do I get a job at amazon", "label": "out_of_scope", "group": "oo13", "source": "seed"}
+{"text": "how do i get a job at amazon", "label": "out_of_scope", "group": "oo13", "source": "augmented"}
+{"text": "hey, how do I get a job at amazon", "label": "out_of_scope", "group": "oo13", "source": "augmented"}
+{"text": "Who won the cricket match yesterday?", "label": "out_of_scope", "group": "oo02", "source": "seed"}
+{"text": "please help: who won the cricket match yesterday?", "label": "out_of_scope", "group": "oo02", "source": "augmented"}
+{"text": "who won the cricket match yesterday", "label": "out_of_scope", "group": "oo02", "source": "augmented"}
+{"text": "What's the IPL score?", "label": "out_of_scope", "group": "oo02", "source": "seed"}
+{"text": "whats the ipl score", "label": "out_of_scope", "group": "oo02", "source": "augmented"}
+{"text": "quick question: what's the IPL score?", "label": "out_of_scope", "group": "oo02", "source": "augmented"}
+{"text": "india vs australia result", "label": "out_of_scope", "group": "oo02", "source": "seed"}
+{"text": "india vs australia result?", "label": "out_of_scope", "group": "oo02", "source": "augmented"}
+{"text": "urgent: india vs australia result", "label": "out_of_scope", "group": "oo02", "source": "augmented"}
+{"text": "How do I lose weight fast?", "label": "out_of_scope", "group": "oo10", "source": "seed"}
+{"text": "hello team, how do I lose weight fast?", "label": "out_of_scope", "group": "oo10", "source": "augmented"}
+{"text": "how do i lose weight fast", "label": "out_of_scope", "group": "oo10", "source": "augmented"}
+{"text": "Best exercises for back pain", "label": "out_of_scope", "group": "oo10", "source": "seed"}
+{"text": "Best exercises for back pain :)", "label": "out_of_scope", "group": "oo10", "source": "augmented"}
+{"text": "best exercises for back pain", "label": "out_of_scope", "group": "oo10", "source": "augmented"}
+{"text": "suggest a diet plan", "label": "out_of_scope", "group": "oo10", "source": "seed"}
+{"text": "usggest a diet plan", "label": "out_of_scope", "group": "oo10", "source": "augmented"}
+{"text": "suggest a diet plan thank you", "label": "out_of_scope", "group": "oo10", "source": "augmented"}

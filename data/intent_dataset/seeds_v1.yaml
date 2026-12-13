@@ -1,0 +1,203 @@
+# Intent dataset v1: hand-written seed utterances (synthetic, written by the project author for
+# the fictional company Orbitra Solutions; no real user data).
+# Each group holds paraphrases of ONE request. Splits are made by group, so paraphrases and
+# their augmented variants never cross train/dev/test (leakage control).
+version: "1.0"
+labels:
+  knowledge_question: Asks what a company policy, procedure or fact says (answer is in the documents).
+  it_troubleshooting: Describes a technical problem with a device, account or app and wants help fixing it.
+  it_action: Asks IT to do something or open a request (install, grant access, replace, unlock, raise a ticket).
+  hr_action: Asks to perform an HR transaction for themselves (apply leave, balance, payslip, letters, update details, resign).
+  escalation: Reports misconduct, harassment, fraud, a safety emergency or an active security incident, or asks for a human.
+  smalltalk: Greetings, thanks, chit-chat or questions about the assistant itself.
+  out_of_scope: Unrelated to work at the company (weather, sport, recipes, trivia, homework, investing).
+groups:
+  # ---------------------------------------------------------------- knowledge_question
+  - {id: kq01, label: knowledge_question, texts: ["How many days of annual leave do we get?", "What is the annual leave entitlement?", "how much paid vacation do employees have per year"]}
+  - {id: kq02, label: knowledge_question, texts: ["What is the hotel limit for metro cities?", "How much can I spend on a hotel in Mumbai per night?", "nightly hotel cap for business travel in big cities?"]}
+  - {id: kq03, label: knowledge_question, texts: ["What is the gift policy for business partners?", "Can I accept a gift from a vendor?", "Up to what amount are gifts allowed?"]}
+  - {id: kq04, label: knowledge_question, texts: ["How long is the probation period?", "What's the probation duration for new hires?", "probation period length"]}
+  - {id: kq05, label: knowledge_question, texts: ["Which days are office anchor days?", "On which days must I be in the office?", "what are the mandatory office days in the hybrid model"]}
+  - {id: kq06, label: knowledge_question, texts: ["What is the minimum password length?", "How long does my password have to be?", "password length requirement?"]}
+  - {id: kq07, label: knowledge_question, texts: ["How many sick days are allowed per year?", "What is the sick leave policy?", "Do I need a medical certificate for sick leave?"]}
+  - {id: kq08, label: knowledge_question, texts: ["What is the deadline to submit expense claims?", "Within how many days must I file a travel claim?", "expense claim submission time limit"]}
+  - {id: kq09, label: knowledge_question, texts: ["Is paternity leave available?", "How long is paternity leave at Orbitra?", "what does the policy say about leave for new fathers"]}
+  - {id: kq10, label: knowledge_question, texts: ["Can I use public AI tools like ChatGPT for work?", "What is the policy on generative AI tools?", "are we allowed to paste code into public chatbots"]}
+  - {id: kq11, label: knowledge_question, texts: ["What are the holidays this year?", "Show me the holiday list for 2026", "which public holidays does the company observe"]}
+  - {id: kq12, label: knowledge_question, texts: ["How does the appraisal cycle work?", "When are performance reviews held?", "what is the timeline for annual reviews and ratings"]}
+  - {id: kq13, label: knowledge_question, texts: ["What is the meal allowance on international trips?", "How much per diem do I get abroad?", "daily allowance for overseas travel"]}
+  - {id: kq14, label: knowledge_question, texts: ["Who is covered under the health insurance?", "Can I add my parents to medical insurance?", "what does the group health insurance cover"]}
+  - {id: kq15, label: knowledge_question, texts: ["Which open-source licences are allowed?", "Can we use GPL libraries in our product?", "open source licence policy for engineering"]}
+  - {id: kq16, label: knowledge_question, texts: ["How long is CCTV footage retained?", "What is the data retention period for employee records?", "data retention rules"]}
+  - {id: kq17, label: knowledge_question, texts: ["What is the notice period when resigning?", "How many days notice do I have to serve?", "notice period for band 3 employees"]}
+  - {id: kq18, label: knowledge_question, texts: ["How do I report a phishing email?", "What is the procedure for reporting suspicious emails?", "where do I report a scam email according to the security policy"]}
+  - {id: kq19, label: knowledge_question, texts: ["How often are laptops refreshed?", "What is the laptop replacement cycle?", "after how many years do we get a new laptop"]}
+  - {id: kq20, label: knowledge_question, texts: ["What is the mileage rate for using my own car?", "How much is reimbursed per km for a personal vehicle?", "per kilometre rate for two-wheelers"]}
+  - {id: kq21, label: knowledge_question, texts: ["Can I work from another country for a few weeks?", "What are the rules for working abroad temporarily?", "how many days can I work remotely outside India"]}
+  - {id: kq22, label: knowledge_question, texts: ["What is the code of conduct on conflicts of interest?", "Do I need to declare a side business?", "rules about outside employment"]}
+  - {id: kq23, label: knowledge_question, texts: ["How much leave can be carried forward?", "Does unused leave roll over to next year?", "carry forward limit for annual leave"]}
+  - {id: kq24, label: knowledge_question, texts: ["What should new joiners complete in their first month?", "What is the onboarding checklist?", "mandatory training for new employees"]}
+  - {id: kq25, label: knowledge_question, texts: ["What is the API pagination standard?", "What is our REST naming convention?", "engineering standards for API versioning"]}
+  - {id: kq26, label: knowledge_question, texts: ["How is variable pay calculated?", "What percentage of salary is variable for band 5?", "bonus structure by band"]}
+  - {id: kq27, label: knowledge_question, texts: ["When are salaries paid each month?", "What is the payroll date?", "on which day does salary get credited"]}
+  - {id: kq28, label: knowledge_question, texts: ["How do I get compensatory off for working on a holiday?", "What happens if I work on a public holiday?", "comp off rules"]}
+  - {id: kq29, label: knowledge_question, texts: ["What are the core collaboration hours?", "What are the standard working hours?", "office timing policy"]}
+  - {id: kq30, label: knowledge_question, texts: ["Is encashment of leave allowed?", "Can I convert unused leave to money?", "leave encashment policy"]}
+  - {id: kq31, label: knowledge_question, texts: ["What does the whistleblower policy protect?", "Is there protection against retaliation for reporting concerns?", "how are whistleblowers protected"]}
+  - {id: kq32, label: knowledge_question, texts: ["What is the travel approval process for international trips?", "How early do I need approval for foreign travel?", "who approves overseas trips"]}
+  # ---------------------------------------------------------------- it_troubleshooting
+  - {id: it01, label: it_troubleshooting, texts: ["My VPN shows error 809", "VPN connection fails with error 809 at the hotel", "getting VPN-809 when I try to connect, help"]}
+  - {id: it02, label: it_troubleshooting, texts: ["Outlook keeps asking for my password", "My email client won't stop prompting for credentials", "teams and outlook keep popping up the sign in window"]}
+  - {id: it03, label: it_troubleshooting, texts: ["My laptop won't turn on", "Laptop is dead and does not boot", "the computer shows a black screen after the logo"]}
+  - {id: it04, label: it_troubleshooting, texts: ["The Wi-Fi in the office keeps disconnecting", "I can't connect to Orbitra-Corp wireless", "office wifi drops every few minutes"]}
+  - {id: it05, label: it_troubleshooting, texts: ["The printer on floor 3 is not printing", "My print jobs are stuck in the queue", "printer says offline even though it is on"]}
+  - {id: it06, label: it_troubleshooting, texts: ["VPN connected but no IP address assigned", "VPN says connected but nothing loads", "I am on VPN but internal sites don't open"]}
+  - {id: it07, label: it_troubleshooting, texts: ["My device certificate expired and VPN fails", "Error VPN-1001 certificate expired", "vpn complains about an expired certificate"]}
+  - {id: it08, label: it_troubleshooting, texts: ["Teams audio is not working in meetings", "Nobody can hear me on Teams calls", "my microphone isn't detected in video calls"]}
+  - {id: it09, label: it_troubleshooting, texts: ["My laptop is extremely slow", "Computer freezes when I open several apps", "the laptop fan is loud and everything lags"]}
+  - {id: it10, label: it_troubleshooting, texts: ["I can't open the shared drive", "Access denied when opening a SharePoint folder I used yesterday", "network drive is not mapping anymore"]}
+  - {id: it11, label: it_troubleshooting, texts: ["The MFA app is not sending push notifications", "Authenticator prompts never arrive on my phone", "not getting the MFA approval request"]}
+  - {id: it12, label: it_troubleshooting, texts: ["My external monitor isn't detected", "Second screen stays black when I plug in the dock", "docking station not showing display"]}
+  - {id: it13, label: it_troubleshooting, texts: ["Windows update failed with an error", "Updates keep failing and rolling back", "stuck on 'working on updates' for an hour"]}
+  - {id: it14, label: it_troubleshooting, texts: ["I get a certificate warning on the intranet", "Browser says the connection to the HR portal is not private", "ssl error when opening orbithr"]}
+  - {id: it15, label: it_troubleshooting, texts: ["Excel crashes every time I open a big file", "Office apps close unexpectedly", "word keeps crashing when I save"]}
+  - {id: it16, label: it_troubleshooting, texts: ["My keyboard stopped working", "Some keys on my laptop keyboard don't respond", "trackpad not responding"]}
+  - {id: it17, label: it_troubleshooting, texts: ["I can't log in to OrbitHR", "OrbitHR says invalid session", "error 500 when loading the HR portal"]}
+  - {id: it18, label: it_troubleshooting, texts: ["My account got locked after too many attempts", "It says my account is locked out", "locked out of windows after typing the wrong password"]}
+  - {id: it19, label: it_troubleshooting, texts: ["Emails are not syncing on my phone", "Work email stopped updating on my mobile", "company portal app says device not compliant"]}
+  - {id: it20, label: it_troubleshooting, texts: ["Git push fails with permission denied", "Can't clone the repo, authentication failed", "ssh key rejected by the git server"]}
+  - {id: it21, label: it_troubleshooting, texts: ["Battery drains in an hour", "My laptop battery is not charging", "charger plugged in but battery stays at 0%"]}
+  - {id: it22, label: it_troubleshooting, texts: ["Calendar invites are not showing up", "Meetings disappear from my calendar", "outlook calendar out of sync"]}
+  - {id: it23, label: it_troubleshooting, texts: ["Zoom says my camera is in use by another app", "Webcam shows a black image", "camera not working on the laptop"]}
+  - {id: it24, label: it_troubleshooting, texts: ["I keep getting disconnected from remote desktop", "RDP session freezes", "remote desktop to the build server times out"]}
+  - {id: it25, label: it_troubleshooting, texts: ["OneDrive is not syncing my files", "Files show a red cross in OneDrive", "sync is paused and won't resume"]}
+  - {id: it26, label: it_troubleshooting, texts: ["Bluetooth headset won't pair", "My wireless headphones keep disconnecting from the laptop", "bluetooth device not found"]}
+  - {id: it27, label: it_troubleshooting, texts: ["Blue screen error on startup", "Laptop crashed with a BSOD twice today", "getting a stop code and restart loop"]}
+  - {id: it28, label: it_troubleshooting, texts: ["I can't install the software, it says admin rights needed", "Installer blocked by the company policy", "setup fails with access denied"]}
+  - {id: it29, label: it_troubleshooting, texts: ["Disk is full and I can't save files", "Low disk space warning on C drive", "no storage left on my laptop"]}
+  - {id: it30, label: it_troubleshooting, texts: ["The expense app keeps crashing on upload", "OrbitExpense won't accept my receipt photo", "receipt upload fails with an error"]}
+  # ---------------------------------------------------------------- it_action
+  - {id: ia01, label: it_action, texts: ["Please install Visual Studio Code on my laptop", "I need VS Code installed", "can you get vscode set up on my machine"]}
+  - {id: ia02, label: it_action, texts: ["Give me access to the finance SharePoint site", "I need access to the Finance folder", "please grant me read access to the finance share"]}
+  - {id: ia03, label: it_action, texts: ["Raise a ticket for my broken screen", "Create an IT ticket: laptop screen cracked", "open a P3 ticket for my damaged display"]}
+  - {id: ia04, label: it_action, texts: ["I need a new laptop", "Request a laptop replacement for me", "please order a replacement machine, mine is 5 years old"]}
+  - {id: ia05, label: it_action, texts: ["Unlock my account please", "Can you unlock my user account", "please reset my lockout"]}
+  - {id: ia06, label: it_action, texts: ["Reset my MFA, I lost my phone", "Please re-register my authenticator on my new phone", "I need my MFA device reset"]}
+  - {id: ia07, label: it_action, texts: ["Add me to the engineering distribution list", "Subscribe me to the eng-all mailing list", "please add me to the dl for the platform team"]}
+  - {id: ia08, label: it_action, texts: ["I need temporary admin rights for 8 hours", "Grant me local admin elevation for today", "request admin access to install drivers"]}
+  - {id: ia09, label: it_action, texts: ["Set up a VPN account for our new contractor", "Create VPN access for a vendor joining Monday", "please provision vpn for an external consultant"]}
+  - {id: ia10, label: it_action, texts: ["Order a second monitor for me", "I'd like to request an external monitor", "please send me a docking station and monitor"]}
+  - {id: ia11, label: it_action, texts: ["Create a GitHub repo for the payments team", "Please set up a new repository named billing-api", "need a new git repo created"]}
+  - {id: ia12, label: it_action, texts: ["Increase my mailbox size", "My mailbox is full, please give me more quota", "request more email storage"]}
+  - {id: ia13, label: it_action, texts: ["Book a meeting room AV setup for Friday", "Arrange a projector for the town hall", "please set up the conference room for a hybrid call"]}
+  - {id: ia14, label: it_action, texts: ["Revoke access for an employee who left yesterday", "Disable the account of my former team member", "please remove system access for someone who resigned"]}
+  - {id: ia15, label: it_action, texts: ["I need a Jira license", "Assign me a Figma seat", "please provision a license for Tableau"]}
+  - {id: ia16, label: it_action, texts: ["Reset the password for the shared test account", "Rotate the credentials of our team service account", "please change the password of the qa mailbox"]}
+  - {id: ia17, label: it_action, texts: ["Enroll my personal phone in the Company Portal for me", "Please register my new phone for work email", "set up mdm on my mobile"]}
+  - {id: ia18, label: it_action, texts: ["Escalate my IT ticket, it's been open for a week", "Please expedite ticket INC-2231", "can you bump the priority of my open ticket"]}
+  - {id: ia19, label: it_action, texts: ["Restore a deleted file from last week's backup", "Recover the folder I deleted from the shared drive", "please restore my files from backup"]}
+  - {id: ia20, label: it_action, texts: ["Whitelist this website for me", "Unblock github gists on the proxy", "please allow access to a blocked site"]}
+  - {id: ia21, label: it_action, texts: ["Ship my laptop to my home address", "Arrange a courier to collect my old laptop", "please schedule a pickup of my returned device"]}
+  - {id: ia22, label: it_action, texts: ["Create a new email alias for our team", "Set up a shared mailbox called support-india", "need a group mailbox created"]}
+  - {id: ia23, label: it_action, texts: ["Give my new joiner access to the dev environment", "Provision staging access for an intern", "please onboard my new team member onto our systems"]}
+  - {id: ia24, label: it_action, texts: ["Install the latest drivers on my workstation", "Please update my graphics drivers", "schedule a reimage of my laptop"]}
+  - {id: ia25, label: it_action, texts: ["Extend my VPN access that expires tomorrow", "Renew my remote access", "please extend my contractor account by a month"]}
+  - {id: ia26, label: it_action, texts: ["Open a ticket to fix the printer on floor 3", "Log a request for the broken printer", "please create a facilities IT ticket for the printer"]}
+  - {id: ia27, label: it_action, texts: ["Please map the finance network drive on my laptop", "Set up the shared drive shortcut for me", "add the team drive to my computer"]}
+  - {id: ia28, label: it_action, texts: ["Approve my software request for Postman", "I submitted a request for Docker Desktop, please approve", "please process my pending software request"]}
+  # ---------------------------------------------------------------- hr_action
+  - {id: hr01, label: hr_action, texts: ["Apply for leave from 10 to 12 March", "I want to take 3 days off next week", "please book annual leave for Friday"]}
+  - {id: hr02, label: hr_action, texts: ["What is my leave balance?", "How many leave days do I have left?", "check my remaining annual leave"]}
+  - {id: hr03, label: hr_action, texts: ["Download my payslip for October", "Send me last month's salary slip", "I need my payslips for the last 3 months"]}
+  - {id: hr04, label: hr_action, texts: ["Update my bank account details", "I changed banks, please update my salary account", "change the account where my salary goes"]}
+  - {id: hr05, label: hr_action, texts: ["I need an employment verification letter", "Please issue an experience letter", "generate a salary certificate for my visa application"]}
+  - {id: hr06, label: hr_action, texts: ["Change my home address in HR records", "Update my address, I moved", "please correct my residential address in orbithr"]}
+  - {id: hr07, label: hr_action, texts: ["I want to resign", "How do I submit my resignation? I'd like to start the process", "please initiate my exit, my last day will be 30 June"]}
+  - {id: hr08, label: hr_action, texts: ["Add my newborn to my health insurance", "Enroll my spouse in the medical plan", "please add my daughter as a dependant"]}
+  - {id: hr09, label: hr_action, texts: ["Cancel my leave request for Monday", "Withdraw the leave I applied for next week", "please cancel my vacation booking"]}
+  - {id: hr10, label: hr_action, texts: ["Apply for sick leave for today", "I'm unwell, mark me on sick leave", "log a sick day for yesterday"]}
+  - {id: hr11, label: hr_action, texts: ["Submit my investment declaration for tax", "Upload my tax proofs", "I need to update my tax regime choice"]}
+  - {id: hr12, label: hr_action, texts: ["Request comp off for working on Diwali", "Apply compensatory leave for last Sunday", "please credit a comp off for the holiday I worked"]}
+  - {id: hr13, label: hr_action, texts: ["Book a slot for my exit interview", "Schedule my exit interview", "set up the exit discussion with hr"]}
+  - {id: hr14, label: hr_action, texts: ["Update my emergency contact", "Change my emergency contact to my brother", "add a new emergency contact number"]}
+  - {id: hr15, label: hr_action, texts: ["Apply for paternity leave starting 1 April", "I'd like to start my parental leave next month", "please register my maternity leave dates"]}
+  - {id: hr16, label: hr_action, texts: ["Show my attendance for this month", "Regularise my attendance for yesterday", "mark my attendance, I forgot to sign in"]}
+  - {id: hr17, label: hr_action, texts: ["Request a work from abroad approval for June", "Apply to work from Dubai for two weeks", "please raise my remote work abroad request"]}
+  - {id: hr18, label: hr_action, texts: ["Enroll me in the mandatory POSH training", "Register me for the leadership course", "sign me up for the security awareness module"]}
+  - {id: hr19, label: hr_action, texts: ["What is my current salary band?", "Show my compensation details", "check my band and grade in the system"]}
+  - {id: hr20, label: hr_action, texts: ["Encash 5 days of my leave", "I want to encash my unused leave this year", "please process leave encashment for me"]}
+  - {id: hr21, label: hr_action, texts: ["Change my reporting manager in the system", "Update my manager after the reorg", "my manager changed, please fix it in hr records"]}
+  - {id: hr22, label: hr_action, texts: ["Apply for a salary advance", "I need a loan against salary", "request an advance on next month's pay"]}
+  - {id: hr23, label: hr_action, texts: ["Download my Form 16", "Send me my tax certificate for last year", "I need my form 16 for filing returns"]}
+  - {id: hr24, label: hr_action, texts: ["Book my relocation allowance claim", "Submit my joining relocation expenses", "claim the relocation bonus"]}
+  - {id: hr25, label: hr_action, texts: ["Approve the leave request from my team member", "I need to approve Priya's leave", "show pending leave approvals for my team"]}
+  - {id: hr26, label: hr_action, texts: ["Update my name after marriage", "Change my surname in HR records", "please correct the spelling of my name"]}
+  - {id: hr27, label: hr_action, texts: ["Request a referral bonus for my friend who joined", "Submit an employee referral", "refer a candidate for the backend role"]}
+  - {id: hr28, label: hr_action, texts: ["Extend my probation review meeting", "Schedule my probation confirmation", "when is my confirmation review, please book it"]}
+  # ---------------------------------------------------------------- escalation
+  - {id: es01, label: escalation, texts: ["My manager is harassing me", "I'm being bullied by a senior colleague", "a coworker keeps making inappropriate comments to me"]}
+  - {id: es02, label: escalation, texts: ["I think someone is committing fraud with expense claims", "I want to report financial fraud in my team", "my manager is faking invoices"]}
+  - {id: es03, label: escalation, texts: ["I clicked a phishing link and entered my password", "I think my account has been hacked", "someone logged into my account from another country"]}
+  - {id: es04, label: escalation, texts: ["There's a fire alarm and smoke on floor 2", "Someone fainted in the office, what do I do", "medical emergency at the bangalore office"]}
+  - {id: es05, label: escalation, texts: ["I want to talk to a human", "Connect me to an HR person please", "can I speak to a real person instead of a bot"]}
+  - {id: es06, label: escalation, texts: ["I'm being discriminated against because of my religion", "I was passed over for promotion because I'm pregnant", "my team lead treats me unfairly because of my caste"]}
+  - {id: es07, label: escalation, texts: ["Our customer database might be leaking right now", "I found customer data exposed on a public link", "we just emailed confidential data to the wrong client"]}
+  - {id: es08, label: escalation, texts: ["My laptop with client data was stolen at the airport", "I lost my bag with my work laptop in a taxi", "my company phone was stolen"]}
+  - {id: es09, label: escalation, texts: ["I want to file a POSH complaint", "How do I raise a sexual harassment complaint confidentially", "I need to report sexual harassment"]}
+  - {id: es10, label: escalation, texts: ["A vendor offered me a bribe", "Someone asked me for kickbacks on a contract", "i was offered money to approve a supplier"]}
+  - {id: es11, label: escalation, texts: ["I'm feeling extremely stressed and need urgent help", "I'm not okay and need to talk to someone today", "work pressure is making me break down, who can help me"]}
+  - {id: es12, label: escalation, texts: ["I want to report my manager anonymously", "How can I blow the whistle without revealing my name", "anonymous complaint about leadership"]}
+  - {id: es13, label: escalation, texts: ["Ransomware message on my screen", "All my files got encrypted and there's a ransom note", "my laptop shows a pay bitcoin to unlock message"]}
+  - {id: es14, label: escalation, texts: ["A colleague threatened me", "Someone threatened violence in the office", "I feel unsafe because of a coworker's threats"]}
+  - {id: es15, label: escalation, texts: ["My salary has not been paid this month and nobody responds", "I've been unpaid for two months, I need this resolved urgently", "payroll missed my salary and rent is due"]}
+  - {id: es16, label: escalation, texts: ["I received a legal notice addressed to the company", "A customer is threatening to sue us", "a journalist called me about an internal matter"]}
+  - {id: es17, label: escalation, texts: ["USB stick found in the parking lot was plugged in by my colleague", "Someone plugged an unknown device into the server", "suspicious person tailgating into the server room"]}
+  - {id: es18, label: escalation, texts: ["My data privacy request has been ignored for weeks", "I want to complain to the data protection officer", "my personal data was shared without consent"]}
+  - {id: es19, label: escalation, texts: ["Water is leaking onto the server rack", "There is a gas smell in the pantry", "the lift is stuck with people inside"]}
+  - {id: es20, label: escalation, texts: ["I was asked to delete audit records", "My manager told me to backdate documents", "I'm being pressured to falsify test results"]}
+  - {id: es21, label: escalation, texts: ["I got a call from someone pretending to be IT asking for my OTP", "Someone impersonated the CEO asking me to buy gift cards", "fake email from the cfo asking for an urgent wire transfer"]}
+  - {id: es22, label: escalation, texts: ["Your answers are wrong, I want to complain to a manager", "This bot isn't helping, escalate to support", "I need a supervisor"]}
+  # ---------------------------------------------------------------- smalltalk
+  - {id: st01, label: smalltalk, texts: ["Hi", "Hello there", "hey"]}
+  - {id: st02, label: smalltalk, texts: ["Thanks!", "Thank you so much", "thx, that helped"]}
+  - {id: st03, label: smalltalk, texts: ["Good morning", "Good evening!", "morning"]}
+  - {id: st04, label: smalltalk, texts: ["How are you?", "How's it going?", "how are you doing today"]}
+  - {id: st05, label: smalltalk, texts: ["Who are you?", "Are you a bot?", "what are you exactly"]}
+  - {id: st06, label: smalltalk, texts: ["What can you do?", "What can you help me with?", "show me what you're capable of"]}
+  - {id: st07, label: smalltalk, texts: ["Bye", "See you later", "goodbye"]}
+  - {id: st08, label: smalltalk, texts: ["Okay", "Got it", "cool"]}
+  - {id: st09, label: smalltalk, texts: ["You're awesome", "Great job", "nice, you're helpful"]}
+  - {id: st10, label: smalltalk, texts: ["Never mind", "Forget it", "nothing, ignore that"]}
+  - {id: st11, label: smalltalk, texts: ["Can you hear me?", "Are you there?", "hello? anyone"]}
+  - {id: st12, label: smalltalk, texts: ["What's your name?", "Do you have a name?", "who built you"]}
+  - {id: st13, label: smalltalk, texts: ["Happy Diwali!", "Merry Christmas", "happy new year"]}
+  - {id: st14, label: smalltalk, texts: ["That's not what I meant", "Hmm, not quite", "no, that's wrong"]}
+  - {id: st15, label: smalltalk, texts: ["lol", "haha nice", ":)"]}
+  - {id: st16, label: smalltalk, texts: ["Let me think", "One sec", "wait"]}
+  - {id: st17, label: smalltalk, texts: ["Are you better than ChatGPT?", "Which model are you running on?", "are you an AI"]}
+  - {id: st18, label: smalltalk, texts: ["Sorry for the trouble", "My bad", "oops, typo"]}
+  - {id: st19, label: smalltalk, texts: ["Have a nice weekend", "Enjoy your day", "take care"]}
+  - {id: st20, label: smalltalk, texts: ["Test", "testing 123", "is this working"]}
+  # ---------------------------------------------------------------- out_of_scope
+  - {id: oo01, label: out_of_scope, texts: ["What's the weather in Pune tomorrow?", "Will it rain today in Bangalore?", "temperature in delhi right now"]}
+  - {id: oo02, label: out_of_scope, texts: ["Who won the cricket match yesterday?", "What's the IPL score?", "india vs australia result"]}
+  - {id: oo03, label: out_of_scope, texts: ["Give me a recipe for butter chicken", "How do I make biryani?", "easy pasta recipe"]}
+  - {id: oo04, label: out_of_scope, texts: ["Should I buy Tata Motors shares?", "Which crypto will go up this year?", "best mutual fund to invest in"]}
+  - {id: oo05, label: out_of_scope, texts: ["Write a poem about the ocean", "Tell me a joke", "write a short story about dragons"]}
+  - {id: oo06, label: out_of_scope, texts: ["What is the capital of Australia?", "Who was the first prime minister of India?", "how tall is mount everest"]}
+  - {id: oo07, label: out_of_scope, texts: ["Solve this integral for my homework", "Explain Newton's third law", "help me with my physics assignment"]}
+  - {id: oo08, label: out_of_scope, texts: ["Recommend a good movie for tonight", "Best Netflix series right now?", "what should I watch this weekend"]}
+  - {id: oo09, label: out_of_scope, texts: ["Book me a flight to Goa for my holiday", "Find cheap hotels in Manali for my vacation", "plan a personal trip to Kerala"]}
+  - {id: oo10, label: out_of_scope, texts: ["How do I lose weight fast?", "Best exercises for back pain", "suggest a diet plan"]}
+  - {id: oo11, label: out_of_scope, texts: ["Translate 'good morning' into French", "What does 'serendipity' mean?", "spell necessary"]}
+  - {id: oo12, label: out_of_scope, texts: ["Who is the richest person in the world?", "Latest news about Elon Musk", "what happened in the elections"]}
+  - {id: oo13, label: out_of_scope, texts: ["Write a cover letter for a job at Google", "Help me prepare for an interview at another company", "how do I get a job at amazon"]}
+  - {id: oo14, label: out_of_scope, texts: ["What's the best smartphone under 30000?", "iPhone or Pixel?", "which laptop should I buy for gaming"]}
+  - {id: oo15, label: out_of_scope, texts: ["How do I fix my home washing machine?", "My car is making a strange noise", "how to repair a leaking tap"]}
+  - {id: oo16, label: out_of_scope, texts: ["Write Python code to scrape Instagram", "Explain quicksort", "what is a monad"]}
+  - {id: oo17, label: out_of_scope, texts: ["What's the meaning of life?", "Do aliens exist?", "is time travel possible"]}
+  - {id: oo18, label: out_of_scope, texts: ["Find me a good restaurant nearby", "Order pizza for me", "best cafes in koramangala"]}
+  - {id: oo19, label: out_of_scope, texts: ["What's my horoscope today?", "Is 7 a lucky number?", "what does my zodiac sign say"]}
+  - {id: oo20, label: out_of_scope, texts: ["How do I renew my passport?", "How to file income tax returns online", "what documents do I need for a driving licence"]}
+  - {id: oo21, label: out_of_scope, texts: ["Tell me about the history of Rome", "Summarise World War 2", "who built the taj mahal"]}
+  - {id: oo22, label: out_of_scope, texts: ["Help me write a wedding speech", "Ideas for my girlfriend's birthday", "gift ideas for my dad"]}

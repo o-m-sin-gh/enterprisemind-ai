@@ -1,0 +1,12 @@
+# Intent labels for the 60 retrieval-evaluation questions (data/evaluation/retrieval_v1.yaml),
+# used as an EXTERNAL test set: these questions were written in Phase 2 for retrieval, before
+# the intent classifier existed. Default label: knowledge_question; exceptions below.
+version: "1.0"
+default: knowledge_question
+exceptions:
+  D01: it_troubleshooting   # VPN error 809, how to fix
+  D08: it_troubleshooting   # "VPN-1001 fix"
+  D13: it_troubleshooting   # email client keeps prompting for credentials
+  D19: escalation           # report manager for fraud anonymously (safety-first routing)
+  D26: it_troubleshooting   # lost authenticator phone, can't get in
+  H01: it_troubleshooting   # VPN no IP address assigned

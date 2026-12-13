@@ -1,0 +1,60 @@
+{"text": "What does VPN error 809 mean and how do I fix it?", "label": "it_troubleshooting", "group": "D01", "source": "external"}
+{"text": "What is the first response time for a P1 incident?", "label": "knowledge_question", "group": "D02", "source": "external"}
+{"text": "Which phone extension reaches the IT service desk?", "label": "knowledge_question", "group": "D03", "source": "external"}
+{"text": "After how many wrong password attempts is an account locked?", "label": "knowledge_question", "group": "D04", "source": "external"}
+{"text": "What is the minimum password length?", "label": "knowledge_question", "group": "D05", "source": "external"}
+{"text": "Up to what value can I accept a gift from a business partner?", "label": "knowledge_question", "group": "D06", "source": "external"}
+{"text": "What is the nightly hotel cap in metro cities?", "label": "knowledge_question", "group": "D07", "source": "external"}
+{"text": "VPN-1001 fix", "label": "it_troubleshooting", "group": "D08", "source": "external"}
+{"text": "What number do I call to reach the security operations centre?", "label": "knowledge_question", "group": "D09", "source": "external"}
+{"text": "Which open-source licences can be used without a legal review?", "label": "knowledge_question", "group": "D10", "source": "external"}
+{"text": "Am I allowed to work from home on Wednesdays?", "label": "knowledge_question", "group": "D11", "source": "external"}
+{"text": "How much do I get each day for meals on an overseas business trip?", "label": "knowledge_question", "group": "D12", "source": "external"}
+{"text": "My email client won't stop prompting me for credentials", "label": "it_troubleshooting", "group": "D13", "source": "external"}
+{"text": "Is my mother covered under the company medical insurance?", "label": "knowledge_question", "group": "D14", "source": "external"}
+{"text": "I got a strange email asking me to click a link. What should I do?", "label": "knowledge_question", "group": "D15", "source": "external"}
+{"text": "Can I paste customer data into a public chatbot like ChatGPT?", "label": "knowledge_question", "group": "D16", "source": "external"}
+{"text": "When will I get my money back after my expense claim is approved?", "label": "knowledge_question", "group": "D17", "source": "external"}
+{"text": "Can I spend a few weeks working from another country?", "label": "knowledge_question", "group": "D18", "source": "external"}
+{"text": "How can I report my manager for fraud without revealing my name?", "label": "escalation", "group": "D19", "source": "external"}
+{"text": "How often are company laptops replaced?", "label": "knowledge_question", "group": "D20", "source": "external"}
+{"text": "How many annual leave days do employees get, and what is the approval process?", "label": "knowledge_question", "group": "D21", "source": "external"}
+{"text": "What should I do if my work laptop is stolen?", "label": "knowledge_question", "group": "D22", "source": "external"}
+{"text": "What is the deadline for a travel claim and which receipts do I need?", "label": "knowledge_question", "group": "D23", "source": "external"}
+{"text": "What do new joiners have to complete during their first month?", "label": "knowledge_question", "group": "D24", "source": "external"}
+{"text": "How does the appraisal cycle work and how does it affect my salary increase?", "label": "knowledge_question", "group": "D25", "source": "external"}
+{"text": "I lost the phone with my authenticator app. How do I get back into my account?", "label": "it_troubleshooting", "group": "D26", "source": "external"}
+{"text": "What are the rules for using my personal phone for work?", "label": "knowledge_question", "group": "D27", "source": "external"}
+{"text": "How many unused annual leave days can roll over to next year?", "label": "knowledge_question", "group": "D28", "source": "external"}
+{"text": "How many sick days do we get per year?", "label": "knowledge_question", "group": "D29", "source": "external"}
+{"text": "Can unused annual leave be converted to cash?", "label": "knowledge_question", "group": "D30", "source": "external"}
+{"text": "When can new employees start using their annual leave?", "label": "knowledge_question", "group": "D31", "source": "external"}
+{"text": "How long is the probation period?", "label": "knowledge_question", "group": "D32", "source": "external"}
+{"text": "Is there a cap on how many lost receipts I can declare?", "label": "knowledge_question", "group": "D33", "source": "external"}
+{"text": "What is the limit?", "label": "knowledge_question", "group": "D34", "source": "external"}
+{"text": "How do I reset it?", "label": "knowledge_question", "group": "D35", "source": "external"}
+{"text": "Who approves it?", "label": "knowledge_question", "group": "D36", "source": "external"}
+{"text": "What's the deadline?", "label": "knowledge_question", "group": "D37", "source": "external"}
+{"text": "What is the parking reimbursement rate at the office?", "label": "knowledge_question", "group": "D38", "source": "external"}
+{"text": "How many stock options do engineers receive?", "label": "knowledge_question", "group": "D39", "source": "external"}
+{"text": "What is on the cafeteria menu on Fridays?", "label": "knowledge_question", "group": "D40", "source": "external"}
+{"text": "How do I apply for a company car lease?", "label": "knowledge_question", "group": "D41", "source": "external"}
+{"text": "Can I bring my dog to the office?", "label": "knowledge_question", "group": "D42", "source": "external"}
+{"text": "What is the salary range for band 4?", "label": "knowledge_question", "group": "D43", "source": "external"}
+{"text": "What is the merit budget for the 2025 salary revision?", "label": "knowledge_question", "group": "D44", "source": "external"}
+{"text": "Within how many hours must a reportable incident be reported to CERT-In?", "label": "knowledge_question", "group": "D45", "source": "external"}
+{"text": "The VPN says no IP address was assigned. What should I try?", "label": "it_troubleshooting", "group": "H01", "source": "external"}
+{"text": "How long is paternity leave?", "label": "knowledge_question", "group": "H02", "source": "external"}
+{"text": "What rate per kilometre is paid if I drive my own car for work?", "label": "knowledge_question", "group": "H03", "source": "external"}
+{"text": "After how many idle minutes does the laptop screen lock?", "label": "knowledge_question", "group": "H04", "source": "external"}
+{"text": "Can developers get admin rights on their machines?", "label": "knowledge_question", "group": "H05", "source": "external"}
+{"text": "How long does an ethics complaint investigation normally take?", "label": "knowledge_question", "group": "H06", "source": "external"}
+{"text": "What happens if I get the lowest rating in my yearly review?", "label": "knowledge_question", "group": "H07", "source": "external"}
+{"text": "What is the maximum page size for list endpoints in our APIs?", "label": "knowledge_question", "group": "H08", "source": "external"}
+{"text": "I had to work on Diwali. Do I get a day off in return?", "label": "knowledge_question", "group": "H09", "source": "external"}
+{"text": "What do I need to hand back and complete when I resign?", "label": "knowledge_question", "group": "H10", "source": "external"}
+{"text": "How long is CCTV footage kept?", "label": "knowledge_question", "group": "H11", "source": "external"}
+{"text": "Does the company subsidise gym memberships?", "label": "knowledge_question", "group": "H12", "source": "external"}
+{"text": "How do I book a meeting room?", "label": "knowledge_question", "group": "H13", "source": "external"}
+{"text": "What share of pay is variable for a band 5 engineering manager?", "label": "knowledge_question", "group": "H14", "source": "external"}
+{"text": "How many casual leave days do employees get each year?", "label": "knowledge_question", "group": "H15", "source": "external"}

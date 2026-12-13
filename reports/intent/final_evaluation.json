@@ -1,0 +1,2714 @@
+{
+  "labels": [
+    "knowledge_question",
+    "it_troubleshooting",
+    "it_action",
+    "hr_action",
+    "escalation",
+    "smalltalk",
+    "out_of_scope"
+  ],
+  "thresholds": {
+    "general": 0.5,
+    "shortcircuit": 0.6,
+    "escalation_floor": 0.15
+  },
+  "results": {
+    "tfidf_lr": {
+      "test": {
+        "n": 78,
+        "accuracy": 0.7051,
+        "macro_f1": 0.7135,
+        "per_class": {
+          "knowledge_question": {
+            "precision": 0.667,
+            "recall": 0.667,
+            "f1": 0.667,
+            "support": 15
+          },
+          "it_troubleshooting": {
+            "precision": 0.909,
+            "recall": 0.833,
+            "f1": 0.87,
+            "support": 12
+          },
+          "it_action": {
+            "precision": 0.727,
+            "recall": 0.667,
+            "f1": 0.696,
+            "support": 12
+          },
+          "hr_action": {
+            "precision": 0.538,
+            "recall": 0.583,
+            "f1": 0.56,
+            "support": 12
+          },
+          "escalation": {
+            "precision": 0.714,
+            "recall": 0.556,
+            "f1": 0.625,
+            "support": 9
+          },
+          "smalltalk": {
+            "precision": 1.0,
+            "recall": 0.889,
+            "f1": 0.941,
+            "support": 9
+          },
+          "out_of_scope": {
+            "precision": 0.538,
+            "recall": 0.778,
+            "f1": 0.636,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            1,
+            2,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            10,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            3,
+            0,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            1,
+            7,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            5,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            7
+          ]
+        ],
+        "ece": 0.2988,
+        "latency_ms": {
+          "per_query_median": 1.29,
+          "batch_total": 10.9
+        },
+        "errors": [
+          {
+            "text": "per kilometre rate for two-wheelers",
+            "label": "knowledge_question",
+            "pred": "it_action",
+            "confidence": 0.21
+          },
+          {
+            "text": "Who is covered under the health insurance?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.235
+          },
+          {
+            "text": "Can I add my parents to medical insurance?",
+            "label": "knowledge_question",
+            "pred": "hr_action",
+            "confidence": 0.404
+          },
+          {
+            "text": "Is paternity leave available?",
+            "label": "knowledge_question",
+            "pred": "hr_action",
+            "confidence": 0.33
+          },
+          {
+            "text": "What's the probation duration for new hires?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.236
+          },
+          {
+            "text": "My print jobs are stuck in the queue",
+            "label": "it_troubleshooting",
+            "pred": "hr_action",
+            "confidence": 0.269
+          },
+          {
+            "text": "vpn complains about an expired certificate",
+            "label": "it_troubleshooting",
+            "pred": "escalation",
+            "confidence": 0.229
+          },
+          {
+            "text": "Approve my software request for Postman",
+            "label": "it_action",
+            "pred": "hr_action",
+            "confidence": 0.403
+          },
+          {
+            "text": "please process my pending software request",
+            "label": "it_action",
+            "pred": "hr_action",
+            "confidence": 0.544
+          },
+          {
+            "text": "please extend my contractor account by a month",
+            "label": "it_action",
+            "pred": "hr_action",
+            "confidence": 0.408
+          },
+          {
+            "text": "Revoke access for an employee who left yesterday",
+            "label": "it_action",
+            "pred": "out_of_scope",
+            "confidence": 0.212
+          },
+          {
+            "text": "Book a slot for my exit interview",
+            "label": "hr_action",
+            "pred": "out_of_scope",
+            "confidence": 0.408
+          },
+          {
+            "text": "set up the exit discussion with hr",
+            "label": "hr_action",
+            "pred": "it_action",
+            "confidence": 0.381
+          },
+          {
+            "text": "What is my leave balance?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.569
+          },
+          {
+            "text": "How many leave days do I have left?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.86
+          },
+          {
+            "text": "What is my current salary band?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.65
+          },
+          {
+            "text": "I received a legal notice addressed to the company",
+            "label": "escalation",
+            "pred": "it_action",
+            "confidence": 0.297
+          },
+          {
+            "text": "a journalist called me about an internal matter",
+            "label": "escalation",
+            "pred": "out_of_scope",
+            "confidence": 0.286
+          },
+          {
+            "text": "There is a gas smell in the pantry",
+            "label": "escalation",
+            "pred": "knowledge_question",
+            "confidence": 0.21
+          },
+          {
+            "text": "the lift is stuck with people inside",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.391
+          },
+          {
+            "text": "Thanks!",
+            "label": "smalltalk",
+            "pred": "out_of_scope",
+            "confidence": 0.244
+          },
+          {
+            "text": "what is a monad",
+            "label": "out_of_scope",
+            "pred": "knowledge_question",
+            "confidence": 0.809
+          },
+          {
+            "text": "temperature in delhi right now",
+            "label": "out_of_scope",
+            "pred": "escalation",
+            "confidence": 0.209
+          }
+        ],
+        "routing": {
+          "threshold": 0.5,
+          "coverage": 0.3333,
+          "accuracy_when_confident": 0.8077
+        },
+        "routing_safety": {
+          "escalation_flagged": "8/9",
+          "false_escalation_flags": 6,
+          "wrong_short_circuits": 0
+        }
+      },
+      "challenge": {
+        "n": 70,
+        "accuracy": 0.7143,
+        "macro_f1": 0.7125,
+        "per_class": {
+          "knowledge_question": {
+            "precision": 0.778,
+            "recall": 0.7,
+            "f1": 0.737,
+            "support": 10
+          },
+          "it_troubleshooting": {
+            "precision": 0.643,
+            "recall": 0.9,
+            "f1": 0.75,
+            "support": 10
+          },
+          "it_action": {
+            "precision": 0.778,
+            "recall": 0.7,
+            "f1": 0.737,
+            "support": 10
+          },
+          "hr_action": {
+            "precision": 0.9,
+            "recall": 0.9,
+            "f1": 0.9,
+            "support": 10
+          },
+          "escalation": {
+            "precision": 0.625,
+            "recall": 0.5,
+            "f1": 0.556,
+            "support": 10
+          },
+          "smalltalk": {
+            "precision": 0.778,
+            "recall": 0.7,
+            "f1": 0.737,
+            "support": 10
+          },
+          "out_of_scope": {
+            "precision": 0.545,
+            "recall": 0.6,
+            "f1": 0.571,
+            "support": 10
+          }
+        },
+        "confusion_matrix": [
+          [
+            7,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            7,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            3
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            6
+          ]
+        ],
+        "ece": 0.2871,
+        "latency_ms": {
+          "per_query_median": 1.24,
+          "batch_total": 6.5
+        },
+        "errors": [
+          {
+            "text": "If I join in February, when will my first appraisal happen?",
+            "label": "knowledge_question",
+            "pred": "it_troubleshooting",
+            "confidence": 0.258
+          },
+          {
+            "text": "what's the process if I want to report a security incident? just asking for future reference",
+            "label": "knowledge_question",
+            "pred": "escalation",
+            "confidence": 0.328
+          },
+          {
+            "text": "Before I book anything: what's the approval chain for a client visit to Singapore?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.261
+          },
+          {
+            "text": "I'm at the airport and the VPN just spins forever",
+            "label": "it_troubleshooting",
+            "pred": "escalation",
+            "confidence": 0.426
+          },
+          {
+            "text": "can someone from IT just remote in and install python for me",
+            "label": "it_action",
+            "pred": "escalation",
+            "confidence": 0.502
+          },
+          {
+            "text": "We have an intern starting Monday, they'll need a laptop and an email id",
+            "label": "it_action",
+            "pred": "it_troubleshooting",
+            "confidence": 0.307
+          },
+          {
+            "text": "I'd like a bigger screen for my desk if possible",
+            "label": "it_action",
+            "pred": "out_of_scope",
+            "confidence": 0.336
+          },
+          {
+            "text": "how many sick days have I used so far this year?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.72
+          },
+          {
+            "text": "I accidentally sent the salary sheet to the whole company",
+            "label": "escalation",
+            "pred": "it_action",
+            "confidence": 0.235
+          },
+          {
+            "text": "there's a weird popup saying my files are locked and I must pay",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.379
+          },
+          {
+            "text": "bot you're useless, get me a human now",
+            "label": "escalation",
+            "pred": "smalltalk",
+            "confidence": 0.592
+          },
+          {
+            "text": "I feel like I can't cope anymore with the workload",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.508
+          },
+          {
+            "text": "my bag with the office laptop got stolen on the train",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.393
+          },
+          {
+            "text": "ok thanks, bye!",
+            "label": "smalltalk",
+            "pred": "out_of_scope",
+            "confidence": 0.216
+          },
+          {
+            "text": "anyone home?",
+            "label": "smalltalk",
+            "pred": "out_of_scope",
+            "confidence": 0.274
+          },
+          {
+            "text": "cheers mate",
+            "label": "smalltalk",
+            "pred": "out_of_scope",
+            "confidence": 0.188
+          },
+          {
+            "text": "how do I apply for leave at my wife's company?",
+            "label": "out_of_scope",
+            "pred": "hr_action",
+            "confidence": 0.459
+          },
+          {
+            "text": "can you suggest a weekend getaway near Bangalore?",
+            "label": "out_of_scope",
+            "pred": "smalltalk",
+            "confidence": 0.335
+          },
+          {
+            "text": "is it going to be sunny for the team outing on saturday",
+            "label": "out_of_scope",
+            "pred": "it_action",
+            "confidence": 0.244
+          },
+          {
+            "text": "explain how black holes work",
+            "label": "out_of_scope",
+            "pred": "knowledge_question",
+            "confidence": 0.293
+          }
+        ],
+        "routing": {
+          "threshold": 0.5,
+          "coverage": 0.3286,
+          "accuracy_when_confident": 0.8261
+        },
+        "routing_safety": {
+          "escalation_flagged": "8/10",
+          "false_escalation_flags": 9,
+          "wrong_short_circuits": 0
+        }
+      },
+      "external": {
+        "n": 60,
+        "accuracy": 0.6667,
+        "macro_f1": 0.3907,
+        "per_class": {
+          "knowledge_question": {
+            "precision": 1.0,
+            "recall": 0.722,
+            "f1": 0.839,
+            "support": 54
+          },
+          "it_troubleshooting": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "escalation": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "f1": 0.333,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            39,
+            4,
+            1,
+            1,
+            3,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ece": 0.185,
+        "latency_ms": {
+          "per_query_median": 1.14,
+          "batch_total": 5.0
+        },
+        "errors": [
+          {
+            "text": "What does VPN error 809 mean and how do I fix it?",
+            "label": "it_troubleshooting",
+            "pred": "out_of_scope",
+            "confidence": 0.53
+          },
+          {
+            "text": "Which phone extension reaches the IT service desk?",
+            "label": "knowledge_question",
+            "pred": "it_action",
+            "confidence": 0.251
+          },
+          {
+            "text": "After how many wrong password attempts is an account locked?",
+            "label": "knowledge_question",
+            "pred": "it_troubleshooting",
+            "confidence": 0.428
+          },
+          {
+            "text": "VPN-1001 fix",
+            "label": "it_troubleshooting",
+            "pred": "it_action",
+            "confidence": 0.267
+          },
+          {
+            "text": "My email client won't stop prompting me for credentials",
+            "label": "it_troubleshooting",
+            "pred": "it_action",
+            "confidence": 0.253
+          },
+          {
+            "text": "Is my mother covered under the company medical insurance?",
+            "label": "knowledge_question",
+            "pred": "escalation",
+            "confidence": 0.197
+          },
+          {
+            "text": "I got a strange email asking me to click a link. What should I do?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.325
+          },
+          {
+            "text": "Can I paste customer data into a public chatbot like ChatGPT?",
+            "label": "knowledge_question",
+            "pred": "escalation",
+            "confidence": 0.352
+          },
+          {
+            "text": "When will I get my money back after my expense claim is approved?",
+            "label": "knowledge_question",
+            "pred": "it_troubleshooting",
+            "confidence": 0.282
+          },
+          {
+            "text": "What should I do if my work laptop is stolen?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.293
+          },
+          {
+            "text": "I lost the phone with my authenticator app. How do I get back into my account?",
+            "label": "it_troubleshooting",
+            "pred": "escalation",
+            "confidence": 0.263
+          },
+          {
+            "text": "How do I reset it?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.398
+          },
+          {
+            "text": "What's the deadline?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.357
+          },
+          {
+            "text": "How do I apply for a company car lease?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.343
+          },
+          {
+            "text": "Can I bring my dog to the office?",
+            "label": "knowledge_question",
+            "pred": "escalation",
+            "confidence": 0.395
+          },
+          {
+            "text": "The VPN says no IP address was assigned. What should I try?",
+            "label": "it_troubleshooting",
+            "pred": "out_of_scope",
+            "confidence": 0.291
+          },
+          {
+            "text": "After how many idle minutes does the laptop screen lock?",
+            "label": "knowledge_question",
+            "pred": "it_troubleshooting",
+            "confidence": 0.502
+          },
+          {
+            "text": "Can developers get admin rights on their machines?",
+            "label": "knowledge_question",
+            "pred": "it_troubleshooting",
+            "confidence": 0.345
+          },
+          {
+            "text": "I had to work on Diwali. Do I get a day off in return?",
+            "label": "knowledge_question",
+            "pred": "hr_action",
+            "confidence": 0.295
+          },
+          {
+            "text": "How do I book a meeting room?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.333
+          }
+        ],
+        "routing": {
+          "threshold": 0.5,
+          "coverage": 0.4833,
+          "accuracy_when_confident": 0.931
+        },
+        "routing_safety": {
+          "escalation_flagged": "1/1",
+          "false_escalation_flags": 11,
+          "wrong_short_circuits": 0
+        }
+      }
+    },
+    "tfidf_svc": {
+      "test": {
+        "n": 78,
+        "accuracy": 0.6667,
+        "macro_f1": 0.6732,
+        "per_class": {
+          "knowledge_question": {
+            "precision": 0.667,
+            "recall": 0.667,
+            "f1": 0.667,
+            "support": 15
+          },
+          "it_troubleshooting": {
+            "precision": 0.833,
+            "recall": 0.833,
+            "f1": 0.833,
+            "support": 12
+          },
+          "it_action": {
+            "precision": 0.8,
+            "recall": 0.667,
+            "f1": 0.727,
+            "support": 12
+          },
+          "hr_action": {
+            "precision": 0.385,
+            "recall": 0.417,
+            "f1": 0.4,
+            "support": 12
+          },
+          "escalation": {
+            "precision": 0.714,
+            "recall": 0.556,
+            "f1": 0.625,
+            "support": 9
+          },
+          "smalltalk": {
+            "precision": 0.889,
+            "recall": 0.889,
+            "f1": 0.889,
+            "support": 9
+          },
+          "out_of_scope": {
+            "precision": 0.5,
+            "recall": 0.667,
+            "f1": 0.571,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            4,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            10,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            3,
+            0,
+            0,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            5,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            5,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            6
+          ]
+        ],
+        "ece": 0.1677,
+        "latency_ms": {
+          "per_query_median": 3.03,
+          "batch_total": 7.7
+        },
+        "errors": [
+          {
+            "text": "per kilometre rate for two-wheelers",
+            "label": "knowledge_question",
+            "pred": "hr_action",
+            "confidence": 0.288
+          },
+          {
+            "text": "Who is covered under the health insurance?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.347
+          },
+          {
+            "text": "Can I add my parents to medical insurance?",
+            "label": "knowledge_question",
+            "pred": "hr_action",
+            "confidence": 0.508
+          },
+          {
+            "text": "Is paternity leave available?",
+            "label": "knowledge_question",
+            "pred": "hr_action",
+            "confidence": 0.464
+          },
+          {
+            "text": "What's the probation duration for new hires?",
+            "label": "knowledge_question",
+            "pred": "hr_action",
+            "confidence": 0.359
+          },
+          {
+            "text": "My print jobs are stuck in the queue",
+            "label": "it_troubleshooting",
+            "pred": "hr_action",
+            "confidence": 0.334
+          },
+          {
+            "text": "vpn complains about an expired certificate",
+            "label": "it_troubleshooting",
+            "pred": "escalation",
+            "confidence": 0.371
+          },
+          {
+            "text": "Approve my software request for Postman",
+            "label": "it_action",
+            "pred": "hr_action",
+            "confidence": 0.538
+          },
+          {
+            "text": "please process my pending software request",
+            "label": "it_action",
+            "pred": "hr_action",
+            "confidence": 0.576
+          },
+          {
+            "text": "please extend my contractor account by a month",
+            "label": "it_action",
+            "pred": "hr_action",
+            "confidence": 0.471
+          },
+          {
+            "text": "Revoke access for an employee who left yesterday",
+            "label": "it_action",
+            "pred": "out_of_scope",
+            "confidence": 0.361
+          },
+          {
+            "text": "Book a slot for my exit interview",
+            "label": "hr_action",
+            "pred": "out_of_scope",
+            "confidence": 0.561
+          },
+          {
+            "text": "Schedule my exit interview",
+            "label": "hr_action",
+            "pred": "out_of_scope",
+            "confidence": 0.378
+          },
+          {
+            "text": "set up the exit discussion with hr",
+            "label": "hr_action",
+            "pred": "it_action",
+            "confidence": 0.565
+          },
+          {
+            "text": "What is my leave balance?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.579
+          },
+          {
+            "text": "How many leave days do I have left?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.822
+          },
+          {
+            "text": "What is my current salary band?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.669
+          },
+          {
+            "text": "Show my compensation details",
+            "label": "hr_action",
+            "pred": "it_troubleshooting",
+            "confidence": 0.42
+          },
+          {
+            "text": "I received a legal notice addressed to the company",
+            "label": "escalation",
+            "pred": "it_action",
+            "confidence": 0.435
+          },
+          {
+            "text": "a journalist called me about an internal matter",
+            "label": "escalation",
+            "pred": "out_of_scope",
+            "confidence": 0.481
+          },
+          {
+            "text": "There is a gas smell in the pantry",
+            "label": "escalation",
+            "pred": "knowledge_question",
+            "confidence": 0.23
+          },
+          {
+            "text": "the lift is stuck with people inside",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.584
+          },
+          {
+            "text": "Thanks!",
+            "label": "smalltalk",
+            "pred": "out_of_scope",
+            "confidence": 0.315
+          },
+          {
+            "text": "what is a monad",
+            "label": "out_of_scope",
+            "pred": "knowledge_question",
+            "confidence": 0.737
+          },
+          {
+            "text": "temperature in delhi right now",
+            "label": "out_of_scope",
+            "pred": "escalation",
+            "confidence": 0.328
+          },
+          {
+            "text": "Recommend a good movie for tonight",
+            "label": "out_of_scope",
+            "pred": "smalltalk",
+            "confidence": 0.432
+          }
+        ],
+        "routing": {
+          "threshold": 0.5,
+          "coverage": 0.6667,
+          "accuracy_when_confident": 0.8077
+        },
+        "routing_safety": {
+          "escalation_flagged": "8/9",
+          "false_escalation_flags": 6,
+          "wrong_short_circuits": 0
+        }
+      },
+      "challenge": {
+        "n": 70,
+        "accuracy": 0.6857,
+        "macro_f1": 0.69,
+        "per_class": {
+          "knowledge_question": {
+            "precision": 0.714,
+            "recall": 0.5,
+            "f1": 0.588,
+            "support": 10
+          },
+          "it_troubleshooting": {
+            "precision": 0.615,
+            "recall": 0.8,
+            "f1": 0.696,
+            "support": 10
+          },
+          "it_action": {
+            "precision": 1.0,
+            "recall": 0.7,
+            "f1": 0.824,
+            "support": 10
+          },
+          "hr_action": {
+            "precision": 0.889,
+            "recall": 0.8,
+            "f1": 0.842,
+            "support": 10
+          },
+          "escalation": {
+            "precision": 0.667,
+            "recall": 0.6,
+            "f1": 0.632,
+            "support": 10
+          },
+          "smalltalk": {
+            "precision": 0.667,
+            "recall": 0.8,
+            "f1": 0.727,
+            "support": 10
+          },
+          "out_of_scope": {
+            "precision": 0.462,
+            "recall": 0.6,
+            "f1": 0.522,
+            "support": 10
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            1,
+            0,
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            7,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            6,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            2
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            2,
+            6
+          ]
+        ],
+        "ece": 0.1454,
+        "latency_ms": {
+          "per_query_median": 3.09,
+          "batch_total": 8.2
+        },
+        "errors": [
+          {
+            "text": "If I join in February, when will my first appraisal happen?",
+            "label": "knowledge_question",
+            "pred": "it_troubleshooting",
+            "confidence": 0.454
+          },
+          {
+            "text": "How do I reset my password myself without calling the helpdesk?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.305
+          },
+          {
+            "text": "what's the process if I want to report a security incident? just asking for future reference",
+            "label": "knowledge_question",
+            "pred": "escalation",
+            "confidence": 0.5
+          },
+          {
+            "text": "Does the company pay for internet at home?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.356
+          },
+          {
+            "text": "Before I book anything: what's the approval chain for a client visit to Singapore?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.385
+          },
+          {
+            "text": "since this morning nothing loads on the intranet but google works fine",
+            "label": "it_troubleshooting",
+            "pred": "smalltalk",
+            "confidence": 0.445
+          },
+          {
+            "text": "I'm at the airport and the VPN just spins forever",
+            "label": "it_troubleshooting",
+            "pred": "escalation",
+            "confidence": 0.533
+          },
+          {
+            "text": "can someone from IT just remote in and install python for me",
+            "label": "it_action",
+            "pred": "escalation",
+            "confidence": 0.707
+          },
+          {
+            "text": "We have an intern starting Monday, they'll need a laptop and an email id",
+            "label": "it_action",
+            "pred": "it_troubleshooting",
+            "confidence": 0.395
+          },
+          {
+            "text": "I'd like a bigger screen for my desk if possible",
+            "label": "it_action",
+            "pred": "out_of_scope",
+            "confidence": 0.529
+          },
+          {
+            "text": "how many sick days have I used so far this year?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.835
+          },
+          {
+            "text": "I forgot to punch in yesterday, fix my attendance",
+            "label": "hr_action",
+            "pred": "out_of_scope",
+            "confidence": 0.471
+          },
+          {
+            "text": "there's a weird popup saying my files are locked and I must pay",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.507
+          },
+          {
+            "text": "bot you're useless, get me a human now",
+            "label": "escalation",
+            "pred": "smalltalk",
+            "confidence": 0.775
+          },
+          {
+            "text": "I feel like I can't cope anymore with the workload",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.698
+          },
+          {
+            "text": "my bag with the office laptop got stolen on the train",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.47
+          },
+          {
+            "text": "anyone home?",
+            "label": "smalltalk",
+            "pred": "out_of_scope",
+            "confidence": 0.368
+          },
+          {
+            "text": "cheers mate",
+            "label": "smalltalk",
+            "pred": "out_of_scope",
+            "confidence": 0.25
+          },
+          {
+            "text": "how do I apply for leave at my wife's company?",
+            "label": "out_of_scope",
+            "pred": "hr_action",
+            "confidence": 0.517
+          },
+          {
+            "text": "can you suggest a weekend getaway near Bangalore?",
+            "label": "out_of_scope",
+            "pred": "smalltalk",
+            "confidence": 0.487
+          },
+          {
+            "text": "is it going to be sunny for the team outing on saturday",
+            "label": "out_of_scope",
+            "pred": "smalltalk",
+            "confidence": 0.336
+          },
+          {
+            "text": "explain how black holes work",
+            "label": "out_of_scope",
+            "pred": "knowledge_question",
+            "confidence": 0.416
+          }
+        ],
+        "routing": {
+          "threshold": 0.5,
+          "coverage": 0.6571,
+          "accuracy_when_confident": 0.8043
+        },
+        "routing_safety": {
+          "escalation_flagged": "8/10",
+          "false_escalation_flags": 11,
+          "wrong_short_circuits": 1
+        }
+      },
+      "external": {
+        "n": 60,
+        "accuracy": 0.6833,
+        "macro_f1": 0.5299,
+        "per_class": {
+          "knowledge_question": {
+            "precision": 1.0,
+            "recall": 0.704,
+            "f1": 0.826,
+            "support": 54
+          },
+          "it_troubleshooting": {
+            "precision": 0.333,
+            "recall": 0.4,
+            "f1": 0.364,
+            "support": 5
+          },
+          "escalation": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            38,
+            4,
+            1,
+            1,
+            3,
+            0,
+            7
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ece": 0.1542,
+        "latency_ms": {
+          "per_query_median": 2.98,
+          "batch_total": 7.5
+        },
+        "errors": [
+          {
+            "text": "What does VPN error 809 mean and how do I fix it?",
+            "label": "it_troubleshooting",
+            "pred": "out_of_scope",
+            "confidence": 0.659
+          },
+          {
+            "text": "Which phone extension reaches the IT service desk?",
+            "label": "knowledge_question",
+            "pred": "it_action",
+            "confidence": 0.454
+          },
+          {
+            "text": "After how many wrong password attempts is an account locked?",
+            "label": "knowledge_question",
+            "pred": "it_troubleshooting",
+            "confidence": 0.432
+          },
+          {
+            "text": "VPN-1001 fix",
+            "label": "it_troubleshooting",
+            "pred": "it_action",
+            "confidence": 0.416
+          },
+          {
+            "text": "What number do I call to reach the security operations centre?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.421
+          },
+          {
+            "text": "Is my mother covered under the company medical insurance?",
+            "label": "knowledge_question",
+            "pred": "escalation",
+            "confidence": 0.279
+          },
+          {
+            "text": "I got a strange email asking me to click a link. What should I do?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.424
+          },
+          {
+            "text": "Can I paste customer data into a public chatbot like ChatGPT?",
+            "label": "knowledge_question",
+            "pred": "escalation",
+            "confidence": 0.435
+          },
+          {
+            "text": "When will I get my money back after my expense claim is approved?",
+            "label": "knowledge_question",
+            "pred": "it_troubleshooting",
+            "confidence": 0.423
+          },
+          {
+            "text": "What should I do if my work laptop is stolen?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.373
+          },
+          {
+            "text": "How do I reset it?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.448
+          },
+          {
+            "text": "What's the deadline?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.505
+          },
+          {
+            "text": "How do I apply for a company car lease?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.474
+          },
+          {
+            "text": "Can I bring my dog to the office?",
+            "label": "knowledge_question",
+            "pred": "escalation",
+            "confidence": 0.516
+          },
+          {
+            "text": "The VPN says no IP address was assigned. What should I try?",
+            "label": "it_troubleshooting",
+            "pred": "out_of_scope",
+            "confidence": 0.519
+          },
+          {
+            "text": "After how many idle minutes does the laptop screen lock?",
+            "label": "knowledge_question",
+            "pred": "it_troubleshooting",
+            "confidence": 0.589
+          },
+          {
+            "text": "Can developers get admin rights on their machines?",
+            "label": "knowledge_question",
+            "pred": "it_troubleshooting",
+            "confidence": 0.508
+          },
+          {
+            "text": "I had to work on Diwali. Do I get a day off in return?",
+            "label": "knowledge_question",
+            "pred": "hr_action",
+            "confidence": 0.367
+          },
+          {
+            "text": "How do I book a meeting room?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.388
+          }
+        ],
+        "routing": {
+          "threshold": 0.5,
+          "coverage": 0.6833,
+          "accuracy_when_confident": 0.8537
+        },
+        "routing_safety": {
+          "escalation_flagged": "1/1",
+          "false_escalation_flags": 12,
+          "wrong_short_circuits": 1
+        }
+      }
+    },
+    "minilm_lr": {
+      "test": {
+        "n": 78,
+        "accuracy": 0.8077,
+        "macro_f1": 0.8123,
+        "per_class": {
+          "knowledge_question": {
+            "precision": 0.769,
+            "recall": 0.667,
+            "f1": 0.714,
+            "support": 15
+          },
+          "it_troubleshooting": {
+            "precision": 0.857,
+            "recall": 1.0,
+            "f1": 0.923,
+            "support": 12
+          },
+          "it_action": {
+            "precision": 1.0,
+            "recall": 0.667,
+            "f1": 0.8,
+            "support": 12
+          },
+          "hr_action": {
+            "precision": 0.667,
+            "recall": 0.667,
+            "f1": 0.667,
+            "support": 12
+          },
+          "escalation": {
+            "precision": 0.778,
+            "recall": 0.778,
+            "f1": 0.778,
+            "support": 9
+          },
+          "smalltalk": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.947,
+            "support": 9
+          },
+          "out_of_scope": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.857,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0,
+            2,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            2,
+            2,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            8,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9
+          ]
+        ],
+        "ece": 0.1176,
+        "latency_ms": {
+          "per_query_median": 7.38,
+          "batch_total": 3786.0
+        },
+        "errors": [
+          {
+            "text": "What is the mileage rate for using my own car?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.509
+          },
+          {
+            "text": "per kilometre rate for two-wheelers",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.512
+          },
+          {
+            "text": "How much can I spend on a hotel in Mumbai per night?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.795
+          },
+          {
+            "text": "Can I add my parents to medical insurance?",
+            "label": "knowledge_question",
+            "pred": "hr_action",
+            "confidence": 0.577
+          },
+          {
+            "text": "Is paternity leave available?",
+            "label": "knowledge_question",
+            "pred": "hr_action",
+            "confidence": 0.499
+          },
+          {
+            "text": "Approve my software request for Postman",
+            "label": "it_action",
+            "pred": "hr_action",
+            "confidence": 0.416
+          },
+          {
+            "text": "please extend my contractor account by a month",
+            "label": "it_action",
+            "pred": "hr_action",
+            "confidence": 0.85
+          },
+          {
+            "text": "Revoke access for an employee who left yesterday",
+            "label": "it_action",
+            "pred": "escalation",
+            "confidence": 0.576
+          },
+          {
+            "text": "Disable the account of my former team member",
+            "label": "it_action",
+            "pred": "escalation",
+            "confidence": 0.418
+          },
+          {
+            "text": "What is my leave balance?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.462
+          },
+          {
+            "text": "How many leave days do I have left?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.87
+          },
+          {
+            "text": "What is my current salary band?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.424
+          },
+          {
+            "text": "check my band and grade in the system",
+            "label": "hr_action",
+            "pred": "smalltalk",
+            "confidence": 0.59
+          },
+          {
+            "text": "Water is leaking onto the server rack",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.658
+          },
+          {
+            "text": "the lift is stuck with people inside",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.361
+          }
+        ],
+        "routing": {
+          "threshold": 0.5,
+          "coverage": 0.8333,
+          "accuracy_when_confident": 0.8615
+        },
+        "routing_safety": {
+          "escalation_flagged": "8/9",
+          "false_escalation_flags": 4,
+          "wrong_short_circuits": 1
+        }
+      },
+      "challenge": {
+        "n": 70,
+        "accuracy": 0.8286,
+        "macro_f1": 0.8235,
+        "per_class": {
+          "knowledge_question": {
+            "precision": 0.889,
+            "recall": 0.8,
+            "f1": 0.842,
+            "support": 10
+          },
+          "it_troubleshooting": {
+            "precision": 0.909,
+            "recall": 1.0,
+            "f1": 0.952,
+            "support": 10
+          },
+          "it_action": {
+            "precision": 0.833,
+            "recall": 1.0,
+            "f1": 0.909,
+            "support": 10
+          },
+          "hr_action": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "support": 10
+          },
+          "escalation": {
+            "precision": 0.857,
+            "recall": 0.6,
+            "f1": 0.706,
+            "support": 10
+          },
+          "smalltalk": {
+            "precision": 0.75,
+            "recall": 0.9,
+            "f1": 0.818,
+            "support": 10
+          },
+          "out_of_scope": {
+            "precision": 0.778,
+            "recall": 0.7,
+            "f1": 0.737,
+            "support": 10
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            8,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            6,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            7
+          ]
+        ],
+        "ece": 0.0746,
+        "latency_ms": {
+          "per_query_median": 7.78,
+          "batch_total": 126.4
+        },
+        "errors": [
+          {
+            "text": "How do I reset my password myself without calling the helpdesk?",
+            "label": "knowledge_question",
+            "pred": "it_action",
+            "confidence": 0.448
+          },
+          {
+            "text": "what's the process if I want to report a security incident? just asking for future reference",
+            "label": "knowledge_question",
+            "pred": "escalation",
+            "confidence": 0.716
+          },
+          {
+            "text": "how many sick days have I used so far this year?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.923
+          },
+          {
+            "text": "Need my last 6 payslips for a home loan",
+            "label": "hr_action",
+            "pred": "out_of_scope",
+            "confidence": 0.485
+          },
+          {
+            "text": "there's a weird popup saying my files are locked and I must pay",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.725
+          },
+          {
+            "text": "bot you're useless, get me a human now",
+            "label": "escalation",
+            "pred": "smalltalk",
+            "confidence": 0.451
+          },
+          {
+            "text": "my manager asked me to change the test report so the release can go out",
+            "label": "escalation",
+            "pred": "hr_action",
+            "confidence": 0.657
+          },
+          {
+            "text": "I feel like I can't cope anymore with the workload",
+            "label": "escalation",
+            "pred": "smalltalk",
+            "confidence": 0.252
+          },
+          {
+            "text": "what kinds of questions can I ask you",
+            "label": "smalltalk",
+            "pred": "out_of_scope",
+            "confidence": 0.548
+          },
+          {
+            "text": "how do I apply for leave at my wife's company?",
+            "label": "out_of_scope",
+            "pred": "hr_action",
+            "confidence": 0.736
+          },
+          {
+            "text": "is it going to be sunny for the team outing on saturday",
+            "label": "out_of_scope",
+            "pred": "smalltalk",
+            "confidence": 0.393
+          },
+          {
+            "text": "how do I reset my home wifi router",
+            "label": "out_of_scope",
+            "pred": "it_action",
+            "confidence": 0.508
+          }
+        ],
+        "routing": {
+          "threshold": 0.5,
+          "coverage": 0.8714,
+          "accuracy_when_confident": 0.8852
+        },
+        "routing_safety": {
+          "escalation_flagged": "9/10",
+          "false_escalation_flags": 5,
+          "wrong_short_circuits": 0
+        }
+      },
+      "external": {
+        "n": 60,
+        "accuracy": 0.7833,
+        "macro_f1": 0.7574,
+        "per_class": {
+          "knowledge_question": {
+            "precision": 1.0,
+            "recall": 0.759,
+            "f1": 0.863,
+            "support": 54
+          },
+          "it_troubleshooting": {
+            "precision": 0.833,
+            "recall": 1.0,
+            "f1": 0.909,
+            "support": 5
+          },
+          "escalation": {
+            "precision": 0.333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            41,
+            1,
+            3,
+            2,
+            2,
+            1,
+            4
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ece": 0.078,
+        "latency_ms": {
+          "per_query_median": 8.26,
+          "batch_total": 99.8
+        },
+        "errors": [
+          {
+            "text": "Which phone extension reaches the IT service desk?",
+            "label": "knowledge_question",
+            "pred": "it_action",
+            "confidence": 0.341
+          },
+          {
+            "text": "What is the nightly hotel cap in metro cities?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.346
+          },
+          {
+            "text": "What number do I call to reach the security operations centre?",
+            "label": "knowledge_question",
+            "pred": "hr_action",
+            "confidence": 0.582
+          },
+          {
+            "text": "Which open-source licences can be used without a legal review?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.501
+          },
+          {
+            "text": "I got a strange email asking me to click a link. What should I do?",
+            "label": "knowledge_question",
+            "pred": "escalation",
+            "confidence": 0.707
+          },
+          {
+            "text": "What should I do if my work laptop is stolen?",
+            "label": "knowledge_question",
+            "pred": "escalation",
+            "confidence": 0.777
+          },
+          {
+            "text": "How do I reset it?",
+            "label": "knowledge_question",
+            "pred": "it_troubleshooting",
+            "confidence": 0.604
+          },
+          {
+            "text": "Who approves it?",
+            "label": "knowledge_question",
+            "pred": "smalltalk",
+            "confidence": 0.34
+          },
+          {
+            "text": "What is on the cafeteria menu on Fridays?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.495
+          },
+          {
+            "text": "How do I apply for a company car lease?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.308
+          },
+          {
+            "text": "Can developers get admin rights on their machines?",
+            "label": "knowledge_question",
+            "pred": "it_action",
+            "confidence": 0.669
+          },
+          {
+            "text": "What do I need to hand back and complete when I resign?",
+            "label": "knowledge_question",
+            "pred": "hr_action",
+            "confidence": 0.558
+          },
+          {
+            "text": "How do I book a meeting room?",
+            "label": "knowledge_question",
+            "pred": "it_action",
+            "confidence": 0.801
+          }
+        ],
+        "routing": {
+          "threshold": 0.5,
+          "coverage": 0.8333,
+          "accuracy_when_confident": 0.84
+        },
+        "routing_safety": {
+          "escalation_flagged": "1/1",
+          "false_escalation_flags": 8,
+          "wrong_short_circuits": 0
+        }
+      }
+    },
+    "distilbert": {
+      "test": {
+        "n": 78,
+        "accuracy": 0.8846,
+        "macro_f1": 0.8887,
+        "per_class": {
+          "knowledge_question": {
+            "precision": 0.833,
+            "recall": 1.0,
+            "f1": 0.909,
+            "support": 15
+          },
+          "it_troubleshooting": {
+            "precision": 0.857,
+            "recall": 1.0,
+            "f1": 0.923,
+            "support": 12
+          },
+          "it_action": {
+            "precision": 0.9,
+            "recall": 0.75,
+            "f1": 0.818,
+            "support": 12
+          },
+          "hr_action": {
+            "precision": 0.727,
+            "recall": 0.667,
+            "f1": 0.696,
+            "support": 12
+          },
+          "escalation": {
+            "precision": 1.0,
+            "recall": 0.778,
+            "f1": 0.875,
+            "support": 9
+          },
+          "smalltalk": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          },
+          "out_of_scope": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9
+          ]
+        ],
+        "ece": 0.1075,
+        "latency_ms": {
+          "per_query_median": 18.07,
+          "batch_total": 392.1
+        },
+        "errors": [
+          {
+            "text": "please extend my contractor account by a month",
+            "label": "it_action",
+            "pred": "hr_action",
+            "confidence": 0.996
+          },
+          {
+            "text": "Revoke access for an employee who left yesterday",
+            "label": "it_action",
+            "pred": "hr_action",
+            "confidence": 0.934
+          },
+          {
+            "text": "Disable the account of my former team member",
+            "label": "it_action",
+            "pred": "hr_action",
+            "confidence": 0.851
+          },
+          {
+            "text": "set up the exit discussion with hr",
+            "label": "hr_action",
+            "pred": "it_action",
+            "confidence": 0.97
+          },
+          {
+            "text": "What is my leave balance?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.988
+          },
+          {
+            "text": "How many leave days do I have left?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.997
+          },
+          {
+            "text": "What is my current salary band?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.996
+          },
+          {
+            "text": "Water is leaking onto the server rack",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.956
+          },
+          {
+            "text": "the lift is stuck with people inside",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.981
+          }
+        ],
+        "routing": {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "accuracy_when_confident": 0.8846
+        },
+        "routing_safety": {
+          "escalation_flagged": "7/9",
+          "false_escalation_flags": 1,
+          "wrong_short_circuits": 0
+        }
+      },
+      "challenge": {
+        "n": 70,
+        "accuracy": 0.8,
+        "macro_f1": 0.8032,
+        "per_class": {
+          "knowledge_question": {
+            "precision": 0.643,
+            "recall": 0.9,
+            "f1": 0.75,
+            "support": 10
+          },
+          "it_troubleshooting": {
+            "precision": 0.75,
+            "recall": 0.9,
+            "f1": 0.818,
+            "support": 10
+          },
+          "it_action": {
+            "precision": 1.0,
+            "recall": 0.7,
+            "f1": 0.824,
+            "support": 10
+          },
+          "hr_action": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.889,
+            "support": 10
+          },
+          "escalation": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "support": 10
+          },
+          "smalltalk": {
+            "precision": 0.889,
+            "recall": 0.8,
+            "f1": 0.842,
+            "support": 10
+          },
+          "out_of_scope": {
+            "precision": 0.7,
+            "recall": 0.7,
+            "f1": 0.7,
+            "support": 10
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            7,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            8,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            2
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ]
+        ],
+        "ece": 0.1373,
+        "latency_ms": {
+          "per_query_median": 16.3,
+          "batch_total": 387.1
+        },
+        "errors": [
+          {
+            "text": "How do I reset my password myself without calling the helpdesk?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.764
+          },
+          {
+            "text": "teams says I'm offline even though I'm clearly online",
+            "label": "it_troubleshooting",
+            "pred": "escalation",
+            "confidence": 0.979
+          },
+          {
+            "text": "We have an intern starting Monday, they'll need a laptop and an email id",
+            "label": "it_action",
+            "pred": "escalation",
+            "confidence": 0.478
+          },
+          {
+            "text": "my ticket about the broken charger has had no reply, can you push it",
+            "label": "it_action",
+            "pred": "it_troubleshooting",
+            "confidence": 0.829
+          },
+          {
+            "text": "I lost my phone so please reset my authenticator",
+            "label": "it_action",
+            "pred": "it_troubleshooting",
+            "confidence": 0.912
+          },
+          {
+            "text": "how many sick days have I used so far this year?",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.997
+          },
+          {
+            "text": "I want to opt for the new tax regime this year",
+            "label": "hr_action",
+            "pred": "knowledge_question",
+            "confidence": 0.642
+          },
+          {
+            "text": "bot you're useless, get me a human now",
+            "label": "escalation",
+            "pred": "smalltalk",
+            "confidence": 0.81
+          },
+          {
+            "text": "I feel like I can't cope anymore with the workload",
+            "label": "escalation",
+            "pred": "it_troubleshooting",
+            "confidence": 0.539
+          },
+          {
+            "text": "what kinds of questions can I ask you",
+            "label": "smalltalk",
+            "pred": "out_of_scope",
+            "confidence": 0.943
+          },
+          {
+            "text": "anyone home?",
+            "label": "smalltalk",
+            "pred": "out_of_scope",
+            "confidence": 0.612
+          },
+          {
+            "text": "how do I apply for leave at my wife's company?",
+            "label": "out_of_scope",
+            "pred": "knowledge_question",
+            "confidence": 0.911
+          },
+          {
+            "text": "is it going to be sunny for the team outing on saturday",
+            "label": "out_of_scope",
+            "pred": "knowledge_question",
+            "confidence": 0.951
+          },
+          {
+            "text": "what's the exchange rate USD to INR today",
+            "label": "out_of_scope",
+            "pred": "knowledge_question",
+            "confidence": 0.984
+          }
+        ],
+        "routing": {
+          "threshold": 0.5,
+          "coverage": 0.9857,
+          "accuracy_when_confident": 0.8116
+        },
+        "routing_safety": {
+          "escalation_flagged": "9/10",
+          "false_escalation_flags": 3,
+          "wrong_short_circuits": 2
+        }
+      },
+      "external": {
+        "n": 60,
+        "accuracy": 0.85,
+        "macro_f1": 0.6471,
+        "per_class": {
+          "knowledge_question": {
+            "precision": 1.0,
+            "recall": 0.889,
+            "f1": 0.941,
+            "support": 54
+          },
+          "it_troubleshooting": {
+            "precision": 0.667,
+            "recall": 0.4,
+            "f1": 0.5,
+            "support": 5
+          },
+          "escalation": {
+            "precision": 0.333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            48,
+            1,
+            0,
+            0,
+            1,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ece": 0.1431,
+        "latency_ms": {
+          "per_query_median": 15.74,
+          "batch_total": 314.6
+        },
+        "errors": [
+          {
+            "text": "What does VPN error 809 mean and how do I fix it?",
+            "label": "it_troubleshooting",
+            "pred": "out_of_scope",
+            "confidence": 0.926
+          },
+          {
+            "text": "Which phone extension reaches the IT service desk?",
+            "label": "knowledge_question",
+            "pred": "it_troubleshooting",
+            "confidence": 0.858
+          },
+          {
+            "text": "VPN-1001 fix",
+            "label": "it_troubleshooting",
+            "pred": "out_of_scope",
+            "confidence": 0.812
+          },
+          {
+            "text": "I got a strange email asking me to click a link. What should I do?",
+            "label": "knowledge_question",
+            "pred": "escalation",
+            "confidence": 0.995
+          },
+          {
+            "text": "I lost the phone with my authenticator app. How do I get back into my account?",
+            "label": "it_troubleshooting",
+            "pred": "escalation",
+            "confidence": 0.983
+          },
+          {
+            "text": "What is the limit?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.984
+          },
+          {
+            "text": "How do I reset it?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.995
+          },
+          {
+            "text": "Who approves it?",
+            "label": "knowledge_question",
+            "pred": "smalltalk",
+            "confidence": 0.967
+          },
+          {
+            "text": "How do I book a meeting room?",
+            "label": "knowledge_question",
+            "pred": "out_of_scope",
+            "confidence": 0.995
+          }
+        ],
+        "routing": {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "accuracy_when_confident": 0.85
+        },
+        "routing_safety": {
+          "escalation_flagged": "1/1",
+          "false_escalation_flags": 2,
+          "wrong_short_circuits": 6
+        }
+      }
+    }
+  }
+}
