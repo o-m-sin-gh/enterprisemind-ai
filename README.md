@@ -8,7 +8,7 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 > All documents and records are **synthetic**. They describe a fictional company
 > ("Orbitra Solutions") and contain no real or confidential company data.
 
-## Current status: Phase 2 complete (ingestion + semantic search)
+## Current status: Phase 3 complete (ingestion + hybrid search + reranking)
 
 | Component | Status |
 |---|---|
@@ -18,12 +18,15 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 | PostgreSQL 16 + pgvector via Docker Compose, Alembic migration | Implemented and verified |
 | Token-aware chunking, MiniLM embeddings, pgvector semantic search with access filters | Implemented and evaluated (Phase 2) |
 | Retrieval evaluation set (60 questions) + metrics scripts | Implemented |
-| Keyword/hybrid search, cross-encoder reranking | Planned (Phase 3) |
+| BM25 + PostgreSQL full-text search, RRF hybrid retrieval, cross-encoder reranking | Implemented and evaluated (Phase 3) |
 | RAG, intent classifier, agents, MCP, auth/RBAC, frontend | Planned (Phases 4–9) |
 
 Measured results live in [reports/RESULTS.md](reports/RESULTS.md). The full plan is in
 [docs/PLANNING.md](docs/PLANNING.md), with the Phase 1 report in
-[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md) and [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md).
+[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md) and [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md).
+
+Headline (dev split, 40 scored questions): hybrid + rerank reaches nDCG@5 0.855 vs 0.805 for
+semantic search alone, at about 310 ms p95 on CPU; 0 restricted-document leaks.
 
 ## Quick start on Windows (PowerShell)
 
@@ -73,6 +76,8 @@ python scripts\ingest_corpus.py      # ingest all 24 documents, write reports\in
 # Build the semantic index (downloads all-MiniLM-L6-v2, ~90 MB, on first run) and evaluate it
 python scripts\build_index.py --name structure-200-40 --strategy structure --size 200 --overlap 40 --activate
 python scripts\evaluate_retrieval.py --split dev
+# Compare retrieval methods (downloads the cross-encoder reranker, ~90 MB, on first run)
+python scripts\evaluate_retrieval.py --split dev --methods semantic,bm25,hybrid,hybrid_rerank
 
 uvicorn app.main:app --app-dir backend --reload
 ```
@@ -95,12 +100,13 @@ Invoke-RestMethod "http://127.0.0.1:8000/api/v1/documents/<id>/status"
 Invoke-RestMethod -Method Delete "http://127.0.0.1:8000/api/v1/documents/<id>"
 ```
 
-Semantic search (PowerShell):
+Search (PowerShell). `/api/v1/search` uses the default pipeline (hybrid + rerank):
 
 ```powershell
-$body = @{ query = "How many annual leave days can I carry forward?"; top_k = 3 } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search/semantic `
-  -ContentType "application/json" -Body $body
+$body = @{ query = "What is the first response time for a P1 incident?"; top_k = 3 } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search -ContentType "application/json" -Body $body
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search/semantic -ContentType "application/json" -Body $body
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search/keyword -ContentType "application/json" -Body $body
 ```
 
 Uploading the same bytes again returns HTTP 200 with `"duplicate": true` and the existing
@@ -110,7 +116,7 @@ document ID. Unsupported types return 415, files over the limit 413.
 
 ```powershell
 pytest                                # unit + API tests (SQLite, no Docker or model needed)
-$env:EM_RUN_MODEL_TESTS = "1"; pytest -m model   # real embedding-model checks
+$env:EM_RUN_MODEL_TESTS = "1"; pytest -m model   # real embedding model + reranker checks
 
 # Integration test against PostgreSQL + pgvector (needs: docker compose up -d db)
 $env:TEST_DATABASE_URL = "postgresql+psycopg://enterprisemind:change-me-locally@localhost:5432/enterprisemind_test"
@@ -136,6 +142,9 @@ must match `POSTGRES_PASSWORD` in your `.env` (`change-me-locally` in `.env.exam
 | GET | `/api/v1/documents/{id}/status` | Ingestion status + latest job with per-step timings |
 | DELETE | `/api/v1/documents/{id}` | Delete document, sections, jobs, chunks and stored file |
 | POST | `/api/v1/documents/{id}/reindex` | Re-chunk and re-embed one document into the active (or named) index |
+| POST | `/api/v1/search` | Default pipeline (`EM_RETRIEVAL_PIPELINE`, hybrid + rerank); same body as below |
+| POST | `/api/v1/search/keyword` | BM25 (`method: bm25`) or PostgreSQL full-text (`method: fts`) |
+| POST | `/api/v1/search/hybrid` | Semantic + keyword fused with RRF; `rerank` (default true), `keyword_method`, `candidates` |
 | POST | `/api/v1/search/semantic` | Dense retrieval: `query`, `top_k`, `index`, `filters` (access levels, departments, documents, superseded) |
 | GET | `/api/v1/search/indexes` | Retrieval indexes with model, chunking config and counts |
 
@@ -161,7 +170,7 @@ docs/                   plan, progress, decisions, interview prep, phase reports
 ## Documentation
 
 - [docs/PLANNING.md](docs/PLANNING.md): requirements, architecture, MVP, stack, datasets, roadmap
-- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md): what each phase delivered, with actual results
+- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md): what each phase delivered, with actual results
 - [reports/retrieval/](reports/retrieval/): retrieval evaluation reports
 - [docs/DECISIONS.md](docs/DECISIONS.md): technical decision log
 - [docs/PROGRESS.md](docs/PROGRESS.md): development progress

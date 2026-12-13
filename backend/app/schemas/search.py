@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 from enterprisemind.db.models import AccessLevel
@@ -24,6 +26,22 @@ class SearchIn(BaseModel):
     filters: SearchFiltersIn = Field(default_factory=SearchFiltersIn)
 
 
+class KeywordSearchIn(SearchIn):
+    method: Literal["bm25", "fts"] = Field(
+        "bm25", description="bm25 (in-memory Okapi BM25) or fts (PostgreSQL full-text)"
+    )
+
+
+class HybridSearchIn(SearchIn):
+    keyword_method: Literal["bm25", "fts"] | None = Field(
+        None, description="Keyword side of the fusion; defaults to EM_KEYWORD_METHOD"
+    )
+    rerank: bool = Field(True, description="Re-score fused candidates with the cross-encoder")
+    candidates: int | None = Field(
+        None, ge=1, le=200, description="Candidates per retriever before fusion"
+    )
+
+
 class SearchHitOut(BaseModel):
     rank: int
     score: float
@@ -44,6 +62,7 @@ class SearchHitOut(BaseModel):
 
 class SearchOut(BaseModel):
     query: str
+    method: str
     index: str
     embedding_model: str
     hits: list[SearchHitOut]

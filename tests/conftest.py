@@ -57,6 +57,21 @@ def retriever(session_factory, indexing) -> SemanticRetriever:
     return SemanticRetriever(session_factory, indexing)
 
 
+class OverlapReranker:
+    """Deterministic stand-in for the cross-encoder: counts shared lowercase words."""
+
+    model_id = "test/overlap"
+
+    def score(self, query, passages):
+        q = set(query.lower().split())
+        return [float(len(q & set(p.lower().split()))) for p in passages]
+
+
+@pytest.fixture
+def reranker() -> OverlapReranker:
+    return OverlapReranker()
+
+
 @pytest.fixture
 def client(settings: Settings, session_factory, indexing, retriever):
     from app.main import create_app
@@ -70,6 +85,7 @@ def client(settings: Settings, session_factory, indexing, retriever):
         IngestionService(session_factory, settings),
         indexing,
         retriever,
+        reranker=OverlapReranker(),
     )
     with TestClient(create_app(settings, state=state)) as c:
         yield c

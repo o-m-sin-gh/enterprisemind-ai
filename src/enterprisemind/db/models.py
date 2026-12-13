@@ -234,6 +234,15 @@ class DocumentChunk(Base):
     __table_args__ = (
         UniqueConstraint("index_id", "document_id", "chunk_index", name="uq_chunk_position"),
         Index("ix_chunks_index_document", "index_id", "document_id"),
+        # Full-text GIN index (migration 0003); created on PostgreSQL only.
+        Index(
+            "ix_chunks_fts",
+            text(
+                "to_tsvector('english', "
+                "coalesce(document_chunks.context, '') || ' ' || document_chunks.content)"
+            ),
+            postgresql_using="gin",
+        ).ddl_if(dialect="postgresql"),
     )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)

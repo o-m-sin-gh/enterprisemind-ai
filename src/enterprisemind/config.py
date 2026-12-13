@@ -52,6 +52,17 @@ class Settings(BaseSettings):
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     embedding_device: str = "cpu"
     auto_index_on_upload: bool = True
+    # Hybrid retrieval + reranking (Phase 3). Defaults chosen on the dev split only
+    # (reports/retrieval/hybrid_dev_comparison.md).
+    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    keyword_method: str = Field(default="bm25", pattern="^(bm25|fts)$")
+    rrf_k: int = Field(default=60, ge=1)
+    hybrid_candidates: int = Field(default=10, ge=1, le=200)
+    rerank_depth: int = Field(default=20, ge=1, le=100)
+    # The pipeline behind POST /api/v1/search (and the RAG pipeline in Phase 4).
+    retrieval_pipeline: str = Field(
+        default="hybrid_rerank", pattern="^(semantic|semantic_rerank|hybrid|hybrid_rerank)$"
+    )
 
     @property
     def max_upload_bytes(self) -> int:

@@ -164,3 +164,39 @@ Format: context → decision → consequences. Newest last.
   ground truth. Side effect: chunks covering many sections get credit for any of them, so
   large chunks look better on recall/MRR than they are. Precision@k and context tokens are
   reported next to them to expose this.
+
+## D-021 Two keyword retrievers: in-memory BM25 and PostgreSQL full-text (Phase 3)
+
+- **Decision:** Implement Okapi BM25 (k1 = 1.5, b = 0.75) over an in-memory inverted index
+  built from the chunks of a retrieval index, and PostgreSQL FTS (`to_tsvector` + GIN index,
+  `ts_rank_cd`, query lexemes OR-ed) as a second option. Both score only chunks permitted by
+  the same SQL filters as semantic search.
+- **Why:** BM25 is the textbook baseline and runs on any database; FTS keeps everything in
+  Postgres. Measuring both answers "why not just use Postgres full-text?" with data.
+- **Result (dev):** BM25 nDCG@5 0.728 vs FTS 0.580. `ts_rank_cd` has no IDF, so rare,
+  informative terms (P1, 809) get no extra weight; BM25 became the default keyword side.
+- **Consequences:** The BM25 model is cached per index and rebuilt when the index's chunk
+  count or latest chunk time changes. IDF is computed over the whole index (including chunks
+  a user may not see): a small statistical side channel, documented, never a content leak.
+  At ~10^5+ chunks the in-memory index should move to FTS with a BM25 extension or a search engine.
+
+## D-022 Fusion with Reciprocal Rank Fusion (Phase 3)
+
+- **Decision:** Fuse semantic and keyword rankings with RRF (k = 60), 10 candidates per
+  retriever (tuned on dev; 30 was worse).
+- **Why:** Cosine and BM25 scores are on incomparable scales; RRF needs only ranks and has
+  one parameter.
+- **Consequences:** Hybrid alone did not clearly beat semantic on dev (nDCG@5 0.809 vs 0.805).
+  It helped exact-identifier questions and hurt paraphrases. Reported as measured.
+
+## D-023 Default pipeline: hybrid + cross-encoder rerank of the top 20 (Phase 3)
+
+- **Decision:** `EM_RETRIEVAL_PIPELINE=hybrid_rerank`: semantic + BM25 → RRF → rerank
+  20 candidates with `cross-encoder/ms-marco-MiniLM-L-6-v2` → top k. Fixed on dev
+  (reports/retrieval/hybrid_dev_tuning.md) BEFORE the held-out split was run.
+- **Why:** Best dev numbers (nDCG@5 0.855, Recall@5 0.908, MRR@10 0.901), tied with
+  semantic + rerank. Hybrid was kept because it puts exact keyword matches into the
+  candidate pool even when the embedding misses them.
+- **Consequences:** p95 latency goes from ~32 ms to ~310 ms on CPU, almost all of it
+  cross-encoder inference. Acceptable before an LLM call that will take seconds; a GPU or
+  smaller depth (10: −0.008 nDCG, about 90 ms faster) are the levers if needed.

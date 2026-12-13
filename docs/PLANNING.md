@@ -137,8 +137,8 @@ response + metrics.
 | 5 | PostgreSQL + pgvector storage | 1–2 | Implemented |
 | 6 | Keyword search | 3 | Planned |
 | 7 | Semantic search | 2 | Implemented and evaluated |
-| 8 | Hybrid retrieval (RRF) | 3 | Planned |
-| 9 | Cross-encoder reranking | 3 | Planned |
+| 8 | Hybrid retrieval (RRF) | 3 | Implemented and evaluated |
+| 9 | Cross-encoder reranking | 3 | Implemented and evaluated |
 | 10 | Gemini RAG with verified citations | 4 | Planned |
 | 11 | ≥50 reviewed retrieval evaluation queries + metrics | 2–3 | Implemented (60 questions) |
 | 12 | FastAPI endpoints | 1+ | Document endpoints implemented |

@@ -217,11 +217,95 @@ once on the chosen config only.
 
 ---
 
-## Upcoming phases: questions to answer once implemented
+## Phase 3: Hybrid retrieval and reranking
 
-**Phase 3 (hybrid + rerank):** TF-IDF and BM25? Inverted index? Hybrid retrieval and
-Reciprocal Rank Fusion? Bi-encoder vs cross-encoder? Did hybrid actually beat each method
-alone, and what latency did reranking add?
+### Concepts in plain language
+
+**Sparse retrieval.** Represent text by the words it contains. An **inverted index** maps
+each term to the list of chunks containing it (like a book's index), so a query only touches
+chunks that share at least one term.
+
+**TF-IDF.** A term matters more if it appears often in this chunk (term frequency) and rarely
+across the corpus (inverse document frequency). "P1" appears in few chunks, so it is a strong
+signal; "policy" appears everywhere, so it is weak.
+
+**BM25.** TF-IDF with two fixes. *Saturation* (k1): the 10th occurrence of a word adds much
+less than the 1st. *Length normalisation* (b): a match in a short chunk counts more than the
+same match buried in a long one. Our settings: k1 = 1.5, b = 0.75 (the usual defaults).
+
+**PostgreSQL full-text search.** `to_tsvector` turns text into stemmed lexemes, `tsquery` is
+the query, a GIN index makes `@@` matching fast, `ts_rank_cd` ranks by how often and how close
+together the terms occur. It has **no IDF**, which is why it lost to BM25 here.
+
+**Why combine dense and sparse?** Dense search understands meaning ("work from home" ≈
+"remote work") but blurs exact tokens ("P1", "VPN-809"). Sparse search is the opposite.
+
+**Reciprocal Rank Fusion.** For each chunk, add `1 / (k + rank)` from each list it appears
+in. It uses only ranks, so it doesn't matter that BM25 scores are unbounded and cosine scores
+sit around 0–1. k = 60 damps the advantage of rank 1 over rank 2.
+
+**Bi-encoder vs cross-encoder.** A bi-encoder embeds query and chunk separately (fast, can
+pre-compute chunk vectors). A cross-encoder feeds "[CLS] query [SEP] chunk" through one
+transformer, so every query word attends to every chunk word. It is much more accurate but
+needs one forward pass per pair, so it only re-scores a short list: **retrieve then rerank**.
+
+### Questions and answers
+
+1. **Did hybrid search actually beat each method alone?**
+   Not by much on its own. Dev nDCG@5 was 0.809 for hybrid vs 0.805 for semantic and 0.728
+   for BM25. Per category it was clearer: hybrid helped exact-fact questions (+0.06) and hurt
+   paraphrases (−0.13), so the average barely moved. The large gain came from reranking:
+   0.855 for hybrid + rerank.
+
+2. **Then why keep hybrid?**
+   With reranking, hybrid tied semantic + rerank on dev (0.855 vs 0.854), within noise. I kept
+   hybrid because the keyword side guarantees exact-identifier matches enter the reranker's
+   candidate pool. I say clearly that this dev set doesn't prove that.
+
+3. **How much latency did reranking add?**
+   p95 went from about 32 ms to about 310 ms on CPU, for 20 cross-encoder passes. Before an LLM
+   call that takes seconds, that's acceptable. Reranking 10 instead of 20 saves about 90 ms for
+   −0.008 nDCG. A GPU or ONNX/quantised model are the other levers.
+
+4. **Why did a deeper rerank list make results worse?**
+   The MS MARCO cross-encoder was trained on web search. With 30–50 candidates it more often
+   promoted a wordy, loosely related chunk. More candidates only help if the reranker is
+   reliable on your domain. Fine-tuning it on our labels would be the fix, with a proper split.
+
+5. **Why was PostgreSQL FTS so much worse than BM25?**
+   `ts_rank_cd` counts matches and their proximity but has no IDF, so "incident" counts as
+   much as "P1". It also requires a lexeme match after stemming. BM25 dev nDCG@5 0.728 vs FTS
+   0.580. Postgres extensions (e.g. pg_search / ParadeDB) add real BM25 if you want it in-DB.
+
+6. **How do you keep access control correct in hybrid search?**
+   Each retriever applies the same SQL WHERE filters before ranking. Fusion and reranking only
+   reorder candidates, never add any. The evaluator re-runs every question under employee
+   access: 0 leaks for all 9 methods. The one caveat: BM25's IDF is computed over the whole
+   index, a tiny statistical side channel, documented in D-021.
+
+7. **Why RRF and not a weighted sum of scores?**
+   Scores are on different, query-dependent scales. A weighted sum needs normalisation (min-max
+   per query is unstable with few results) and a weight tuned on data. RRF has one robust
+   parameter, and k = 60 vs 10 made little difference on dev.
+
+8. **What happened to the Phase 2 failure cases?**
+   "First response time for a P1 incident" went from rank 7 (semantic) to rank 1 (BM25 and both
+   reranked pipelines), because "P1" is an exact token. "When can new employees use annual leave?"
+   went from rank 5 to rank 1 with reranking.
+
+9. **Can the reranker score decide when to say "I don't know"?**
+   Partly. It separates answerable from unanswerable better than cosine did, but on dev 5 of 40
+   answerable questions scored below the highest unanswerable one (−2.97). So it's one signal
+   for Phase 4 abstention, combined with checking the answer is grounded in the cited text.
+
+10. **How did you avoid overfitting while tuning?**
+    All tuning (RRF k, candidates, rerank depth, method choice) used the 45 dev questions. I
+    wrote the decision down (D-023) before running the 15 held-out questions once. Held-out
+    agreed: hybrid + rerank nDCG@5 0.968 vs 0.890 for semantic.
+
+---
+
+## Upcoming phases: questions to answer once implemented
 
 **Phase 4 (RAG):** What is RAG, and why not fine-tune instead? Context-window management?
 Temperature? How do you validate citations? How do you abstain? How do you reduce

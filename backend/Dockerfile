@@ -32,12 +32,14 @@ ENV EM_STORAGE_DIR=/app/storage/documents \
     EM_PROJECT_ROOT=/app \
     HF_HOME=/home/appuser/.cache/huggingface
 
-# Bake the embedding model into the image so the container works offline.
-# Build with --build-arg PRELOAD_MODEL=false to download it on first use instead.
+# Bake the embedding model and the reranker into the image so the container works offline
+# and the first query does not wait for downloads.
+# Build with --build-arg PRELOAD_MODEL=false to download them on first use instead.
 ARG PRELOAD_MODEL=true
 ARG EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+ARG RERANKER_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2
 RUN if [ "$PRELOAD_MODEL" = "true" ]; then \
-      python -c "from sentence_transformers import SentenceTransformer as S; S('${EMBEDDING_MODEL}')"; \
+      python -c "from sentence_transformers import SentenceTransformer as S, CrossEncoder as C; S('${EMBEDDING_MODEL}'); C('${RERANKER_MODEL}')"; \
     fi
 EXPOSE 8000
 

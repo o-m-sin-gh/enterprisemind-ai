@@ -4,8 +4,8 @@
 |---|---|---|
 | 1 Foundation and ingestion | **Complete** (2026-12-13) | See PHASE1_REPORT.md |
 | 2 Semantic retrieval | **Complete** (2026-12-13) | See PHASE2_REPORT.md |
-| 3 Hybrid retrieval and reranking | Next | FTS/BM25, RRF, cross-encoder (model already cached) |
-| 4 RAG | Not started | |
+| 3 Hybrid retrieval and reranking | **Complete** (2026-12-13) | See PHASE3_REPORT.md |
+| 4 RAG | Next | Needs an LLM provider key in `.env` or a local model |
 | 5 Custom NLP models | Not started | |
 | 6 Agentic AI | Not started | |
 | 7 MCP and enterprise tools | Not started | |
@@ -47,3 +47,16 @@
 
 - Push to GitHub so CI runs (the repository is local only so far).
 - Expand the corpus with longer documents before chunk-size experiments (PLANNING §8.2).
+
+### 2026-12-13: Phase 3
+
+- Implemented BM25 (in-memory inverted index) and PostgreSQL full-text search (GIN index,
+  migration 0003), both behind the same SQL access filters; identifier-aware tokeniser.
+- Implemented RRF hybrid retrieval and cross-encoder reranking; `/api/v1/search` serves the
+  configured pipeline (default hybrid + rerank), plus `/keyword` and `/hybrid` endpoints.
+- Compared 9 methods on dev and tuned RRF k, candidates and rerank depth on dev only; fixed the
+  configuration (D-023), then ran held-out once. Reranking gave the largest gain
+  (dev nDCG@5 0.805 → 0.855); hybrid alone was roughly equal to semantic.
+- 114 tests passing (106 default + 3 PostgreSQL + 5 real-model).
+- Finding: PostgreSQL `ts_rank_cd` (no IDF) scored far below BM25 (dev nDCG@5 0.580 vs 0.728).
+- From this phase on, commits are authored as o-m-sin-gh.

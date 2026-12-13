@@ -49,3 +49,18 @@ def test_tokenizer_spans_cover_text(enc):
     spans = tok.token_spans("VPN-809 reimbursement")
     assert spans[0][0] == 0 and spans[-1][1] == len("VPN-809 reimbursement")
     assert tok.count("VPN-809 reimbursement") == len(spans)
+
+
+def test_cross_encoder_prefers_the_answering_passage():
+    from enterprisemind.retrieval.hybrid import CrossEncoderReranker
+
+    rr = CrossEncoderReranker()
+    scores = rr.score(
+        "How many days of annual leave do employees get?",
+        [
+            "Leave Policy > Annual Leave\nEmployees receive 18 days of paid annual leave.",
+            "VPN Guide > Error 809\nSwitch the VPN client to SSL mode.",
+        ],
+    )
+    assert len(scores) == 2 and scores[0] > scores[1]
+    assert rr.score("anything", []) == []

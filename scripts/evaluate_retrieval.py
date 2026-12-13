@@ -1,10 +1,15 @@
-"""Evaluate semantic retrieval indexes on the retrieval evaluation set.
+"""Evaluate retrieval on the retrieval evaluation set.
+
+Two modes:
+* compare indexes (Phase 2): semantic search over every ready index (or --indexes);
+* compare methods (Phase 3): --methods over one index (the active one, or --indexes NAME).
 
 Writes reports/retrieval/<run>.json (full per-question detail) and <run>.md (summary).
 
 Examples (PowerShell):
     python scripts\\evaluate_retrieval.py --split dev                 # every ready index
-    python scripts\\evaluate_retrieval.py --split heldout --indexes structure-200
+    python scripts\\evaluate_retrieval.py --split dev --methods semantic,bm25,hybrid,hybrid_rerank
+    python scripts\\evaluate_retrieval.py --split dev --methods hybrid --rrf-k 10 --candidates 50
 """
 
 from __future__ import annotations
@@ -24,10 +29,23 @@ from enterprisemind.db.session import make_engine, make_session_factory
 from enterprisemind.embeddings.encoder import SentenceTransformerEncoder
 from enterprisemind.evaluation.dataset import load_eval_dataset
 from enterprisemind.evaluation.retrieval_eval import evaluate
+from enterprisemind.retrieval.hybrid import CrossEncoderReranker, HybridRetriever, RerankedRetriever
 from enterprisemind.retrieval.indexing import IndexingService
+from enterprisemind.retrieval.keyword import BM25Retriever, PgFullTextRetriever
 from enterprisemind.retrieval.semantic import SemanticRetriever
 
 DATASET = PROJECT_ROOT / "data" / "evaluation" / "retrieval_v1.yaml"
+METHODS = (
+    "semantic",
+    "bm25",
+    "fts",
+    "hybrid",
+    "hybrid_fts",
+    "semantic_rerank",
+    "bm25_rerank",
+    "hybrid_rerank",
+    "hybrid_fts_rerank",
+)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -40,12 +58,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "reports" / "retrieval")
     ap.add_argument("--run-name", default=None)
+    ap.add_argument("--methods", default=None, help=f"comma-separated, from: {', '.join(METHODS)}")
+    ap.add_argument("--rrf-k", type=int, default=None)
+    ap.add_argument("--candidates", type=int, default=None, help="per retriever, before fusion")
+    ap.add_argument("--rerank-depth", type=int, default=None)
     args = ap.parse_args(argv)
 
     settings = get_settings()
     factory = make_session_factory(make_engine(settings.database_url))
     encoder = SentenceTransformerEncoder(settings.embedding_model, device=settings.embedding_device)
-    retriever = SemanticRetriever(factory, IndexingService(factory, encoder))
+    indexing = IndexingService(factory, encoder)
+    retriever = SemanticRetriever(factory, indexing)
     dataset = load_eval_dataset(args.dataset)
     questions = dataset.split(args.split)
 
@@ -56,6 +79,8 @@ def main(argv: list[str] | None = None) -> int:
     meta = {r.name: r for r in rows}
 
     encoder.encode(["warm-up"])  # load the model before timing
+    if args.methods:
+        return _compare_methods(args, settings, factory, indexing, retriever, dataset, questions)
     results = {}
     for name in wanted:
         if name not in meta:
@@ -68,18 +93,7 @@ def main(argv: list[str] | None = None) -> int:
             return retriever.search(text, depth, _name, filters)
 
         r = evaluate(questions, search, k=args.k)
-        idx = meta[name]
-        r["index"] = {
-            "name": name,
-            "strategy": idx.chunk_strategy,
-            "chunk_size": idx.chunk_size,
-            "overlap": idx.chunk_overlap,
-            "context": idx.prepend_context,
-            "chunks": idx.chunk_count,
-            "truncated_chunks": idx.truncated_chunk_count,
-            "model": idx.embedding_model,
-            "dimension": idx.dimension,
-        }
+        r["index"] = _index_meta(meta[name])
         results[name] = r
         o = r["overall"]
         print(
@@ -89,6 +103,83 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     run = args.run_name or f"semantic_{args.split}_{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
+    _write(args, settings, dataset, questions, run, results)
+    return 0
+
+
+def _index_meta(idx: RetrievalIndex) -> dict:
+    return {
+        "name": idx.name,
+        "strategy": idx.chunk_strategy,
+        "chunk_size": idx.chunk_size,
+        "overlap": idx.chunk_overlap,
+        "context": idx.prepend_context,
+        "chunks": idx.chunk_count,
+        "truncated_chunks": idx.truncated_chunk_count,
+        "model": idx.embedding_model,
+        "dimension": idx.dimension,
+    }
+
+
+def _compare_methods(args, settings, factory, indexing, semantic, dataset, questions) -> int:
+    with factory() as s:
+        idx = (
+            s.scalar(select(RetrievalIndex).where(RetrievalIndex.name == args.indexes))
+            if args.indexes
+            else indexing.active_index(s)
+        )
+    if idx is None:
+        print("no such index / no active index", file=sys.stderr)
+        return 2
+    rrf_k = args.rrf_k or settings.rrf_k
+    cand = args.candidates or settings.hybrid_candidates
+    depth = args.rerank_depth or settings.rerank_depth
+    bm25 = BM25Retriever(factory, indexing)
+    fts = PgFullTextRetriever(factory, indexing)
+    reranker = CrossEncoderReranker(settings.reranker_model, device=settings.embedding_device)
+    reranker.score("warm-up", ["load the model before timing"])
+    base = {
+        "semantic": semantic,
+        "bm25": bm25,
+        "fts": fts,
+        "hybrid": HybridRetriever(semantic, bm25, rrf_k=rrf_k, candidates=cand),
+        "hybrid_fts": HybridRetriever(semantic, fts, rrf_k=rrf_k, candidates=cand),
+    }
+    results = {}
+    for m in args.methods.split(","):
+        if m not in METHODS:
+            print(f"unknown method {m}", file=sys.stderr)
+            return 2
+        r_ = base[m.removesuffix("_rerank")]
+        if m.endswith("_rerank"):
+            r_ = RerankedRetriever(r_, reranker, depth)
+        label = m
+        if m.startswith("hybrid"):
+            label += f"[k={rrf_k},cand={cand}]"
+        if m.endswith("_rerank"):
+            label += f"[depth={depth}]"
+        r_.search("warm-up query", 5, idx.name)  # warm caches (BM25 model, DB connection)
+        semantic.encoder.clear_cache()
+
+        def search(text, d, filters, _r=r_):
+            return _r.search(text, d, idx.name, filters)
+
+        r = evaluate(questions, search, k=args.k)
+        r["index"] = _index_meta(idx)
+        r["method"] = {"name": m, "rrf_k": rrf_k, "candidates": cand, "rerank_depth": depth}
+        results[label] = r
+        o = r["overall"]
+        print(
+            f"{label:44} hit@5={o[f'hit@{args.k}']:.3f} recall@5={o[f'recall@{args.k}']:.3f} "
+            f"mrr@10={o['mrr@10']:.3f} ndcg@5={o[f'ndcg@{args.k}']:.3f} "
+            f"p95={r['latency_ms']['p95']}ms leaks={len(r['access_leaks_with_employee_filter'])}"
+        )
+    run = args.run_name or f"methods_{args.split}_{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
+    _write(args, settings, dataset, questions, run, results)
+    return 0
+
+
+def _write(args, settings, dataset, questions, run, results) -> None:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     report = {
         "run": run,
@@ -102,13 +193,14 @@ def main(argv: list[str] | None = None) -> int:
             "platform": platform.platform(),
             "database": make_engine(settings.database_url).dialect.name,
             "device": settings.embedding_device,
+            "embedding_model": settings.embedding_model,
+            "reranker_model": settings.reranker_model,
         },
         "results": results,
     }
     (args.out_dir / f"{run}.json").write_text(json.dumps(report, indent=2, default=str), "utf-8")
     (args.out_dir / f"{run}.md").write_text(_markdown(report, args.k), "utf-8")
     print(f"report: {args.out_dir / (run + '.md')}")
-    return 0
 
 
 def _markdown(report: dict, k: int) -> str:
@@ -119,7 +211,7 @@ def _markdown(report: dict, k: int) -> str:
         f"v{report['dataset_version']}, corpus v{report['corpus_version']}, "
         f"generated {report['generated_at']}.",
         "",
-        f"| Index | Chunks | Trunc. | Hit@{k} | Recall@{k} | Precision@{k} | MRR@10 | "
+        f"| Run | Chunks | Trunc. | Hit@{k} | Recall@{k} | Precision@{k} | MRR@10 | "
         f"nDCG@{k} | Recall@1 | Ctx tokens@{k} | Mean ms | p95 ms | Leaks |",
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
@@ -148,7 +240,7 @@ def _markdown(report: dict, k: int) -> str:
         t = r["top1_score"]
         lines += [
             "",
-            f"Top-1 cosine score: answerable mean {t['answerable_mean']} (min "
+            f"Top-1 score (method-specific scale): answerable mean {t['answerable_mean']} (min "
             f"{t['answerable_min']}), unanswerable mean {t['unanswerable_mean']} (max "
             f"{t['unanswerable_max']}).",
         ]

@@ -1,4 +1,4 @@
-# Retrieval configuration (Phase 2). The values below are the configuration CHOSEN on the dev
+# Retrieval configuration (Phases 2-3). The values below are the configuration CHOSEN on the dev
 # split (reports/retrieval/semantic_dev_chunking_comparison.md); build it with:
 #   python scripts/build_index.py --name structure-200-40 --strategy structure --size 200 --overlap 40 --activate
 version: 1
@@ -16,3 +16,14 @@ search:
   default_top_k: 5
   default_access_levels: [public, internal]
   include_superseded: false
+keyword:
+  method: bm25               # bm25 (default) | fts (PostgreSQL full-text, weaker on dev: no IDF)
+  bm25: {k1: 1.5, b: 0.75}
+hybrid:                      # reports/retrieval/hybrid_dev_tuning.md (dev only)
+  fusion: rrf
+  rrf_k: 60
+  candidates_per_retriever: 10
+rerank:
+  model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  depth: 20                  # candidates re-scored; deeper was not better on dev
+default_pipeline: hybrid_rerank   # EM_RETRIEVAL_PIPELINE; serves POST /api/v1/search

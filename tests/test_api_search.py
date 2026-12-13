@@ -61,3 +61,36 @@ def test_reindex_endpoint_and_index_listing(client, indexing):
     assert client.post("/api/v1/documents/missing/reindex").status_code == 404
     idx = client.get("/api/v1/search/indexes").json()
     assert idx[0]["name"] == "main" and idx[0]["is_active"] is True
+
+
+def test_keyword_and_hybrid_endpoints(client, indexing):
+    indexing.build("main", ChunkingConfig("structure", 64, 8), activate=True)
+    upload(client)
+    r = client.post("/api/v1/search/keyword", json={"query": "Orbitra-Print printers"})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["method"] == "bm25" and body["hits"][0]["section_headings"] == ["Printers"]
+
+    r = client.post("/api/v1/search/hybrid", json={"query": "wireless network", "top_k": 1})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["method"] == "hybrid(semantic+bm25)+rerank"
+    assert body["hits"][0]["section_headings"] == ["Wi-Fi"] and len(body["hits"]) == 1
+    assert "rerank_ms" in body["timings_ms"]
+
+    r = client.post("/api/v1/search/hybrid", json={"query": "wireless", "rerank": False})
+    assert r.json()["method"] == "hybrid(semantic+bm25)"
+
+    r = client.post("/api/v1/search", json={"query": "wireless network"})  # default pipeline
+    assert r.json()["method"] == "hybrid(semantic+bm25)+rerank"
+
+
+def test_keyword_fts_on_sqlite_is_409_and_restricted_hidden(client, indexing):
+    indexing.build("main", ChunkingConfig(), activate=True)
+    upload(client, access_level="restricted")
+    r = client.post("/api/v1/search/keyword", json={"query": "wifi", "method": "fts"})
+    assert r.status_code == 409
+    for path in ("/api/v1/search/keyword", "/api/v1/search/hybrid"):
+        assert client.post(path, json={"query": "Orbitra wireless"}).json()["hits"] == []
+    r = client.post("/api/v1/search/keyword", json={"query": "x", "method": "bogus"})
+    assert r.status_code == 422

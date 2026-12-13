@@ -37,22 +37,41 @@ PostgreSQL 16 + pgvector in Docker. Timings on your Windows laptop will differ.
 | Context-line ablation (dev MRR@10) | 0.859 with vs 0.735 without | dev report |
 | Access leaks under employee filter | 0 of 60 questions, all 6 indexes | dev + held-out reports |
 
+## Hybrid retrieval and reranking (Phase 3)
+
+Same index and questions as Phase 2. Default pipeline: semantic + BM25 → RRF (k 60, 10
+candidates each) → cross-encoder rerank of 20 (`cross-encoder/ms-marco-MiniLM-L-6-v2`), CPU.
+
+| Method | Dev Hit@5 / Recall@5 / MRR@10 / nDCG@5 | Dev p95 ms | Held-out (run once) Hit@5 / Recall@5 / MRR@10 / nDCG@5 |
+|---|---|---|---|
+| semantic | 0.975 / 0.852 / 0.859 / 0.805 | 31.9 | 1.000 / 0.923 / 0.910 / 0.890 |
+| BM25 | 0.925 / 0.769 / 0.803 / 0.728 | 10.8 | 0.923 / 0.923 / 0.885 / 0.895 |
+| PostgreSQL FTS | 0.825 / 0.694 / 0.632 / 0.580 | 13.3 | not run |
+| hybrid (RRF) | 1.000 / 0.890 / 0.863 / 0.809 | 31.8 | 1.000 / 0.962 / 0.910 / 0.914 |
+| semantic + rerank | 1.000 / 0.908 / 0.901 / 0.854 | 302.3 | 1.000 / 0.962 / 1.000 / 0.968 |
+| **hybrid + rerank** (default) | 1.000 / 0.908 / 0.901 / 0.855 | 309.5 | 1.000 / 0.962 / 1.000 / 0.968 |
+
+Sources: `reports/retrieval/methods_dev_comparison.md`, `methods_heldout_once.md`,
+`hybrid_dev_tuning.md`. Access leaks: 0 for every method on both splits. Dev has 40 scored
+questions and held-out 13, so differences below about 0.03 are noise.
+
 ## Tests
 
 | Suite | Result | Command |
 |---|---|---|
-| Unit + API (SQLite, hashing encoder) | 93 passed, 6 skipped | `pytest` |
-| Including PostgreSQL + pgvector integration and real-model tests | 99 passed | `pytest` with `TEST_DATABASE_URL` and `EM_RUN_MODEL_TESTS=1` |
+| Unit + API (SQLite, hashing encoder, fake reranker) | 106 passed, 8 skipped | `pytest` |
+| Including PostgreSQL + pgvector integration and real-model tests | 114 passed | `pytest` with `TEST_DATABASE_URL` and `EM_RUN_MODEL_TESTS=1` |
 | Lint / format | clean | `ruff check .`, `ruff format --check .` |
 | Docker Compose stack (Phase 1) | `/health` ok, `/ready` reports database ok, schema ok, pgvector 1.0.0 | `docker compose up -d --build` |
 | Docker Compose stack (Phase 2) | API image built with `PRELOAD_MODEL=false`; container healthy; `/ready` ok; `POST /api/v1/search/semantic` returned ranked hits (warm query 54.6 ms total; first query 11.3 s incl. model load). The default `PRELOAD_MODEL=true` build failed in the sandbox while downloading model weights (network); not verified elsewhere | `docker compose build --build-arg PRELOAD_MODEL=false api` then `docker compose up -d` |
+| Docker Compose stack (Phase 3) | Rebuilt image (`PRELOAD_MODEL=false`, both models copied into the cache volume); migration 0003 applied (`alembic current` = 0003); `/api/v1/search`, `/keyword` and `/hybrid` returned the P1 service-level section first. Warm hybrid + rerank query 206 ms; the first query took 50.3 s (both models loading cold) | same as Phase 2 |
 
 CI (`.github/workflows/ci.yml`) is defined but has not run yet, because the repository has
 not been pushed to GitHub.
 
 ## Not measured yet (later phases)
 
-Keyword and hybrid Recall@5 · reranked MRR · answer
+Answer
 faithfulness · citation accuracy · intent dataset size, accuracy and macro-F1 · functional
 agents · MCP tools · agent task completion · unauthorized-access test results ·
 end-to-end response latency.
