@@ -7,6 +7,7 @@ development only (Docker Compose binds it to 127.0.0.1).
 from __future__ import annotations
 
 from datetime import date
+from typing import Literal
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 from fastapi.responses import JSONResponse
@@ -20,6 +21,7 @@ from app.schemas.documents import (
     DocumentListOut,
     DocumentOut,
     JobOut,
+    ReindexOut,
     SectionOut,
     StatusOut,
     UploadOut,
@@ -28,6 +30,7 @@ from app.state import AppState
 from enterprisemind.db.models import AccessLevel, Document, IngestionJob, IngestionStatus
 from enterprisemind.ingestion.errors import ValidationError
 from enterprisemind.ingestion.pipeline import DocumentMetadataIn
+from enterprisemind.retrieval.indexing import IndexError_
 
 router = APIRouter(prefix="/api/v1/documents", tags=["documents"])
 
@@ -73,6 +76,7 @@ async def upload_document(
     version: str = Form("1.0", max_length=32),
     created_on: date | None = Form(None),
     updated_on: date | None = Form(None),
+    lifecycle_status: Literal["active", "superseded"] = Form("active"),
     state: AppState = Depends(get_state),
 ):
     data = await _read_limited(file, state.settings.max_upload_bytes)
@@ -83,6 +87,7 @@ async def upload_document(
         version=version,
         created_on=created_on,
         updated_on=updated_on,
+        lifecycle_status=lifecycle_status,
     )
     try:
         # Parsing is CPU-bound: run it in the threadpool so the event loop stays responsive.
@@ -105,6 +110,16 @@ async def upload_document(
     )
     if result.duplicate:
         return JSONResponse(body.model_dump(), status_code=status.HTTP_200_OK)
+    if result.status == "completed" and state.settings.auto_index_on_upload:
+        # Index into the active retrieval index (no-op if none exists yet). An indexing
+        # failure does not undo a successful ingestion; it is reported and can be retried
+        # with POST /documents/{id}/reindex.
+        try:
+            body.indexed_chunks = await run_in_threadpool(
+                state.indexing.index_document, result.document_id
+            )
+        except IndexError_ as exc:
+            body.index_error = str(exc)
     return body
 
 
@@ -184,3 +199,28 @@ def delete_document(document_id: str, state: AppState = Depends(get_state)) -> N
             status.HTTP_404_NOT_FOUND,
             detail={"code": "not_found", "message": "Document not found."},
         )
+
+
+@router.post("/{document_id}/reindex", response_model=ReindexOut)
+async def reindex_document(
+    document_id: str,
+    index: str | None = Query(None, description="Index name; defaults to the active index"),
+    state: AppState = Depends(get_state),
+    session: Session = Depends(get_session),
+) -> ReindexOut:
+    """Re-chunk and re-embed one document (e.g. after a parser fix). Idempotent: the
+    document's old chunks in that index are replaced in the same transaction."""
+    _get_or_404(session, document_id)
+    idx = index or getattr(state.indexing.active_index(session), "name", None)
+    if idx is None:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            detail={"code": "index_unavailable", "message": "No active index"},
+        )
+    try:
+        n = await run_in_threadpool(state.indexing.index_document, document_id, idx)
+    except IndexError_ as exc:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT, detail={"code": "index_unavailable", "message": str(exc)}
+        ) from exc
+    return ReindexOut(document_id=document_id, index=idx, chunks=n)

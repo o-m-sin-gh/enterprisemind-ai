@@ -2,30 +2,12 @@
 
 import subprocess
 import sys
-from pathlib import Path
-
-import pytest
 
 from enterprisemind.config import PROJECT_ROOT
 from enterprisemind.ingestion.corpus import load_manifest
 from enterprisemind.ingestion.pipeline import DocumentMetadataIn
 
 DOCS = PROJECT_ROOT / "data" / "documents"
-
-
-@pytest.fixture(scope="module")
-def built_corpus(tmp_path_factory) -> Path:
-    """Render the PDFs into a temp dir and combine them with the committed MD/TXT files."""
-    out = tmp_path_factory.mktemp("corpus")
-    subprocess.run(
-        [sys.executable, str(PROJECT_ROOT / "scripts" / "build_corpus.py"), "--out-dir", str(out)],
-        check=True,
-        capture_output=True,
-    )
-    for f in (DOCS / "corpus").iterdir():
-        if f.suffix in {".md", ".txt"}:
-            (out / f.name).write_bytes(f.read_bytes())
-    return out
 
 
 def test_manifest_is_valid_and_complete():

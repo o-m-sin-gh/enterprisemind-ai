@@ -3,8 +3,8 @@
 | Phase | Status | Notes |
 |---|---|---|
 | 1 Foundation and ingestion | **Complete** (2026-12-13) | See PHASE1_REPORT.md |
-| 2 Semantic retrieval | Next | Chunking, embeddings, pgvector, eval set v1 |
-| 3 Hybrid retrieval and reranking | Not started | |
+| 2 Semantic retrieval | **Complete** (2026-12-13) | See PHASE2_REPORT.md |
+| 3 Hybrid retrieval and reranking | Next | FTS/BM25, RRF, cross-encoder (model already cached) |
 | 4 RAG | Not started | |
 | 5 Custom NLP models | Not started | |
 | 6 Agentic AI | Not started | |
@@ -32,8 +32,18 @@
   PDFs (D-008); hyphen joining corrupted real compounds such as "high-cost" (D-009);
   project root detection broke inside the Docker image (fixed with `EM_PROJECT_ROOT`).
 
+### 2026-12-13: Phase 2
+
+- Wrote retrieval evaluation set v1 (60 questions, 45 dev / 15 held-out) before building retrieval.
+- Implemented token-aware chunking (fixed, recursive, structure-aware), MiniLM embeddings,
+  migration 0002 (retrieval indexes + pgvector chunks + lifecycle status), exact semantic
+  search with SQL-level filters, search/reindex/index-list endpoints, auto-indexing on upload.
+- Compared 6 chunking configs on dev; chose structure-200-40; ran held-out once.
+- 99 tests passing (incl. pgvector-vs-numpy ranking equality and real-model tests).
+- Fixed: bold PDF subheadings not detected (D-014); evaluation latency was unfair because
+  later indexes reused cached query embeddings (cache now cleared per index).
+
 ## Open items carried forward
 
 - Push to GitHub so CI runs (the repository is local only so far).
-- Phase 2 needs to download Hugging Face models (`all-MiniLM-L6-v2`, ~90 MB) on first run.
 - Expand the corpus with longer documents before chunk-size experiments (PLANNING §8.2).

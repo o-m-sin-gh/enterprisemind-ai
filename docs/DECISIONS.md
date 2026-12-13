@@ -100,3 +100,67 @@ Format: context → decision → consequences. Newest last.
 - **Decision:** Follow the roadmap (auth/RBAC in Phase 8) but bind Docker ports to
   `127.0.0.1` and document the limitation. Access level is still captured on every document.
 - **Consequences:** The Phase 1 API must not be exposed on a network.
+
+## D-014 Bold body-size PDF lines can be headings (Phase 2)
+
+- **Context:** While labelling evaluation questions, "5.2 Health Insurance" in the handbook PDF
+  turned out to be merged into the body: subheadings were bold but only 4% larger than body
+  text, below the 1.15× size threshold.
+- **Decision:** A short, all-bold line at ≥ body size that does not end with sentence
+  punctuation becomes the lowest heading level.
+- **Consequences:** The handbook gains four subsections (204 sections in total, up from 202).
+  Bold sentences inside paragraphs are unaffected (covered by a test).
+
+## D-015 Chunk sizes are measured in the embedding model's tokens and capped by its limit
+
+- **Context:** The brief suggests 400–600-token chunks, but all-MiniLM-L6-v2 reads at most
+  256 WordPiece tokens including [CLS]/[SEP]. Anything longer is silently truncated.
+- **Decision:** Count tokens with the model's own tokenizer, warn when a chunk size exceeds
+  254, record a `truncated` flag per chunk, and choose the baseline from measurements.
+- **Evidence:** fixed-256 and fixed-512 indexes truncated 23 of 46 and 19 of 26 chunks.
+  400–600 tokens would only make sense with a longer-context embedding model (e.g. BGE-M3,
+  E5-large with 512 tokens), which is a later experiment.
+
+## D-016 Structure-aware chunks with a "Title > heading path" context line (Phase 2)
+
+- **Decision:** Active index = structure-aware, 200 tokens (including the context line),
+  40 overlap when a section must be split.
+- **Evidence (dev, 40 scored questions):** best nDCG@5 (0.805) and about 225 context tokens per
+  query vs 565–1,669 for the alternatives. Removing the context line lowered MRR@10 from 0.859
+  to 0.735 with identical chunks.
+- **Caveat:** differences of a few hundredths are within noise for this sample size.
+
+## D-017 One table for all indexes, one row per embedding space (Phase 2)
+
+- **Decision:** `document_chunks.embedding` is an un-dimensioned `vector`; each chunk belongs
+  to a `retrieval_indexes` row that fixes model + dimension + chunking config. Queries always
+  filter by index and refuse an index built by a different encoder. A partial unique index
+  allows at most one active index.
+- **Consequences:** Several configurations coexist for side-by-side evaluation, and a model
+  upgrade is build-new-then-switch (zero downtime). An ANN index (HNSW) will need a per-index
+  expression/partial index with a fixed dimension, e.g.
+  `CREATE INDEX ... USING hnsw ((embedding::vector(384)) vector_cosine_ops) WHERE index_id = '...'`.
+
+## D-018 Exact search first (Phase 2)
+
+- **Decision:** No ANN index. ~200 chunks are scanned in well under the measured ~30 ms p95
+  (most of which is query embedding on CPU).
+- **Consequences:** Results are the true top-k, the reference that HNSW recall will be
+  measured against once the corpus is large enough for ANN to matter.
+
+## D-019 Access and lifecycle filters inside the SQL query (Phase 2)
+
+- **Decision:** Access level, department, document and `lifecycle_status` filters are WHERE
+  clauses evaluated before ranking; the default is public + internal and active documents only.
+- **Consequences:** Restricted chunks are never scored for an unauthorised query, so they
+  cannot leak through ranking or post-filtering bugs (0 leaks across 60 questions × 6 indexes).
+  Superseded policies (Leave Policy v2.1) stay stored for audit but are not served by default.
+
+## D-020 Section-level relevance labels (Phase 2)
+
+- **Decision:** Label (doc_id, section heading), not chunk ids, and map retrieved chunks to the
+  sections they cover.
+- **Consequences:** Labels survive re-chunking, so every chunking config is scored on the same
+  ground truth. Side effect: chunks covering many sections get credit for any of them, so
+  large chunks look better on recall/MRR than they are. Precision@k and context tokens are
+  reported next to them to expose this.

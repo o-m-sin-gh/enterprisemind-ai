@@ -15,7 +15,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.api import documents, health
+from app.api import documents, health, search
 from app.state import AppState
 from enterprisemind import __version__
 from enterprisemind.config import Settings, get_settings
@@ -39,7 +39,7 @@ def create_app(settings: Settings | None = None, state: AppState | None = None) 
         version=__version__,
         description=(
             "Intelligent Enterprise Knowledge and Agentic Automation Platform "
-            "(Phase 1: document ingestion)."
+            "(Phase 2: ingestion + semantic search)."
         ),
         lifespan=lifespan,
     )
@@ -101,6 +101,7 @@ def create_app(settings: Settings | None = None, state: AppState | None = None) 
 
     app.include_router(health.router)
     app.include_router(documents.router)
+    app.include_router(search.router)
     return app
 
 

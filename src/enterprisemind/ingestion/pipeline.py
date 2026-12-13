@@ -52,6 +52,7 @@ class DocumentMetadataIn:
     created_on: date | None = None
     updated_on: date | None = None
     external_id: str | None = None
+    lifecycle_status: str = "active"  # "active" | "superseded"
     extra: dict[str, Any] = field(default_factory=dict)
 
 
@@ -138,6 +139,7 @@ class IngestionService:
                 doc_created_on=meta.created_on,
                 doc_updated_on=meta.updated_on,
                 status=IngestionStatus.PENDING.value,
+                lifecycle_status=meta.lifecycle_status,
                 extra_metadata=dict(meta.extra),
             )
             job = IngestionJob(document=doc, status=IngestionStatus.PENDING.value)

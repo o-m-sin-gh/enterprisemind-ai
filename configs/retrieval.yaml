@@ -1,0 +1,18 @@
+# Retrieval configuration (Phase 2). The values below are the configuration CHOSEN on the dev
+# split (reports/retrieval/semantic_dev_chunking_comparison.md); build it with:
+#   python scripts/build_index.py --name structure-200-40 --strategy structure --size 200 --overlap 40 --activate
+version: 1
+embedding:
+  model: sentence-transformers/all-MiniLM-L6-v2   # 384-d, max 256 WordPiece tokens incl. [CLS]/[SEP]
+  normalize: true                                 # cosine similarity == dot product
+  device: cpu
+chunking:
+  strategy: structure        # one chunk per section, split only if longer than the budget
+  chunk_size: 200            # model tokens INCLUDING the "Title > heading path" context line
+  chunk_overlap: 40          # only used when a section has to be split
+  prepend_context: true
+search:
+  method: exact              # sequential scan; ANN (HNSW) only once the corpus justifies it
+  default_top_k: 5
+  default_access_levels: [public, internal]
+  include_superseded: false

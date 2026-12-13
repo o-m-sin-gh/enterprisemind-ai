@@ -24,14 +24,18 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
+      args:
+        TORCH_INDEX_URL: ${TORCH_INDEX_URL:-https://download.pytorch.org/whl/cpu}
     environment:
       EM_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-enterprisemind}:${POSTGRES_PASSWORD:-enterprisemind}@db:5432/${POSTGRES_DB:-enterprisemind}
       EM_LOG_LEVEL: ${EM_LOG_LEVEL:-INFO}
       EM_MAX_UPLOAD_MB: ${EM_MAX_UPLOAD_MB:-20}
+      EM_EMBEDDING_MODEL: ${EM_EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
       - docstore:/app/storage/documents
+      - hfcache:/home/appuser/.cache/huggingface
     depends_on:
       db:
         condition: service_healthy
@@ -39,3 +43,4 @@ services:
 volumes:
   pgdata:
   docstore:
+  hfcache:

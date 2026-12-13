@@ -111,11 +111,11 @@ def parse_pdf(data: bytes, options: ParserOptions) -> ParsedDocument:
             raise ParseError("Encrypted PDFs are not supported.", code="encrypted_pdf")
         meta = doc.metadata or {}
         # Pass 1: collect lines with font sizes per page.
-        pages: list[list[tuple[str, float, float, float]]] = []  # (text, size, y0, y1)
+        pages: list[list[tuple[str, float, float, float, bool]]] = []  # text,size,y0,y1,bold
         size_chars: Counter[float] = Counter()
         try:
             for page in doc:
-                lines: list[tuple[str, float, float, float]] = []
+                lines: list[tuple[str, float, float, float, bool]] = []
                 pdict = page.get_text("dict", sort=True)
                 for block in pdict.get("blocks", []):
                     if block.get("type") != 0:  # 0 = text, 1 = image
@@ -127,7 +127,11 @@ def parse_pdf(data: bytes, options: ParserOptions) -> ParsedDocument:
                             continue
                         size = round(max(s.get("size", 0.0) for s in spans), 1)
                         y0, y1 = line["bbox"][1], line["bbox"][3]
-                        lines.append((text, size, y0, y1))
+                        # PyMuPDF span flag bit 4 (value 16) marks a bold font.
+                        bold = all(
+                            s.get("flags", 0) & 16 for s in spans if s.get("text", "").strip()
+                        )
+                        lines.append((text, size, y0, y1, bold))
                 pages.append(lines)
         except Exception as exc:
             raise ParseError("Text extraction failed for this PDF.", code="corrupted_file") from exc
@@ -144,7 +148,7 @@ def parse_pdf(data: bytes, options: ParserOptions) -> ParsedDocument:
     # The body font size is the size carrying the most characters, measured *after* removing
     # running headers/footers (small repeated text would otherwise skew it on short docs).
     for page_lines in pages:
-        for text, size, _, _ in page_lines:
+        for text, size, _, _, _ in page_lines:
             if edge_line_key(text) not in drop:
                 size_chars[size] += len(text)
     if not size_chars:
@@ -158,6 +162,9 @@ def parse_pdf(data: bytes, options: ParserOptions) -> ParsedDocument:
         {s for s in size_chars if s >= body_size * options.pdf_heading_size_ratio}, reverse=True
     )
     level_of = {s: i + 1 for i, s in enumerate(heading_sizes)}
+    # Bold, short, body-sized lines that do not end like a sentence are treated as the
+    # lowest heading level (e.g. "5.1 Payroll" rendered in bold at roughly body size).
+    bold_level = len(heading_sizes) + 1
 
     blocks: list[Block] = []
     removed = 0
@@ -183,11 +190,20 @@ def parse_pdf(data: bytes, options: ParserOptions) -> ParsedDocument:
                     blocks.append(Block(unwrap_lines(text), "paragraph", None, page_no))
             current, current_key = [], None
 
-        for text, size, y0, y1 in lines:
+        for text, size, y0, y1, bold in lines:
             if edge_line_key(text) in drop:
                 removed += 1
                 continue
-            level = level_of.get(size) if len(text) <= options.max_heading_chars else None
+            short = len(text) <= options.max_heading_chars
+            level = level_of.get(size) if short else None
+            if (
+                level is None
+                and bold
+                and short
+                and size >= body_size
+                and not text.rstrip().endswith((".", ",", ";", ":"))
+            ):
+                level = bold_level
             if prev_y1 is not None and (y0 - prev_y1) > 0.45 * size:
                 para_no += 1
             prev_y1 = y1

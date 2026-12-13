@@ -33,6 +33,26 @@ class RegexTokenCounter:
     def tokenize(self, text: str) -> list[str]:
         return _TOKEN_RE.findall(text)
 
+    def token_spans(self, text: str) -> list[tuple[int, int]]:
+        return [m.span() for m in _TOKEN_RE.finditer(text)]
+
+
+class HFTokenCounter:
+    """Counts tokens with a Hugging Face *fast* tokenizer (e.g. the embedding model's own
+    WordPiece tokenizer). Special tokens ([CLS], [SEP]) are excluded from counts; callers
+    add them when checking the model's maximum sequence length."""
+
+    def __init__(self, tokenizer, name: str) -> None:
+        self._tok = tokenizer
+        self.name = name
+
+    def count(self, text: str) -> int:
+        return len(self._tok(text, add_special_tokens=False)["input_ids"])
+
+    def token_spans(self, text: str) -> list[tuple[int, int]]:
+        enc = self._tok(text, add_special_tokens=False, return_offsets_mapping=True)
+        return [tuple(span) for span in enc["offset_mapping"]]
+
 
 def get_token_counter(kind: str = "regex") -> TokenCounter:
     if kind == "regex":

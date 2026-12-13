@@ -15,16 +15,22 @@ from datetime import UTC, date, datetime
 from enum import StrEnum
 from typing import Any
 
+import numpy as np
 from sqlalchemy import (
     JSON,
+    Boolean,
     CheckConstraint,
     Date,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
     String,
     Text,
+    TypeDecorator,
+    UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -83,6 +89,11 @@ class Document(Base):
     doc_updated_on: Mapped[date | None] = mapped_column(Date, nullable=True)
     status: Mapped[str] = mapped_column(
         String(20), default=IngestionStatus.PENDING.value, index=True
+    )
+    # "active" or "superseded": superseded versions stay searchable for audit but are
+    # excluded from retrieval by default so outdated policies are not served as current.
+    lifecycle_status: Mapped[str] = mapped_column(
+        String(20), default="active", server_default="active", index=True
     )
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
     page_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
@@ -145,3 +156,102 @@ class IngestionJob(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     document: Mapped[Document] = relationship(back_populates="jobs")
+
+
+class EmbeddingVector(TypeDecorator):
+    """pgvector ``vector`` on PostgreSQL; a JSON array elsewhere (SQLite unit tests).
+
+    The column is declared without a fixed dimension so several retrieval indexes (e.g.
+    different chunking configs or a new embedding model) can coexist during a controlled
+    re-index. Each chunk belongs to exactly one ``retrieval_indexes`` row whose model and
+    dimension are fixed, and every query filters by index, so vectors from different
+    models are never compared.
+    """
+
+    impl = JSON
+    cache_ok = True
+
+    def load_dialect_impl(self, dialect):
+        if dialect.name == "postgresql":
+            from pgvector.sqlalchemy import VECTOR
+
+            return dialect.type_descriptor(VECTOR())
+        return dialect.type_descriptor(JSON())
+
+    def process_bind_param(self, value, dialect):
+        if value is None:
+            return None
+        return [float(x) for x in value]
+
+    def process_result_value(self, value, dialect):
+        if value is None:
+            return None
+        return np.asarray(value, dtype=np.float32)
+
+
+class RetrievalIndex(Base):
+    """One embedding space: (embedding model, chunking config). Exactly one may be active."""
+
+    __tablename__ = "retrieval_indexes"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('building', 'ready', 'failed')", name="ck_retrieval_indexes_status"
+        ),
+        # At most one active index, enforced by the database (partial unique index).
+        Index(
+            "uq_one_active_index",
+            "is_active",
+            unique=True,
+            postgresql_where=text("is_active"),
+            sqlite_where=text("is_active"),
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    name: Mapped[str] = mapped_column(String(100), unique=True)
+    embedding_model: Mapped[str] = mapped_column(String(200))
+    dimension: Mapped[int] = mapped_column(Integer)
+    tokenizer: Mapped[str] = mapped_column(String(200))
+    chunk_strategy: Mapped[str] = mapped_column(String(20))
+    chunk_size: Mapped[int] = mapped_column(Integer)
+    chunk_overlap: Mapped[int] = mapped_column(Integer)
+    prepend_context: Mapped[bool] = mapped_column(Boolean, default=True)
+    status: Mapped[str] = mapped_column(String(20), default="building")
+    is_active: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
+    document_count: Mapped[int] = mapped_column(Integer, default=0)
+    chunk_count: Mapped[int] = mapped_column(Integer, default=0)
+    truncated_chunk_count: Mapped[int] = mapped_column(Integer, default=0)
+    build_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, onupdate=_now
+    )
+
+
+class DocumentChunk(Base):
+    __tablename__ = "document_chunks"
+    __table_args__ = (
+        UniqueConstraint("index_id", "document_id", "chunk_index", name="uq_chunk_position"),
+        Index("ix_chunks_index_document", "index_id", "document_id"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    index_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("retrieval_indexes.id", ondelete="CASCADE")
+    )
+    document_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("documents.id", ondelete="CASCADE")
+    )
+    chunk_index: Mapped[int] = mapped_column(Integer)
+    content: Mapped[str] = mapped_column(Text)
+    context: Mapped[str] = mapped_column(String(1000), default="")
+    section_ordinals: Mapped[list[int]] = mapped_column(JSON, default=list)
+    heading_path: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    page_start: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    page_end: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    content_tokens: Mapped[int] = mapped_column(Integer)
+    embed_tokens: Mapped[int] = mapped_column(Integer)
+    truncated: Mapped[bool] = mapped_column(Boolean, default=False)
+    embedding: Mapped[np.ndarray] = mapped_column(EmbeddingVector)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

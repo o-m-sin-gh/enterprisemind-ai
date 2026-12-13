@@ -1,0 +1,389 @@
+{
+  "run": "semantic_heldout_structure-200-40",
+  "generated_at": "2026-12-13T12:33:44.627174+00:00",
+  "split": "heldout",
+  "dataset_version": "1.0",
+  "corpus_version": "0.1.0",
+  "questions": 15,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "database": "postgresql",
+    "device": "cpu"
+  },
+  "results": {
+    "structure-200-40": {
+      "k": 5,
+      "depth": 10,
+      "questions": 15,
+      "scored_questions": 13,
+      "overall": {
+        "hit@5": 1.0,
+        "recall@5": 0.9231,
+        "precision@5": 0.2154,
+        "ndcg@5": 0.89,
+        "mrr@10": 0.9103,
+        "recall@1": 0.7692
+      },
+      "by_category": {
+        "exact_fact": {
+          "n": 5,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "ndcg@5": 1.0,
+          "mrr@10": 1.0,
+          "recall@1": 1.0
+        },
+        "multi_section": {
+          "n": 1,
+          "hit@5": 1.0,
+          "recall@5": 0.5,
+          "precision@5": 0.4,
+          "ndcg@5": 0.6131,
+          "mrr@10": 1.0,
+          "recall@1": 0.5
+        },
+        "paraphrase": {
+          "n": 5,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "ndcg@5": 0.9,
+          "mrr@10": 0.8667,
+          "recall@1": 0.8
+        },
+        "restricted": {
+          "n": 1,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "ndcg@5": 0.6309,
+          "mrr@10": 0.5,
+          "recall@1": 0.0
+        },
+        "versioning": {
+          "n": 1,
+          "hit@5": 1.0,
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "ndcg@5": 0.8262,
+          "mrr@10": 1.0,
+          "recall@1": 0.5
+        }
+      },
+      "latency_ms": {
+        "mean": 21.68,
+        "p50": 21.3,
+        "p95": 29.82
+      },
+      "context_tokens_top_k_mean": 236,
+      "top1_score": {
+        "answerable_mean": 0.5872,
+        "unanswerable_mean": 0.3287,
+        "unanswerable_max": 0.3715,
+        "answerable_min": 0.364
+      },
+      "access_leaks_with_employee_filter": [],
+      "per_question": [
+        {
+          "qid": "H01",
+          "category": "exact_fact",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "ndcg@5": 1.0,
+            "mrr@10": 1.0,
+            "recall@1": 1.0
+          },
+          "top1_score": 0.668148,
+          "latency_ms": 21.33,
+          "top_hits": [
+            "DOC-IT-002 | Error VPN-720: No IP address assigned",
+            "DOC-IT-002 | Before You Start",
+            "DOC-IT-002 | Error VPN-809: Connection could not be established"
+          ]
+        },
+        {
+          "qid": "H02",
+          "category": "exact_fact",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "ndcg@5": 1.0,
+            "mrr@10": 1.0,
+            "recall@1": 1.0
+          },
+          "top1_score": 0.672464,
+          "latency_ms": 21.138,
+          "top_hits": [
+            "DOC-HR-002 | 5. Parental and Family Leave",
+            "DOC-HR-001 | 10. Leaving the Company",
+            "DOC-HR-002 | 7. Leave Without Pay"
+          ]
+        },
+        {
+          "qid": "H03",
+          "category": "paraphrase",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "ndcg@5": 1.0,
+            "mrr@10": 1.0,
+            "recall@1": 1.0
+          },
+          "top1_score": 0.547041,
+          "latency_ms": 21.868,
+          "top_hits": [
+            "DOC-FIN-001 | 7. Local Transport",
+            "DOC-FIN-001 | 6. Daily Allowance (Per Diem)",
+            "DOC-HR-004 | Allowances"
+          ]
+        },
+        {
+          "qid": "H04",
+          "category": "exact_fact",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "ndcg@5": 1.0,
+            "mrr@10": 1.0,
+            "recall@1": 1.0
+          },
+          "top1_score": 0.564227,
+          "latency_ms": 28.635,
+          "top_hits": [
+            "DOC-SEC-001 | 4. Device Security",
+            "DOC-IT-006 | Care and Responsibility",
+            "DOC-IT-005 | How long does it take to get a new laptop?"
+          ]
+        },
+        {
+          "qid": "H05",
+          "category": "paraphrase",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "ndcg@5": 1.0,
+            "mrr@10": 1.0,
+            "recall@1": 1.0
+          },
+          "top1_score": 0.582842,
+          "latency_ms": 20.448,
+          "top_hits": [
+            "DOC-IT-004 | Local Administrator Rights",
+            "DOC-IT-004 | Prohibited Software",
+            "DOC-IT-004 | Approved Software Catalogue"
+          ]
+        },
+        {
+          "qid": "H06",
+          "category": "paraphrase",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "ndcg@5": 1.0,
+            "mrr@10": 1.0,
+            "recall@1": 1.0
+          },
+          "top1_score": 0.746748,
+          "latency_ms": 22.784,
+          "top_hits": [
+            "DOC-LEG-003 | 6. Investigation Process",
+            "DOC-LEG-003 | 8. Records",
+            "DOC-LEG-002 | Retention Periods"
+          ]
+        },
+        {
+          "qid": "H07",
+          "category": "paraphrase",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "ndcg@5": 0.5,
+            "mrr@10": 0.3333333333333333,
+            "recall@1": 0.0
+          },
+          "top1_score": 0.397904,
+          "latency_ms": 21.68,
+          "top_hits": [
+            "DOC-HR-007 | Rating Scale",
+            "DOC-HR-007 | Review Cycles",
+            "DOC-HR-007 | Performance Improvement Plan"
+          ]
+        },
+        {
+          "qid": "H08",
+          "category": "exact_fact",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "ndcg@5": 1.0,
+            "mrr@10": 1.0,
+            "recall@1": 1.0
+          },
+          "top1_score": 0.603063,
+          "latency_ms": 24.819,
+          "top_hits": [
+            "DOC-ENG-001 | Pagination",
+            "DOC-ENG-001 | Rate Limiting",
+            "DOC-ENG-001 | Error Format"
+          ]
+        },
+        {
+          "qid": "H09",
+          "category": "paraphrase",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "ndcg@5": 1.0,
+            "mrr@10": 1.0,
+            "recall@1": 1.0
+          },
+          "top1_score": 0.561548,
+          "latency_ms": 29.825,
+          "top_hits": [
+            "DOC-HR-009 | WORKING ON A HOLIDAY",
+            "DOC-HR-009 | FIXED HOLIDAYS",
+            "DOC-HR-009 | OPTIONAL HOLIDAYS"
+          ]
+        },
+        {
+          "qid": "H10",
+          "category": "multi_section",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 0.5,
+            "precision@5": 0.4,
+            "ndcg@5": 0.6131471927654584,
+            "mrr@10": 1.0,
+            "recall@1": 0.5
+          },
+          "top1_score": 0.364045,
+          "latency_ms": 17.786,
+          "top_hits": [
+            "DOC-HR-001 | 10. Leaving the Company",
+            "DOC-HR-001 | 10. Leaving the Company",
+            "DOC-HR-005 | First Week Checklist"
+          ]
+        },
+        {
+          "qid": "H11",
+          "category": "exact_fact",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "ndcg@5": 1.0,
+            "mrr@10": 1.0,
+            "recall@1": 1.0
+          },
+          "top1_score": 0.52254,
+          "latency_ms": 21.191,
+          "top_hits": [
+            "DOC-LEG-002 | Retention Periods",
+            "DOC-LEG-003 | 8. Records",
+            "DOC-LEG-003 | 6. Investigation Process"
+          ]
+        },
+        {
+          "qid": "H12",
+          "category": "unanswerable",
+          "answerable": false,
+          "metrics": {},
+          "top1_score": 0.285975,
+          "latency_ms": 18.437,
+          "top_hits": [
+            "DOC-HR-005 | Before Day 1",
+            "DOC-HR-005 | Mandatory Training",
+            "DOC-HR-005 | First Week Checklist"
+          ]
+        },
+        {
+          "qid": "H13",
+          "category": "unanswerable",
+          "answerable": false,
+          "metrics": {},
+          "top1_score": 0.371484,
+          "latency_ms": 16.741,
+          "top_hits": [
+            "DOC-IT-005 | How do I connect to Wi-Fi in the office?",
+            "DOC-HR-005 | Day 1",
+            "DOC-HR-001 | 2. Working Hours and Attendance"
+          ]
+        },
+        {
+          "qid": "H14",
+          "category": "restricted",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "ndcg@5": 0.6309297535714574,
+            "mrr@10": 0.5,
+            "recall@1": 0.0
+          },
+          "top1_score": 0.644305,
+          "latency_ms": 17.194,
+          "top_hits": [
+            "DOC-HR-008 | Annual Fixed Pay Ranges (INR lakh per annum)",
+            "DOC-HR-008 | Variable Pay",
+            "DOC-HR-008 | Confidentiality"
+          ]
+        },
+        {
+          "qid": "H15",
+          "category": "versioning",
+          "answerable": true,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "ndcg@5": 0.8262346571285599,
+            "mrr@10": 1.0,
+            "recall@1": 0.5
+          },
+          "top1_score": 0.759059,
+          "latency_ms": 21.303,
+          "top_hits": [
+            "DOC-HR-002 | 3. Casual Leave",
+            "DOC-HR-001 | 4. Leave and Holidays",
+            "DOC-HR-002 | 2. Annual Leave"
+          ]
+        }
+      ],
+      "index": {
+        "name": "structure-200-40",
+        "strategy": "structure",
+        "chunk_size": 200,
+        "overlap": 40,
+        "context": true,
+        "chunks": 204,
+        "truncated_chunks": 0,
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "dimension": 384
+      }
+    }
+  }
+}

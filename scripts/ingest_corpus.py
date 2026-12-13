@@ -60,6 +60,7 @@ def main(argv: list[str] | None = None) -> int:
             created_on=entry.created_on,
             updated_on=entry.updated_on,
             external_id=entry.doc_id,
+            lifecycle_status="superseded" if entry.status == "superseded" else "active",
             extra={
                 "manifest_status": entry.status,
                 "supersedes": entry.supersedes,

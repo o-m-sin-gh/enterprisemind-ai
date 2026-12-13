@@ -132,15 +132,15 @@ response + metrics.
 |---|---|---|---|
 | 1 | Document ingestion (validate, dedupe, parse, clean, structure, status) | 1 | Implemented |
 | 2 | 20–30 synthetic enterprise documents with manifest | 1 | Implemented (24) |
-| 3 | Token-aware chunking | 2 | Planned |
-| 4 | Sentence Transformer embeddings (all-MiniLM-L6-v2 baseline) | 2 | Planned |
-| 5 | PostgreSQL + pgvector storage | 1–2 | DB + extension implemented; vectors planned |
+| 3 | Token-aware chunking | 2 | Implemented |
+| 4 | Sentence Transformer embeddings (all-MiniLM-L6-v2 baseline) | 2 | Implemented |
+| 5 | PostgreSQL + pgvector storage | 1–2 | Implemented |
 | 6 | Keyword search | 3 | Planned |
-| 7 | Semantic search | 2 | Planned |
+| 7 | Semantic search | 2 | Implemented and evaluated |
 | 8 | Hybrid retrieval (RRF) | 3 | Planned |
 | 9 | Cross-encoder reranking | 3 | Planned |
 | 10 | Gemini RAG with verified citations | 4 | Planned |
-| 11 | ≥50 reviewed retrieval evaluation queries + metrics | 2–3 | Design done (section 9) |
+| 11 | ≥50 reviewed retrieval evaluation queries + metrics | 2–3 | Implemented (60 questions) |
 | 12 | FastAPI endpoints | 1+ | Document endpoints implemented |
 | 13 | Basic React chat UI | 9 (minimal version earlier) | Planned |
 | 14 | Automated tests | 1+ | Implemented for Phase 1 |

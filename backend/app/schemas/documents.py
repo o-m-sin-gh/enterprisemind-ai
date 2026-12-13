@@ -36,6 +36,7 @@ class DocumentOut(BaseModel):
     doc_created_on: date | None
     doc_updated_on: date | None
     status: str
+    lifecycle_status: str
     error: str | None
     page_count: int | None
     section_count: int
@@ -62,6 +63,8 @@ class UploadOut(BaseModel):
     status: str
     duplicate: bool
     error: str | None = None
+    indexed_chunks: int | None = None
+    index_error: str | None = None
     section_count: int
     token_count: int
     timings_ms: dict[str, float]
@@ -84,6 +87,12 @@ class StatusOut(BaseModel):
     status: str
     error: str | None
     latest_job: JobOut | None
+
+
+class ReindexOut(BaseModel):
+    document_id: str
+    index: str
+    chunks: int
 
 
 class ErrorOut(BaseModel):

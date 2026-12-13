@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T01:01:33.912723+00:00",
+  "generated_at": "2026-12-13T12:31:09.577880+00:00",
   "app_version": "0.1.0",
   "corpus_version": "0.1.0",
   "database_dialect": "postgresql",
@@ -13,23 +13,23 @@
   "ingested_this_run": 24,
   "duplicates_skipped": 0,
   "failed": [],
-  "sections_total": 202,
-  "tokens_total_regex_approx": 7828,
+  "sections_total": 204,
+  "tokens_total_regex_approx": 7808,
   "per_document_ms": {
-    "mean": 9.78,
-    "median": 8.14,
-    "max": 23.88
+    "mean": 13.65,
+    "median": 10.89,
+    "max": 33.57
   },
-  "wall_clock_s": 0.448,
+  "wall_clock_s": 0.651,
   "documents": [
     {
       "doc_id": "DOC-HR-001",
       "file": "employee_handbook.pdf",
       "status": "completed",
       "duplicate": false,
-      "sections": 14,
-      "tokens": 577,
-      "total_ms": 23.884,
+      "sections": 16,
+      "tokens": 557,
+      "total_ms": 33.568,
       "error": null
     },
     {
@@ -39,7 +39,7 @@
       "duplicate": false,
       "sections": 12,
       "tokens": 516,
-      "total_ms": 8.552,
+      "total_ms": 10.738,
       "error": null
     },
     {
@@ -49,7 +49,7 @@
       "duplicate": false,
       "sections": 5,
       "tokens": 157,
-      "total_ms": 6.933,
+      "total_ms": 9.495,
       "error": null
     },
     {
@@ -59,7 +59,7 @@
       "duplicate": false,
       "sections": 8,
       "tokens": 329,
-      "total_ms": 6.805,
+      "total_ms": 8.564,
       "error": null
     },
     {
@@ -69,7 +69,7 @@
       "duplicate": false,
       "sections": 9,
       "tokens": 340,
-      "total_ms": 13.035,
+      "total_ms": 16.64,
       "error": null
     },
     {
@@ -79,7 +79,7 @@
       "duplicate": false,
       "sections": 9,
       "tokens": 262,
-      "total_ms": 7.598,
+      "total_ms": 11.346,
       "error": null
     },
     {
@@ -89,7 +89,7 @@
       "duplicate": false,
       "sections": 7,
       "tokens": 241,
-      "total_ms": 9.242,
+      "total_ms": 10.233,
       "error": null
     },
     {
@@ -99,7 +99,7 @@
       "duplicate": false,
       "sections": 5,
       "tokens": 363,
-      "total_ms": 9.971,
+      "total_ms": 9.568,
       "error": null
     },
     {
@@ -109,7 +109,7 @@
       "duplicate": false,
       "sections": 5,
       "tokens": 211,
-      "total_ms": 9.041,
+      "total_ms": 10.193,
       "error": null
     },
     {
@@ -119,7 +119,7 @@
       "duplicate": false,
       "sections": 11,
       "tokens": 440,
-      "total_ms": 16.163,
+      "total_ms": 24.006,
       "error": null
     },
     {
@@ -129,7 +129,7 @@
       "duplicate": false,
       "sections": 9,
       "tokens": 198,
-      "total_ms": 8.855,
+      "total_ms": 14.028,
       "error": null
     },
     {
@@ -139,7 +139,7 @@
       "duplicate": false,
       "sections": 12,
       "tokens": 454,
-      "total_ms": 14.443,
+      "total_ms": 25.434,
       "error": null
     },
     {
@@ -149,7 +149,7 @@
       "duplicate": false,
       "sections": 7,
       "tokens": 309,
-      "total_ms": 6.502,
+      "total_ms": 11.161,
       "error": null
     },
     {
@@ -159,7 +159,7 @@
       "duplicate": false,
       "sections": 8,
       "tokens": 323,
-      "total_ms": 7.734,
+      "total_ms": 12.606,
       "error": null
     },
     {
@@ -169,7 +169,7 @@
       "duplicate": false,
       "sections": 7,
       "tokens": 363,
-      "total_ms": 6.765,
+      "total_ms": 10.861,
       "error": null
     },
     {
@@ -179,7 +179,7 @@
       "duplicate": false,
       "sections": 9,
       "tokens": 379,
-      "total_ms": 6.971,
+      "total_ms": 12.936,
       "error": null
     },
     {
@@ -189,7 +189,7 @@
       "duplicate": false,
       "sections": 7,
       "tokens": 289,
-      "total_ms": 7.326,
+      "total_ms": 10.105,
       "error": null
     },
     {
@@ -199,7 +199,7 @@
       "duplicate": false,
       "sections": 7,
       "tokens": 306,
-      "total_ms": 6.499,
+      "total_ms": 10.47,
       "error": null
     },
     {
@@ -209,7 +209,7 @@
       "duplicate": false,
       "sections": 8,
       "tokens": 227,
-      "total_ms": 6.437,
+      "total_ms": 11.16,
       "error": null
     },
     {
@@ -219,7 +219,7 @@
       "duplicate": false,
       "sections": 7,
       "tokens": 231,
-      "total_ms": 6.173,
+      "total_ms": 10.351,
       "error": null
     },
     {
@@ -229,7 +229,7 @@
       "duplicate": false,
       "sections": 9,
       "tokens": 288,
-      "total_ms": 7.198,
+      "total_ms": 10.912,
       "error": null
     },
     {
@@ -239,7 +239,7 @@
       "duplicate": false,
       "sections": 8,
       "tokens": 325,
-      "total_ms": 9.342,
+      "total_ms": 10.211,
       "error": null
     },
     {
@@ -249,7 +249,7 @@
       "duplicate": false,
       "sections": 10,
       "tokens": 343,
-      "total_ms": 20.166,
+      "total_ms": 22.235,
       "error": null
     },
     {
@@ -259,7 +259,7 @@
       "duplicate": false,
       "sections": 9,
       "tokens": 357,
-      "total_ms": 9.081,
+      "total_ms": 10.716,
       "error": null
     }
   ]

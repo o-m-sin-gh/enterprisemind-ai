@@ -48,6 +48,10 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     log_json: bool = True
     ingestion_config_path: Path = PROJECT_ROOT / "configs" / "ingestion.yaml"
+    # Retrieval (Phase 2). The model id is configuration, never hard-coded in services.
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_device: str = "cpu"
+    auto_index_on_upload: bool = True
 
     @property
     def max_upload_bytes(self) -> int:

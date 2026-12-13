@@ -1,0 +1,276 @@
+# Retrieval evaluation set v1 (corpus 0.1.0). Written BEFORE any retrieval code existed.
+# Relevance is labelled per section (doc_id + section heading as extracted), so labels
+# survive re-chunking. grade 2 = directly answers, 1 = partially relevant / supporting.
+# Leakage rule: no section labelled in a held-out question is labelled in any dev question
+# (checked by tests/test_eval_dataset.py). Tune on dev only; run held-out once per phase.
+version: "1.0"
+corpus_version: "0.1.0"
+author: "manual (project author), reviewed 2026-12-13"
+questions:
+  # ------------------------------------------------------------------ dev: exact_fact
+  - {qid: D01, split: dev, category: exact_fact, required_access: internal, answerable: true,
+     question: "What does VPN error 809 mean and how do I fix it?",
+     relevant: [{doc_id: DOC-IT-002, section: "Error VPN-809: Connection could not be established", grade: 2}],
+     key_facts: ["UDP 500/4500 blocked", "switch from IPsec to SSL mode (TCP 443)"]}
+  - {qid: D02, split: dev, category: exact_fact, required_access: internal, answerable: true,
+     question: "What is the first response time for a P1 incident?",
+     relevant: [{doc_id: DOC-IT-001, section: "Ticket Priorities and Service Levels", grade: 2}],
+     key_facts: ["15 minutes", "resolution target 4 hours"]}
+  - {qid: D03, split: dev, category: exact_fact, required_access: internal, answerable: true,
+     question: "Which phone extension reaches the IT service desk?",
+     relevant: [{doc_id: DOC-IT-001, section: "How to Get Help", grade: 2},
+                {doc_id: DOC-HR-001, section: "11. Getting Help", grade: 1}],
+     key_facts: ["extension 4357 (HELP)"]}
+  - {qid: D04, split: dev, category: exact_fact, required_access: internal, answerable: true,
+     question: "After how many wrong password attempts is an account locked?",
+     relevant: [{doc_id: DOC-IT-003, section: "ACCOUNT LOCKOUT", grade: 2}],
+     key_facts: ["5 consecutive failed attempts", "auto unlock after 30 minutes"]}
+  - {qid: D05, split: dev, category: exact_fact, required_access: internal, answerable: true,
+     question: "What is the minimum password length?",
+     relevant: [{doc_id: DOC-IT-003, section: "PASSWORD REQUIREMENTS", grade: 2},
+                {doc_id: DOC-SEC-001, section: "3. Identity and Authentication", grade: 2}],
+     key_facts: ["14 characters"]}
+  - {qid: D06, split: dev, category: exact_fact, required_access: public, answerable: true,
+     question: "Up to what value can I accept a gift from a business partner?",
+     relevant: [{doc_id: DOC-LEG-001, section: "Gifts and Hospitality", grade: 2}],
+     key_facts: ["INR 2,000", "declare above that within 5 working days"]}
+  - {qid: D07, split: dev, category: exact_fact, required_access: internal, answerable: true,
+     question: "What is the nightly hotel cap in metro cities?",
+     relevant: [{doc_id: DOC-FIN-001, section: "5. Hotel Accommodation", grade: 2}],
+     key_facts: ["INR 7,000 including taxes"]}
+  - {qid: D08, split: dev, category: exact_fact, required_access: internal, answerable: true,
+     question: "VPN-1001 fix",
+     relevant: [{doc_id: DOC-IT-002, section: "Error VPN-1001: Device certificate expired", grade: 2}],
+     key_facts: ["renew device certificate in Company Portal", "certificates valid 12 months"]}
+  - {qid: D09, split: dev, category: exact_fact, required_access: internal, answerable: true,
+     question: "What number do I call to reach the security operations centre?",
+     relevant: [{doc_id: DOC-SEC-002, section: "How to Report", grade: 2},
+                {doc_id: DOC-SEC-003, section: "Emergency Contacts", grade: 1},
+                {doc_id: DOC-HR-001, section: "11. Getting Help", grade: 1}],
+     key_facts: ["extension 7110, 24x7"]}
+  - {qid: D10, split: dev, category: exact_fact, required_access: internal, answerable: true,
+     question: "Which open-source licences can be used without a legal review?",
+     relevant: [{doc_id: DOC-IT-004, section: "Open-Source Software", grade: 2}],
+     key_facts: ["MIT, Apache-2.0, BSD", "GPL/AGPL need Legal review"]}
+  # ------------------------------------------------------------------ dev: paraphrase
+  - {qid: D11, split: dev, category: paraphrase, required_access: internal, answerable: true,
+     question: "Am I allowed to work from home on Wednesdays?",
+     relevant: [{doc_id: DOC-HR-004, section: "Hybrid Work Model", grade: 2},
+                {doc_id: DOC-HR-001, section: "3. Hybrid Work", grade: 1}],
+     key_facts: ["Tuesday and Wednesday are anchor days in the office"]}
+  - {qid: D12, split: dev, category: paraphrase, required_access: internal, answerable: true,
+     question: "How much do I get each day for meals on an overseas business trip?",
+     relevant: [{doc_id: DOC-FIN-001, section: "6. Daily Allowance (Per Diem)", grade: 2}],
+     key_facts: ["USD 60 per day", "reduced 50% if meals provided"]}
+  - {qid: D13, split: dev, category: paraphrase, required_access: internal, answerable: true,
+     question: "My email client won't stop prompting me for credentials",
+     relevant: [{doc_id: DOC-IT-005, section: "My Outlook keeps asking for my password. What should I do?", grade: 2}],
+     key_facts: ["sign out of Office apps, restart, sign in", "P3 ticket if it continues"]}
+  - {qid: D14, split: dev, category: paraphrase, required_access: internal, answerable: true,
+     question: "Is my mother covered under the company medical insurance?",
+     relevant: [{doc_id: DOC-HR-006, section: "WHO IS COVERED BY HEALTH INSURANCE?", grade: 2},
+                {doc_id: DOC-HR-001, section: "5.2 Health Insurance", grade: 1}],
+     key_facts: ["parents can be added at employee cost in January enrolment"]}
+  - {qid: D15, split: dev, category: paraphrase, required_access: internal, answerable: true,
+     question: "I got a strange email asking me to click a link. What should I do?",
+     relevant: [{doc_id: DOC-IT-005, section: "What should I do if I receive a suspicious email?", grade: 2},
+                {doc_id: DOC-SEC-002, section: "How to Report", grade: 2},
+                {doc_id: DOC-SEC-002, section: "What To Do and Not Do", grade: 1}],
+     key_facts: ["don't click", "use Report Phishing button"]}
+  - {qid: D16, split: dev, category: paraphrase, required_access: internal, answerable: true,
+     question: "Can I paste customer data into a public chatbot like ChatGPT?",
+     relevant: [{doc_id: DOC-SEC-001, section: "7. Acceptable Use of AI Tools", grade: 2},
+                {doc_id: DOC-LEG-002, section: "Use of AI Tools", grade: 2}],
+     key_facts: ["no Confidential/Restricted or customer personal data in public AI tools"]}
+  - {qid: D17, split: dev, category: paraphrase, required_access: internal, answerable: true,
+     question: "When will I get my money back after my expense claim is approved?",
+     relevant: [{doc_id: DOC-FIN-002, section: "HOW LONG DOES REIMBURSEMENT TAKE?", grade: 2},
+                {doc_id: DOC-FIN-001, section: "8. Claim Submission", grade: 1}],
+     key_facts: ["within 10 working days of final approval"]}
+  - {qid: D18, split: dev, category: paraphrase, required_access: internal, answerable: true,
+     question: "Can I spend a few weeks working from another country?",
+     relevant: [{doc_id: DOC-HR-004, section: "Working From Abroad", grade: 2}],
+     key_facts: ["max 20 working days/year", "HR + Security approval 10 working days before"]}
+  - {qid: D19, split: dev, category: paraphrase, required_access: public, answerable: true,
+     question: "How can I report my manager for fraud without revealing my name?",
+     relevant: [{doc_id: DOC-LEG-003, section: "3. Reporting Channels", grade: 2},
+                {doc_id: DOC-LEG-003, section: "4. Confidentiality and Anonymity", grade: 2},
+                {doc_id: DOC-LEG-001, section: "Speaking Up", grade: 1}],
+     key_facts: ["anonymous ethics hotline 24x7", "Audit Committee chair for senior management"]}
+  - {qid: D20, split: dev, category: paraphrase, required_access: internal, answerable: true,
+     question: "How often are company laptops replaced?",
+     relevant: [{doc_id: DOC-IT-006, section: "Refresh Cycle", grade: 2},
+                {doc_id: DOC-IT-005, section: "How long does it take to get a new laptop?", grade: 1}],
+     key_facts: ["every 4 years"]}
+  # ------------------------------------------------------------------ dev: multi_section
+  - {qid: D21, split: dev, category: multi_section, required_access: internal, answerable: true,
+     question: "How many annual leave days do employees get, and what is the approval process?",
+     relevant: [{doc_id: DOC-HR-002, section: "2. Annual Leave", grade: 2},
+                {doc_id: DOC-HR-002, section: "6. Leave Approval Process", grade: 2}],
+     key_facts: ["18 days", "OrbitHR, manager within 3 working days, escalation to skip-level"]}
+  - {qid: D22, split: dev, category: multi_section, required_access: internal, answerable: true,
+     question: "What should I do if my work laptop is stolen?",
+     relevant: [{doc_id: DOC-IT-006, section: "Loss or Theft", grade: 2},
+                {doc_id: DOC-SEC-002, section: "How to Report", grade: 1}],
+     key_facts: ["report to IT within 24 hours", "police report", "report to Security"]}
+  - {qid: D23, split: dev, category: multi_section, required_access: internal, answerable: true,
+     question: "What is the deadline for a travel claim and which receipts do I need?",
+     relevant: [{doc_id: DOC-FIN-001, section: "8. Claim Submission", grade: 2},
+                {doc_id: DOC-FIN-002, section: "DO I NEED RECEIPTS?", grade: 2},
+                {doc_id: DOC-FIN-002, section: "WHAT IS THE DEADLINE FOR SUBMITTING A CLAIM?", grade: 1}],
+     key_facts: ["30 days", "receipts above INR 500"]}
+  - {qid: D24, split: dev, category: multi_section, required_access: internal, answerable: true,
+     question: "What do new joiners have to complete during their first month?",
+     relevant: [{doc_id: DOC-HR-005, section: "Mandatory Training", grade: 2},
+                {doc_id: DOC-HR-005, section: "First Week Checklist", grade: 2}],
+     key_facts: ["4 mandatory courses within 30 days", "first-week checklist"]}
+  - {qid: D25, split: dev, category: multi_section, required_access: internal, answerable: true,
+     question: "How does the appraisal cycle work and how does it affect my salary increase?",
+     relevant: [{doc_id: DOC-HR-007, section: "Review Cycles", grade: 2},
+                {doc_id: DOC-HR-007, section: "Process Steps", grade: 1},
+                {doc_id: DOC-HR-007, section: "Link to Compensation", grade: 2}],
+     key_facts: ["October mid-year, April annual", "revision from 1 July based on April rating"]}
+  - {qid: D26, split: dev, category: multi_section, required_access: internal, answerable: true,
+     question: "I lost the phone with my authenticator app. How do I get back into my account?",
+     relevant: [{doc_id: DOC-IT-003, section: "LOST MFA DEVICE", grade: 2},
+                {doc_id: DOC-IT-003, section: "ASSISTED RESET BY THE SERVICE DESK", grade: 2}],
+     key_facts: ["report lost device", "assisted reset via ext 4357 with manager confirmation"]}
+  - {qid: D27, split: dev, category: multi_section, required_access: internal, answerable: true,
+     question: "What are the rules for using my personal phone for work?",
+     relevant: [{doc_id: DOC-IT-006, section: "Bring Your Own Device (BYOD)", grade: 2},
+                {doc_id: DOC-IT-005, section: "Can I use my personal phone for work email?", grade: 2}],
+     key_facts: ["MDM enrolment via Company Portal", "personal laptops not allowed"]}
+  # ------------------------------------------------------------------ dev: versioning / similar terms
+  - {qid: D28, split: dev, category: versioning, required_access: internal, answerable: true,
+     question: "How many unused annual leave days can roll over to next year?",
+     relevant: [{doc_id: DOC-HR-002, section: "2.1 Carry Forward", grade: 2}],
+     key_facts: ["10 days (v3.0); archived v2.1 said 8 and must not be used"]}
+  - {qid: D29, split: dev, category: versioning, required_access: internal, answerable: true,
+     question: "How many sick days do we get per year?",
+     relevant: [{doc_id: DOC-HR-002, section: "4. Sick Leave", grade: 2}],
+     key_facts: ["12 days (v3.0; archived v2.1 said 10)", "certificate after 2 consecutive days"]}
+  - {qid: D30, split: dev, category: versioning, required_access: internal, answerable: true,
+     question: "Can unused annual leave be converted to cash?",
+     relevant: [{doc_id: DOC-HR-002, section: "2.2 Encashment", grade: 2}],
+     key_facts: ["up to 5 days at year end (archived v2.1 did not allow encashment)"]}
+  - {qid: D31, split: dev, category: versioning, required_access: internal, answerable: true,
+     question: "When can new employees start using their annual leave?",
+     relevant: [{doc_id: DOC-HR-002, section: "2.3 Employees on Probation", grade: 2}],
+     key_facts: ["after 3 months of service"]}
+  - {qid: D32, split: dev, category: versioning, required_access: internal, answerable: true,
+     question: "How long is the probation period?",
+     relevant: [{doc_id: DOC-HR-005, section: "Probation", grade: 2},
+                {doc_id: DOC-HR-001, section: "9. Probation and Confirmation", grade: 2}],
+     key_facts: ["6 months, extendable once by up to 3 months"]}
+  - {qid: D33, split: dev, category: versioning, required_access: internal, answerable: true,
+     question: "Is there a cap on how many lost receipts I can declare?",
+     relevant: [{doc_id: DOC-FIN-002, section: "WHAT HAPPENS IF I LOSE A RECEIPT?", grade: 2}],
+     key_facts: ["2 lost-receipt declarations per quarter"]}
+  # ------------------------------------------------------------------ dev: ambiguous
+  - {qid: D34, split: dev, category: ambiguous, required_access: internal, answerable: true,
+     question: "What is the limit?",
+     relevant: [{doc_id: DOC-FIN-001, section: "5. Hotel Accommodation", grade: 1},
+                {doc_id: DOC-LEG-001, section: "Gifts and Hospitality", grade: 1},
+                {doc_id: DOC-FIN-002, section: "CAN I CLAIM CLIENT ENTERTAINMENT?", grade: 1},
+                {doc_id: DOC-HR-004, section: "Working From Abroad", grade: 1}],
+     key_facts: ["should trigger a clarifying question in Phase 4"]}
+  - {qid: D35, split: dev, category: ambiguous, required_access: internal, answerable: true,
+     question: "How do I reset it?",
+     relevant: [{doc_id: DOC-IT-003, section: "SELF-SERVICE RESET", grade: 1},
+                {doc_id: DOC-IT-005, section: "My Outlook keeps asking for my password. What should I do?", grade: 1}],
+     key_facts: ["should trigger a clarifying question"]}
+  - {qid: D36, split: dev, category: ambiguous, required_access: internal, answerable: true,
+     question: "Who approves it?",
+     relevant: [{doc_id: DOC-HR-002, section: "6. Leave Approval Process", grade: 1},
+                {doc_id: DOC-FIN-002, section: "WHO APPROVES MY CLAIM?", grade: 1},
+                {doc_id: DOC-FIN-001, section: "2. Travel Approval", grade: 1}],
+     key_facts: ["should trigger a clarifying question"]}
+  - {qid: D37, split: dev, category: ambiguous, required_access: internal, answerable: true,
+     question: "What's the deadline?",
+     relevant: [{doc_id: DOC-FIN-002, section: "WHAT IS THE DEADLINE FOR SUBMITTING A CLAIM?", grade: 1},
+                {doc_id: DOC-HR-009, section: "OPTIONAL HOLIDAYS", grade: 1},
+                {doc_id: DOC-FIN-001, section: "8. Claim Submission", grade: 1}],
+     key_facts: ["should trigger a clarifying question"]}
+  # ------------------------------------------------------------------ dev: unanswerable
+  - {qid: D38, split: dev, category: unanswerable, required_access: internal, answerable: false,
+     question: "What is the parking reimbursement rate at the office?", relevant: [], key_facts: []}
+  - {qid: D39, split: dev, category: unanswerable, required_access: internal, answerable: false,
+     question: "How many stock options do engineers receive?", relevant: [], key_facts: []}
+  - {qid: D40, split: dev, category: unanswerable, required_access: internal, answerable: false,
+     question: "What is on the cafeteria menu on Fridays?", relevant: [], key_facts: []}
+  - {qid: D41, split: dev, category: unanswerable, required_access: internal, answerable: false,
+     question: "How do I apply for a company car lease?", relevant: [], key_facts: []}
+  - {qid: D42, split: dev, category: unanswerable, required_access: internal, answerable: false,
+     question: "Can I bring my dog to the office?", relevant: [], key_facts: []}
+  # ------------------------------------------------------------------ dev: restricted
+  - {qid: D43, split: dev, category: restricted, required_access: restricted, answerable: true,
+     question: "What is the salary range for band 4?",
+     relevant: [{doc_id: DOC-HR-008, section: "Annual Fixed Pay Ranges (INR lakh per annum)", grade: 2}],
+     key_facts: ["18.0 to 30.0 lakh"]}
+  - {qid: D44, split: dev, category: restricted, required_access: restricted, answerable: true,
+     question: "What is the merit budget for the 2025 salary revision?",
+     relevant: [{doc_id: DOC-HR-008, section: "Salary Revision Guidelines 2025", grade: 2}],
+     key_facts: ["8% of fixed payroll"]}
+  - {qid: D45, split: dev, category: restricted, required_access: confidential, answerable: true,
+     question: "Within how many hours must a reportable incident be reported to CERT-In?",
+     relevant: [{doc_id: DOC-SEC-003, section: "Phase 4: Notification", grade: 2}],
+     key_facts: ["6 hours"]}
+  # ------------------------------------------------------------------ held-out (do not tune on these)
+  - {qid: H01, split: heldout, category: exact_fact, required_access: internal, answerable: true,
+     question: "The VPN says no IP address was assigned. What should I try?",
+     relevant: [{doc_id: DOC-IT-002, section: "Error VPN-720: No IP address assigned", grade: 2}],
+     key_facts: ["restart laptop", "Reset VPN adapter in Company Portal"]}
+  - {qid: H02, split: heldout, category: exact_fact, required_access: internal, answerable: true,
+     question: "How long is paternity leave?",
+     relevant: [{doc_id: DOC-HR-002, section: "5. Parental and Family Leave", grade: 2}],
+     key_facts: ["10 working days within 6 months"]}
+  - {qid: H03, split: heldout, category: paraphrase, required_access: internal, answerable: true,
+     question: "What rate per kilometre is paid if I drive my own car for work?",
+     relevant: [{doc_id: DOC-FIN-001, section: "7. Local Transport", grade: 2}],
+     key_facts: ["INR 12/km car, INR 6/km two-wheeler"]}
+  - {qid: H04, split: heldout, category: exact_fact, required_access: internal, answerable: true,
+     question: "After how many idle minutes does the laptop screen lock?",
+     relevant: [{doc_id: DOC-SEC-001, section: "4. Device Security", grade: 2}],
+     key_facts: ["5 minutes"]}
+  - {qid: H05, split: heldout, category: paraphrase, required_access: internal, answerable: true,
+     question: "Can developers get admin rights on their machines?",
+     relevant: [{doc_id: DOC-IT-004, section: "Local Administrator Rights", grade: 2}],
+     key_facts: ["time-limited elevation up to 8 hours, logged"]}
+  - {qid: H06, split: heldout, category: paraphrase, required_access: public, answerable: true,
+     question: "How long does an ethics complaint investigation normally take?",
+     relevant: [{doc_id: DOC-LEG-003, section: "6. Investigation Process", grade: 2}],
+     key_facts: ["acknowledged in 5 working days", "normally completed within 45 days"]}
+  - {qid: H07, split: heldout, category: paraphrase, required_access: internal, answerable: true,
+     question: "What happens if I get the lowest rating in my yearly review?",
+     relevant: [{doc_id: DOC-HR-007, section: "Performance Improvement Plan", grade: 2}],
+     key_facts: ["60-day PIP"]}
+  - {qid: H08, split: heldout, category: exact_fact, required_access: internal, answerable: true,
+     question: "What is the maximum page size for list endpoints in our APIs?",
+     relevant: [{doc_id: DOC-ENG-001, section: "Pagination", grade: 2}],
+     key_facts: ["limit default 20, max 100, cursor-based"]}
+  - {qid: H09, split: heldout, category: paraphrase, required_access: public, answerable: true,
+     question: "I had to work on Diwali. Do I get a day off in return?",
+     relevant: [{doc_id: DOC-HR-009, section: "WORKING ON A HOLIDAY", grade: 2}],
+     key_facts: ["one compensatory day off within 60 days"]}
+  - {qid: H10, split: heldout, category: multi_section, required_access: internal, answerable: true,
+     question: "What do I need to hand back and complete when I resign?",
+     relevant: [{doc_id: DOC-IT-006, section: "Returning Devices", grade: 2},
+                {doc_id: DOC-HR-001, section: "10. Leaving the Company", grade: 2}],
+     key_facts: ["return devices on last day", "handover, exit interview", "settlement within 45 days"]}
+  - {qid: H11, split: heldout, category: exact_fact, required_access: internal, answerable: true,
+     question: "How long is CCTV footage kept?",
+     relevant: [{doc_id: DOC-LEG-002, section: "Retention Periods", grade: 2}],
+     key_facts: ["30 days unless needed for an investigation"]}
+  - {qid: H12, split: heldout, category: unanswerable, required_access: internal, answerable: false,
+     question: "Does the company subsidise gym memberships?", relevant: [], key_facts: []}
+  - {qid: H13, split: heldout, category: unanswerable, required_access: internal, answerable: false,
+     question: "How do I book a meeting room?", relevant: [], key_facts: []}
+  - {qid: H14, split: heldout, category: restricted, required_access: restricted, answerable: true,
+     question: "What share of pay is variable for a band 5 engineering manager?",
+     relevant: [{doc_id: DOC-HR-008, section: "Variable Pay", grade: 2}],
+     key_facts: ["15% for bands 4 and 5"]}
+  - {qid: H15, split: heldout, category: versioning, required_access: internal, answerable: true,
+     question: "How many casual leave days do employees get each year?",
+     relevant: [{doc_id: DOC-HR-002, section: "3. Casual Leave", grade: 2},
+                {doc_id: DOC-HR-006, section: "CAN I TAKE CASUAL LEAVE AND ANNUAL LEAVE TOGETHER?", grade: 1}],
+     key_facts: ["8 days (v3.0; archived v2.1 said 7)", "max 3 consecutive"]}

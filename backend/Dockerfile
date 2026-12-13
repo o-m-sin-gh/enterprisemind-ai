@@ -8,6 +8,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# CPU-only PyTorch keeps the image small (the default Linux wheel bundles CUDA libraries).
+ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
+RUN pip install torch==2.15.0 --index-url ${TORCH_INDEX_URL}
+
 COPY requirements.txt ./
 RUN pip install -r requirements.txt
 
@@ -25,7 +29,16 @@ RUN pip install --no-deps . \
 
 USER appuser
 ENV EM_STORAGE_DIR=/app/storage/documents \
-    EM_PROJECT_ROOT=/app
+    EM_PROJECT_ROOT=/app \
+    HF_HOME=/home/appuser/.cache/huggingface
+
+# Bake the embedding model into the image so the container works offline.
+# Build with --build-arg PRELOAD_MODEL=false to download it on first use instead.
+ARG PRELOAD_MODEL=true
+ARG EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+RUN if [ "$PRELOAD_MODEL" = "true" ]; then \
+      python -c "from sentence_transformers import SentenceTransformer as S; S('${EMBEDDING_MODEL}')"; \
+    fi
 EXPOSE 8000
 
 HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=5 \

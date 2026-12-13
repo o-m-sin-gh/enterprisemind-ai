@@ -117,13 +117,111 @@ upgrade and downgrade, so every environment reaches the same schema reproducibly
 
 ---
 
+## Phase 2: Semantic retrieval
+
+### Concepts in plain language
+
+**Embeddings.** A model maps text to a list of numbers (here 384) so that texts with similar
+meaning land close together. "How many vacation days do I get?" and "Employees receive 18 days
+of annual leave" share almost no words but end up near each other. Dense = every dimension
+has a value; sparse (TF-IDF/BM25) = one dimension per vocabulary word, mostly zeros.
+
+**Bi-encoder (all-MiniLM-L6-v2).** A 6-layer transformer encodes the query and each chunk
+*separately*; the token vectors are mean-pooled into one vector. Chunks are encoded once at
+indexing time, so a search is one query encoding plus vector comparisons. The trade-off: query
+and chunk never attend to each other, which a cross-encoder (Phase 3) does at a higher cost.
+
+**Similarity measures.** Cosine = angle between vectors (ignores length). Dot product = cosine
+× lengths. Euclidean = straight-line distance. After L2-normalisation all three give the same
+ranking, which is why we normalise and use pgvector's cosine distance `<=>` (= 1 − cosine).
+
+**Tokenizer and input limit.** MiniLM uses WordPiece: "reimbursement" → "rei ##mb ##urse
+##ment", "VPN-809" → "vp ##n - 80 ##9". It reads at most 256 tokens including [CLS]/[SEP]; the
+rest is cut off silently. So chunk size must be measured in *its* tokens, and the brief's
+400–600-token suggestion would be truncated by this model.
+
+**Chunking strategies.** Fixed windows are simple but cut sentences and mix topics. Recursive
+splitting respects paragraphs/sentences. Structure-aware chunks follow headings. Adding a
+"Title > heading path" line tells the embedding where the text lives: "Up to 10 days" alone
+is ambiguous; "Leave Policy > Carry Forward: up to 10 days" is not.
+
+**Exact vs approximate nearest neighbour.** Exact search compares the query with every vector:
+perfect recall, cost grows linearly. ANN indexes (HNSW: a layered proximity graph walked
+greedily; IVFFlat: cluster vectors and only scan the nearest clusters) trade a little recall
+for sub-linear speed. With ~200 chunks exact search is fast, so we keep the exact baseline and
+only add HNSW when measurements justify it, and then report its recall loss against exact.
+
+**Ranking metrics.** Hit@5: was anything relevant in the top 5? Recall@5: what fraction of
+the relevant sections were found? Precision@5: what fraction of the 5 results were relevant?
+MRR: 1/rank of the first relevant result, averaged. nDCG@5: rewards putting the *most*
+relevant results highest, normalised to the ideal ordering.
+
+**Evaluation hygiene.** Questions were written before retrieval existed, split dev/held-out
+by section so no held-out answer location was ever tuned on, and the held-out set was run
+once on the chosen config only.
+
+### Questions and answers
+
+1. **How did you chunk documents, and why that size?**
+   I compared six configs on 40 scored dev questions. Structure-aware chunks of ≤200 MiniLM
+   tokens with a "Title > heading path" prefix scored best on nDCG@5 (0.805) and send only
+   ~225 tokens per query to the LLM versus 565–1,669 for the others. 256/512-token windows
+   exceeded the model's 254-token input and were truncated.
+
+2. **Why all-MiniLM-L6-v2?**
+   Small (~90 MB, 22M parameters), CPU-fast (p95 ≈ 31 ms per query including search), a
+   standard baseline. Its limits (256 tokens, English, smaller capacity) are why BGE-small /
+   E5-small comparisons are planned next, with the same evaluation set.
+
+3. **What is a vector database? How does pgvector work?**
+   A store that can rank rows by vector similarity. pgvector adds a `vector` type and distance
+   operators (`<->` L2, `<#>` negative inner product, `<=>` cosine) to PostgreSQL, plus HNSW and
+   IVFFlat indexes. Because it is Postgres, access filters, joins and transactions sit in
+   the same query as the similarity ranking.
+
+4. **What is HNSW and why didn't you use it?**
+   A multi-layer graph where each vector links to near neighbours; search starts at the sparse
+   top layer and descends greedily. It is approximate. With ~200 chunks an exact scan is
+   already fast, so an ANN index would add recall loss for no measurable gain. I would add it
+   when the corpus reaches tens of thousands of chunks and report recall vs exact.
+
+5. **How do you prevent mixing embeddings from different models?**
+   Every chunk belongs to an index row that fixes model, dimension and chunking config. Queries
+   always filter by index, and the service refuses to query an index built with a different
+   encoder. Changing models means building a new index and switching when it is ready.
+
+6. **How do you make sure restricted documents never appear?**
+   Access filters are WHERE clauses applied before ranking, defaulting to public + internal.
+   The evaluation re-runs all 60 questions with employee access and counts leaks: 0. An
+   integration test checks the same on PostgreSQL.
+
+7. **How did you measure retrieval quality? What were the results?**
+   Section-level graded labels; Hit@5, Recall@5, Precision@5, MRR@10, nDCG@5, latency. Dev:
+   Hit@5 0.975, Recall@5 0.852, MRR@10 0.859, nDCG@5 0.805. Held-out (13 questions, run once):
+   Hit@5 1.0, Recall@5 0.923, MRR@10 0.910. Small sample, so I treat it as a sanity check.
+
+8. **Where does semantic search fail?**
+   Exact identifiers in tables ("first response time for P1" found the right section only at
+   rank 7) and fine-grained sections outranked by general ones. That motivates hybrid search.
+   Also, unanswerable questions can score as high as answerable ones (0.51 vs a 0.29 minimum),
+   so a similarity threshold alone cannot decide abstention.
+
+9. **Why does precision@5 look low (0.285)?**
+   Most questions have one or two relevant sections, so even a perfect system returning one
+   relevant chunk and four others scores 0.2–0.4. Precision matters most for prompt cost,
+   which is why I also report context tokens.
+
+10. **Name a bug the evaluation itself had.**
+    The first latency comparison was unfair: later indexes reused query embeddings cached by
+    the first one, so they looked ~2× faster. The evaluator now clears the cache per index.
+
+---
+
 ## Upcoming phases: questions to answer once implemented
 
-**Phase 2–3 (retrieval):** What are embeddings? Dense vs sparse? Cosine vs dot product vs
-Euclidean, and why normalise? Bi-encoder vs cross-encoder? How did you chunk and why that
-size? How does pgvector search? Exact vs approximate (HNSW, IVFFlat)? TF-IDF and BM25?
-Inverted index? Hybrid retrieval and Reciprocal Rank Fusion? How did you measure Recall@K,
-MRR, nDCG? Did hybrid actually beat each method alone?
+**Phase 3 (hybrid + rerank):** TF-IDF and BM25? Inverted index? Hybrid retrieval and
+Reciprocal Rank Fusion? Bi-encoder vs cross-encoder? Did hybrid actually beat each method
+alone, and what latency did reranking add?
 
 **Phase 4 (RAG):** What is RAG, and why not fine-tune instead? Context-window management?
 Temperature? How do you validate citations? How do you abstain? How do you reduce

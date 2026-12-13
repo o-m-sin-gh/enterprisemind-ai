@@ -8,7 +8,7 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 > All documents and records are **synthetic**. They describe a fictional company
 > ("Orbitra Solutions") and contain no real or confidential company data.
 
-## Current status: Phase 1 complete (foundation + ingestion)
+## Current status: Phase 2 complete (ingestion + semantic search)
 
 | Component | Status |
 |---|---|
@@ -16,12 +16,14 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 | 24-document synthetic corpus + manifest | Implemented |
 | FastAPI document endpoints, `/health`, `/ready` | Implemented and tested |
 | PostgreSQL 16 + pgvector via Docker Compose, Alembic migration | Implemented and verified |
-| Chunking, embeddings, semantic/keyword/hybrid search, reranking | Planned (Phases 2–3) |
+| Token-aware chunking, MiniLM embeddings, pgvector semantic search with access filters | Implemented and evaluated (Phase 2) |
+| Retrieval evaluation set (60 questions) + metrics scripts | Implemented |
+| Keyword/hybrid search, cross-encoder reranking | Planned (Phase 3) |
 | RAG, intent classifier, agents, MCP, auth/RBAC, frontend | Planned (Phases 4–9) |
 
 Measured results live in [reports/RESULTS.md](reports/RESULTS.md). The full plan is in
 [docs/PLANNING.md](docs/PLANNING.md), with the Phase 1 report in
-[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md).
+[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md) and [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md).
 
 ## Quick start on Windows (PowerShell)
 
@@ -43,6 +45,7 @@ docker compose ps                    # both services should show "healthy"
 # Build the PDFs and ingest the corpus inside the API container
 docker compose exec api python scripts/build_corpus.py
 docker compose exec api python scripts/ingest_corpus.py
+docker compose exec api python scripts/build_index.py --name structure-200-40 --strategy structure --size 200 --overlap 40 --activate
 docker compose cp api:/app/reports/ingestion/ingestion_report.json reports/ingestion/
 
 Invoke-RestMethod http://127.0.0.1:8000/ready
@@ -58,6 +61,7 @@ py -3.12 -m venv .venv
 # If activation is blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
+pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU build (smaller)
 pip install -r requirements-dev.txt
 pip install --no-deps -e .
 
@@ -66,6 +70,9 @@ docker compose up -d db              # PostgreSQL + pgvector on 127.0.0.1:5432
 alembic upgrade head                 # create the schema
 python scripts\build_corpus.py       # render the 5 PDFs from data\documents\pdf_sources
 python scripts\ingest_corpus.py      # ingest all 24 documents, write reports\ingestion\ingestion_report.json
+# Build the semantic index (downloads all-MiniLM-L6-v2, ~90 MB, on first run) and evaluate it
+python scripts\build_index.py --name structure-200-40 --strategy structure --size 200 --overlap 40 --activate
+python scripts\evaluate_retrieval.py --split dev
 
 uvicorn app.main:app --app-dir backend --reload
 ```
@@ -88,13 +95,22 @@ Invoke-RestMethod "http://127.0.0.1:8000/api/v1/documents/<id>/status"
 Invoke-RestMethod -Method Delete "http://127.0.0.1:8000/api/v1/documents/<id>"
 ```
 
+Semantic search (PowerShell):
+
+```powershell
+$body = @{ query = "How many annual leave days can I carry forward?"; top_k = 3 } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search/semantic `
+  -ContentType "application/json" -Body $body
+```
+
 Uploading the same bytes again returns HTTP 200 with `"duplicate": true` and the existing
 document ID. Unsupported types return 415, files over the limit 413.
 
 ### Run the tests
 
 ```powershell
-pytest                                # unit + API tests (SQLite, no Docker needed)
+pytest                                # unit + API tests (SQLite, no Docker or model needed)
+$env:EM_RUN_MODEL_TESTS = "1"; pytest -m model   # real embedding-model checks
 
 # Integration test against PostgreSQL + pgvector (needs: docker compose up -d db)
 $env:TEST_DATABASE_URL = "postgresql+psycopg://enterprisemind:change-me-locally@localhost:5432/enterprisemind_test"
@@ -108,7 +124,7 @@ The `enterprisemind_test` database is created automatically the first time the P
 volume is initialised (`scripts/db-init/01-test-db.sql`). The password in `TEST_DATABASE_URL`
 must match `POSTGRES_PASSWORD` in your `.env` (`change-me-locally` in `.env.example`).
 
-## API (Phase 1)
+## API
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -118,7 +134,10 @@ must match `POSTGRES_PASSWORD` in your `.env` (`change-me-locally` in `.env.exam
 | GET | `/api/v1/documents` | List with filters: `department`, `access_level`, `status`, `q`, `limit`, `offset` |
 | GET | `/api/v1/documents/{id}` | Metadata; `include_sections=true` for extracted sections |
 | GET | `/api/v1/documents/{id}/status` | Ingestion status + latest job with per-step timings |
-| DELETE | `/api/v1/documents/{id}` | Delete document, sections, jobs and stored file |
+| DELETE | `/api/v1/documents/{id}` | Delete document, sections, jobs, chunks and stored file |
+| POST | `/api/v1/documents/{id}/reindex` | Re-chunk and re-embed one document into the active (or named) index |
+| POST | `/api/v1/search/semantic` | Dense retrieval: `query`, `top_k`, `index`, `filters` (access levels, departments, documents, superseded) |
+| GET | `/api/v1/search/indexes` | Retrieval indexes with model, chunking config and counts |
 
 Every response carries an `X-Request-ID` header; errors return `{code, message, request_id}`.
 
@@ -142,7 +161,8 @@ docs/                   plan, progress, decisions, interview prep, phase reports
 ## Documentation
 
 - [docs/PLANNING.md](docs/PLANNING.md): requirements, architecture, MVP, stack, datasets, roadmap
-- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md): what Phase 1 delivered, with actual results
+- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md): what each phase delivered, with actual results
+- [reports/retrieval/](reports/retrieval/): retrieval evaluation reports
 - [docs/DECISIONS.md](docs/DECISIONS.md): technical decision log
 - [docs/PROGRESS.md](docs/PROGRESS.md): development progress
 - [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md): concepts and interview questions per phase

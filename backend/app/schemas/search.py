@@ -1,0 +1,68 @@
+from __future__ import annotations
+
+from pydantic import BaseModel, Field
+
+from enterprisemind.db.models import AccessLevel
+
+
+class SearchFiltersIn(BaseModel):
+    access_levels: list[AccessLevel] = Field(
+        default_factory=lambda: [AccessLevel.PUBLIC, AccessLevel.INTERNAL],
+        description=(
+            "Until RBAC (Phase 8) the caller states its clearance; least privilege by default."
+        ),
+    )
+    departments: list[str] | None = None
+    document_ids: list[str] | None = Field(None, description="Internal ids or manifest doc_ids")
+    include_superseded: bool = False
+
+
+class SearchIn(BaseModel):
+    query: str = Field(min_length=1, max_length=1000)
+    top_k: int = Field(5, ge=1, le=50)
+    index: str | None = Field(None, description="Index name; defaults to the active index")
+    filters: SearchFiltersIn = Field(default_factory=SearchFiltersIn)
+
+
+class SearchHitOut(BaseModel):
+    rank: int
+    score: float
+    chunk_id: str
+    document_id: str
+    external_id: str | None
+    title: str
+    department: str
+    access_level: str
+    heading_path: str | None
+    section_headings: list[str]
+    page_start: int | None
+    page_end: int | None
+    content: str
+    context: str
+    content_tokens: int
+
+
+class SearchOut(BaseModel):
+    query: str
+    index: str
+    embedding_model: str
+    hits: list[SearchHitOut]
+    timings_ms: dict[str, float]
+
+
+class IndexOut(BaseModel):
+    name: str
+    embedding_model: str
+    dimension: int
+    chunk_strategy: str
+    chunk_size: int
+    chunk_overlap: int
+    prepend_context: bool
+    status: str
+    is_active: bool
+    document_count: int
+    chunk_count: int
+    truncated_chunk_count: int
+    build_seconds: float | None
+
+    model_config = {"from_attributes": True}

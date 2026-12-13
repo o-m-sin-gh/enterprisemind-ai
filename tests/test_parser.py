@@ -101,3 +101,20 @@ def test_pdf_without_text_reports_no_text(pdf_factory):
     with pytest.raises(ParseError) as exc:
         parse_document(pdf_factory([[]]), ".pdf")
     assert exc.value.code == "no_text_extracted"
+
+
+def test_pdf_bold_body_size_line_becomes_subheading():
+    import pymupdf
+
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((50, 80), "Benefits", fontsize=16)
+    page.insert_text((50, 110), "5.2 Health Insurance", fontsize=11, fontname="hebo")  # bold
+    page.insert_text((50, 130), "A family floater of INR 5 lakh covers employees.", fontsize=11)
+    page.insert_text(
+        (50, 160), "Bold sentence that ends with a period.", fontsize=11, fontname="hebo"
+    )
+    data = doc.tobytes()
+    sections = build_sections(parse_document(data, ".pdf").blocks)
+    assert sections[0].heading_path == "Benefits > 5.2 Health Insurance"
+    assert "Bold sentence that ends with a period." in sections[0].text  # not a heading

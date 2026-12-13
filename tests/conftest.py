@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import subprocess
+import sys
 from pathlib import Path
 
 import pymupdf
@@ -9,7 +11,10 @@ from fastapi.testclient import TestClient
 from enterprisemind.config import PROJECT_ROOT, Settings
 from enterprisemind.db.base import Base
 from enterprisemind.db.session import make_engine, make_session_factory
+from enterprisemind.embeddings.encoder import HashingEncoder
 from enterprisemind.ingestion.pipeline import IngestionService
+from enterprisemind.retrieval.indexing import IndexingService
+from enterprisemind.retrieval.semantic import SemanticRetriever
 
 
 @pytest.fixture
@@ -38,12 +43,34 @@ def service(session_factory, settings: Settings) -> IngestionService:
 
 
 @pytest.fixture
-def client(settings: Settings, session_factory):
+def encoder() -> HashingEncoder:
+    return HashingEncoder()
+
+
+@pytest.fixture
+def indexing(session_factory, encoder) -> IndexingService:
+    return IndexingService(session_factory, encoder)
+
+
+@pytest.fixture
+def retriever(session_factory, indexing) -> SemanticRetriever:
+    return SemanticRetriever(session_factory, indexing)
+
+
+@pytest.fixture
+def client(settings: Settings, session_factory, indexing, retriever):
     from app.main import create_app
     from app.state import AppState
 
     engine = session_factory.kw["bind"]
-    state = AppState(settings, engine, session_factory, IngestionService(session_factory, settings))
+    state = AppState(
+        settings,
+        engine,
+        session_factory,
+        IngestionService(session_factory, settings),
+        indexing,
+        retriever,
+    )
     with TestClient(create_app(settings, state=state)) as c:
         yield c
 
@@ -75,3 +102,18 @@ def make_pdf(
 @pytest.fixture
 def pdf_factory():
     return make_pdf
+
+
+@pytest.fixture(scope="session")
+def built_corpus(tmp_path_factory) -> Path:
+    """Render the PDFs into a temp dir and combine them with the committed MD/TXT files."""
+    out = tmp_path_factory.mktemp("corpus")
+    subprocess.run(
+        [sys.executable, str(PROJECT_ROOT / "scripts" / "build_corpus.py"), "--out-dir", str(out)],
+        check=True,
+        capture_output=True,
+    )
+    for f in ((PROJECT_ROOT / "data" / "documents") / "corpus").iterdir():
+        if f.suffix in {".md", ".txt"}:
+            (out / f.name).write_bytes(f.read_bytes())
+    return out
