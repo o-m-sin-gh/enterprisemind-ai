@@ -1,0 +1,36 @@
+HUMAN RESOURCES FREQUENTLY ASKED QUESTIONS
+
+Synthetic document created for the EnterpriseMind AI demo. Orbitra Solutions is a fictional company.
+Owner: HR Operations. Updated 1 April 2025.
+
+WHERE DO I CHECK MY LEAVE BALANCE?
+
+Your current leave balance is shown on the home page of OrbitHR under "My Leave". Balances are updated on the first working day of each month when monthly annual leave accrual is credited.
+
+WHEN IS SALARY PAID?
+
+Salary is credited on the last working day of each month. Payslips are available in OrbitHR from the first day of the following month.
+
+HOW DO I UPDATE MY BANK ACCOUNT OR ADDRESS?
+
+Update personal details in OrbitHR under "My Profile". Bank account changes take effect from the next payroll cycle if submitted before the 20th of the month.
+
+WHAT IS THE NOTICE PERIOD?
+
+The notice period is 60 days for employees in bands 1 to 4 and 90 days for employees in band 5 and above. Unused annual leave cannot be adjusted against the notice period.
+
+HOW DO I GET AN EMPLOYMENT VERIFICATION LETTER?
+
+Request it in OrbitHR under "Letters". Letters are issued within 2 working days.
+
+WHO IS COVERED BY HEALTH INSURANCE?
+
+The group health insurance is a family floater of INR 5 lakh covering the employee, spouse and up to two children. Parents can be added at the employee's cost during the annual enrolment window in January.
+
+CAN I TAKE CASUAL LEAVE AND ANNUAL LEAVE TOGETHER?
+
+Yes, casual leave may be combined with annual leave, but casual leave on its own is limited to 3 consecutive days.
+
+HOW DO I REFER A CANDIDATE?
+
+Submit referrals in OrbitHR under "Refer a Friend". A referral bonus is paid after the referred employee completes 3 months of service.

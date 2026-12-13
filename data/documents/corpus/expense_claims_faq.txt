@@ -1,0 +1,36 @@
+EXPENSE CLAIMS FREQUENTLY ASKED QUESTIONS
+
+Synthetic document created for the EnterpriseMind AI demo. Orbitra Solutions is a fictional company.
+Owner: Finance (Accounts Payable). Updated 6 January 2025.
+
+WHERE DO I SUBMIT EXPENSE CLAIMS?
+
+All claims are submitted in OrbitExpense, the expense management tool. Paper claims are not accepted.
+
+WHAT IS THE DEADLINE FOR SUBMITTING A CLAIM?
+
+Claims must be submitted within 30 days of the expense date. Claims older than 90 days are rejected automatically.
+
+DO I NEED RECEIPTS?
+
+Yes. An itemised receipt is required for every expense above INR 500. For expenses below INR 500 a self-declaration is enough.
+
+HOW LONG DOES REIMBURSEMENT TAKE?
+
+Approved claims are paid to your salary bank account within 10 working days of final approval.
+
+WHO APPROVES MY CLAIM?
+
+Your reporting manager approves the claim first. Claims above INR 50,000 also require approval from the department head.
+
+IS MY MOBILE PHONE BILL REIMBURSED?
+
+Employees in band 4 and above can claim up to INR 1,500 per month for mobile phone charges.
+
+CAN I CLAIM CLIENT ENTERTAINMENT?
+
+Client entertainment is reimbursed up to INR 3,000 per person per event with prior approval from your manager. Alcohol is not reimbursed.
+
+WHAT HAPPENS IF I LOSE A RECEIPT?
+
+Submit a lost receipt declaration in OrbitExpense. Lost receipt declarations are limited to 2 per quarter.

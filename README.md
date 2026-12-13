@@ -1,0 +1,152 @@
+# EnterpriseMind AI
+
+**Intelligent Enterprise Knowledge and Agentic Automation Platform**: a portfolio project
+that builds, step by step, an enterprise AI system: document ingestion, hybrid retrieval
+with reranking, grounded RAG with citations, a fine-tuned intent classifier, LangGraph
+agents, MCP tools, human approval, evaluation and LLMOps.
+
+> All documents and records are **synthetic**. They describe a fictional company
+> ("Orbitra Solutions") and contain no real or confidential company data.
+
+## Current status: Phase 1 complete (foundation + ingestion)
+
+| Component | Status |
+|---|---|
+| Document ingestion (PDF/TXT/MD): validation, SHA-256 dedupe, parsing, cleaning, structure, status tracking | Implemented and tested |
+| 24-document synthetic corpus + manifest | Implemented |
+| FastAPI document endpoints, `/health`, `/ready` | Implemented and tested |
+| PostgreSQL 16 + pgvector via Docker Compose, Alembic migration | Implemented and verified |
+| Chunking, embeddings, semantic/keyword/hybrid search, reranking | Planned (Phases 2–3) |
+| RAG, intent classifier, agents, MCP, auth/RBAC, frontend | Planned (Phases 4–9) |
+
+Measured results live in [reports/RESULTS.md](reports/RESULTS.md). The full plan is in
+[docs/PLANNING.md](docs/PLANNING.md), with the Phase 1 report in
+[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md).
+
+## Quick start on Windows (PowerShell)
+
+### Prerequisites
+
+- Git
+- Python 3.12 (3.11 also works): <https://www.python.org/downloads/> (tick "Add to PATH")
+- Docker Desktop with the WSL 2 backend, running
+
+### Option A: everything in Docker (fastest)
+
+```powershell
+git clone <your-repo-url> enterprisemind-ai
+cd enterprisemind-ai
+Copy-Item .env.example .env          # edit POSTGRES_PASSWORD if you like
+docker compose up -d --build         # starts PostgreSQL+pgvector and the API (runs migrations)
+docker compose ps                    # both services should show "healthy"
+
+# Build the PDFs and ingest the corpus inside the API container
+docker compose exec api python scripts/build_corpus.py
+docker compose exec api python scripts/ingest_corpus.py
+docker compose cp api:/app/reports/ingestion/ingestion_report.json reports/ingestion/
+
+Invoke-RestMethod http://127.0.0.1:8000/ready
+Start-Process http://127.0.0.1:8000/docs   # interactive OpenAPI docs
+```
+
+### Option B: Python on the host, database in Docker (best for development)
+
+```powershell
+git clone <your-repo-url> enterprisemind-ai
+cd enterprisemind-ai
+py -3.12 -m venv .venv
+# If activation is blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements-dev.txt
+pip install --no-deps -e .
+
+Copy-Item .env.example .env
+docker compose up -d db              # PostgreSQL + pgvector on 127.0.0.1:5432
+alembic upgrade head                 # create the schema
+python scripts\build_corpus.py       # render the 5 PDFs from data\documents\pdf_sources
+python scripts\ingest_corpus.py      # ingest all 24 documents, write reports\ingestion\ingestion_report.json
+
+uvicorn app.main:app --app-dir backend --reload
+```
+
+> If you changed `POSTGRES_PASSWORD` in `.env`, update `EM_DATABASE_URL` to match. The
+> database password is applied only when the Docker volume is first created; to reset it,
+> run `docker compose down -v` (this deletes the local database).
+
+### Try the API
+
+```powershell
+# Upload a document (PowerShell 7+: Invoke-RestMethod -Form; curl.exe works in any version)
+curl.exe -F "file=@data/documents/corpus/vpn_troubleshooting.md;filename=vpn.md" `
+         -F "department=it" -F "access_level=internal" `
+         http://127.0.0.1:8000/api/v1/documents/upload
+
+Invoke-RestMethod "http://127.0.0.1:8000/api/v1/documents?department=hr"
+Invoke-RestMethod "http://127.0.0.1:8000/api/v1/documents/<id>?include_sections=true"
+Invoke-RestMethod "http://127.0.0.1:8000/api/v1/documents/<id>/status"
+Invoke-RestMethod -Method Delete "http://127.0.0.1:8000/api/v1/documents/<id>"
+```
+
+Uploading the same bytes again returns HTTP 200 with `"duplicate": true` and the existing
+document ID. Unsupported types return 415, files over the limit 413.
+
+### Run the tests
+
+```powershell
+pytest                                # unit + API tests (SQLite, no Docker needed)
+
+# Integration test against PostgreSQL + pgvector (needs: docker compose up -d db)
+$env:TEST_DATABASE_URL = "postgresql+psycopg://enterprisemind:change-me-locally@localhost:5432/enterprisemind_test"
+pytest -m integration
+Remove-Item Env:TEST_DATABASE_URL
+
+ruff check .; ruff format --check .   # lint + formatting
+```
+
+The `enterprisemind_test` database is created automatically the first time the Postgres
+volume is initialised (`scripts/db-init/01-test-db.sql`). The password in `TEST_DATABASE_URL`
+must match `POSTGRES_PASSWORD` in your `.env` (`change-me-locally` in `.env.example`).
+
+## API (Phase 1)
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/health` | Liveness |
+| GET | `/ready` | DB connectivity, schema present, pgvector version |
+| POST | `/api/v1/documents/upload` | Multipart upload + metadata (title, department, access_level, version, dates) |
+| GET | `/api/v1/documents` | List with filters: `department`, `access_level`, `status`, `q`, `limit`, `offset` |
+| GET | `/api/v1/documents/{id}` | Metadata; `include_sections=true` for extracted sections |
+| GET | `/api/v1/documents/{id}/status` | Ingestion status + latest job with per-step timings |
+| DELETE | `/api/v1/documents/{id}` | Delete document, sections, jobs and stored file |
+
+Every response carries an `X-Request-ID` header; errors return `{code, message, request_id}`.
+
+**Security note:** authentication and RBAC arrive in Phase 8. Until then the API is for
+local use only, which is why Docker Compose binds ports to `127.0.0.1`.
+
+## Project layout
+
+```
+src/enterprisemind/     core library (config, db, ingestion; retrieval/RAG/agents later)
+backend/app/            FastAPI layer (routers, schemas, dependency injection)
+migrations/             Alembic migrations
+data/documents/         manifest.yaml, corpus/ (MD/TXT + generated PDFs), pdf_sources/
+scripts/                build_corpus.py, ingest_corpus.py, db-init/
+tests/                  pytest suite
+configs/                versioned pipeline configuration
+reports/                measured results only
+docs/                   plan, progress, decisions, interview prep, phase reports
+```
+
+## Documentation
+
+- [docs/PLANNING.md](docs/PLANNING.md): requirements, architecture, MVP, stack, datasets, roadmap
+- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md): what Phase 1 delivered, with actual results
+- [docs/DECISIONS.md](docs/DECISIONS.md): technical decision log
+- [docs/PROGRESS.md](docs/PROGRESS.md): development progress
+- [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md): concepts and interview questions per phase
+
+## License
+
+MIT (see `pyproject.toml`).

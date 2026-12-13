@@ -1,0 +1,266 @@
+{
+  "generated_at": "2026-12-13T01:01:33.912723+00:00",
+  "app_version": "0.1.0",
+  "corpus_version": "0.1.0",
+  "database_dialect": "postgresql",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "processor": "x86_64"
+  },
+  "manifest_documents": 24,
+  "missing_files": [],
+  "ingested_this_run": 24,
+  "duplicates_skipped": 0,
+  "failed": [],
+  "sections_total": 202,
+  "tokens_total_regex_approx": 7828,
+  "per_document_ms": {
+    "mean": 9.78,
+    "median": 8.14,
+    "max": 23.88
+  },
+  "wall_clock_s": 0.448,
+  "documents": [
+    {
+      "doc_id": "DOC-HR-001",
+      "file": "employee_handbook.pdf",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 14,
+      "tokens": 577,
+      "total_ms": 23.884,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-HR-002",
+      "file": "leave_policy_v3.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 12,
+      "tokens": 516,
+      "total_ms": 8.552,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-HR-003",
+      "file": "leave_policy_v2_archived.txt",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 5,
+      "tokens": 157,
+      "total_ms": 6.933,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-HR-004",
+      "file": "remote_work_policy.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 8,
+      "tokens": 329,
+      "total_ms": 6.805,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-HR-005",
+      "file": "employee_onboarding_guide.pdf",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 9,
+      "tokens": 340,
+      "total_ms": 13.035,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-HR-006",
+      "file": "hr_faq.txt",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 9,
+      "tokens": 262,
+      "total_ms": 7.598,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-HR-007",
+      "file": "performance_review_process.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 7,
+      "tokens": 241,
+      "total_ms": 9.242,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-HR-008",
+      "file": "compensation_bands_2025.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 5,
+      "tokens": 363,
+      "total_ms": 9.971,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-HR-009",
+      "file": "holiday_calendar_2026.txt",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 5,
+      "tokens": 211,
+      "total_ms": 9.041,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-FIN-001",
+      "file": "travel_reimbursement_policy.pdf",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 11,
+      "tokens": 440,
+      "total_ms": 16.163,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-FIN-002",
+      "file": "expense_claims_faq.txt",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 9,
+      "tokens": 198,
+      "total_ms": 8.855,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-SEC-001",
+      "file": "information_security_policy.pdf",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 12,
+      "tokens": 454,
+      "total_ms": 14.443,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-SEC-002",
+      "file": "incident_reporting_procedure.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 7,
+      "tokens": 309,
+      "total_ms": 6.502,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-SEC-003",
+      "file": "security_incident_runbook.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 8,
+      "tokens": 323,
+      "total_ms": 7.734,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-IT-001",
+      "file": "it_support_procedures.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 7,
+      "tokens": 363,
+      "total_ms": 6.765,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-IT-002",
+      "file": "vpn_troubleshooting.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 9,
+      "tokens": 379,
+      "total_ms": 6.971,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-IT-003",
+      "file": "password_reset_procedure.txt",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 7,
+      "tokens": 289,
+      "total_ms": 7.326,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-IT-004",
+      "file": "software_installation_guidelines.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 7,
+      "tokens": 306,
+      "total_ms": 6.499,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-IT-005",
+      "file": "it_faq.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 8,
+      "tokens": 227,
+      "total_ms": 6.437,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-IT-006",
+      "file": "laptop_device_policy.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 7,
+      "tokens": 231,
+      "total_ms": 6.173,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-LEG-001",
+      "file": "code_of_conduct.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 9,
+      "tokens": 288,
+      "total_ms": 7.198,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-LEG-002",
+      "file": "data_privacy_policy.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 8,
+      "tokens": 325,
+      "total_ms": 9.342,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-LEG-003",
+      "file": "whistleblower_policy.pdf",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 10,
+      "tokens": 343,
+      "total_ms": 20.166,
+      "error": null
+    },
+    {
+      "doc_id": "DOC-ENG-001",
+      "file": "engineering_api_guidelines.md",
+      "status": "completed",
+      "duplicate": false,
+      "sections": 9,
+      "tokens": 357,
+      "total_ms": 9.081,
+      "error": null
+    }
+  ]
+}

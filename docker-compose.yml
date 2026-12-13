@@ -1,0 +1,41 @@
+# Local development stack. Ports are bound to 127.0.0.1 because the Phase 1 API has no
+# authentication yet (added in Phase 8). Do not expose this stack on a network.
+name: enterprisemind
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-enterprisemind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-enterprisemind}
+      POSTGRES_DB: ${POSTGRES_DB:-enterprisemind}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      EM_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-enterprisemind}:${POSTGRES_PASSWORD:-enterprisemind}@db:5432/${POSTGRES_DB:-enterprisemind}
+      EM_LOG_LEVEL: ${EM_LOG_LEVEL:-INFO}
+      EM_MAX_UPLOAD_MB: ${EM_MAX_UPLOAD_MB:-20}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - docstore:/app/storage/documents
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  docstore:

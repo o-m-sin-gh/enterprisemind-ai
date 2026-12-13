@@ -1,0 +1,32 @@
+# Corpus manifest: metadata for every synthetic document in data/documents/corpus.
+# Stable doc_ids are referenced by evaluation datasets. Bump corpus_version on any change.
+corpus_version: "0.1.0"
+company: "Orbitra Solutions (fictional)"
+disclaimer: >-
+  All documents are synthetic, self-authored for the EnterpriseMind AI portfolio project.
+  They describe a fictional company and contain no real or confidential company data.
+documents:
+  - {doc_id: DOC-HR-001, title: "Employee Handbook", filename: employee_handbook.pdf, department: hr, access_level: internal, version: "6.0", created_on: 2019-04-01, updated_on: 2025-01-02, tags: [handbook, benefits, payroll, probation, notice-period]}
+  - {doc_id: DOC-HR-002, title: "Leave Policy v3.0", filename: leave_policy_v3.md, department: hr, access_level: internal, version: "3.0", created_on: 2025-04-01, updated_on: 2025-04-01, supersedes: DOC-HR-003, tags: [leave, annual-leave, sick-leave, approval]}
+  - {doc_id: DOC-HR-003, title: "Leave Policy v2.1 (Archived)", filename: leave_policy_v2_archived.txt, department: hr, access_level: internal, version: "2.1", created_on: 2023-01-01, updated_on: 2023-01-01, status: superseded, tags: [leave, archived]}
+  - {doc_id: DOC-HR-004, title: "Remote and Hybrid Work Policy", filename: remote_work_policy.md, department: hr, access_level: internal, version: "2.0", created_on: 2022-06-01, updated_on: 2025-01-15, tags: [remote-work, hybrid, allowance]}
+  - {doc_id: DOC-HR-005, title: "Employee Onboarding Guide", filename: employee_onboarding_guide.pdf, department: hr, access_level: internal, version: "2.1", created_on: 2021-03-01, updated_on: 2025-01-20, tags: [onboarding, training, probation]}
+  - {doc_id: DOC-HR-006, title: "HR Frequently Asked Questions", filename: hr_faq.txt, department: hr, access_level: internal, version: "2025.04", created_on: 2022-01-10, updated_on: 2025-04-01, tags: [faq, payroll, insurance]}
+  - {doc_id: DOC-HR-007, title: "Performance Review Process", filename: performance_review_process.md, department: hr, access_level: internal, version: "3.0", created_on: 2020-04-01, updated_on: 2025-03-10, tags: [performance, rating, pip]}
+  - {doc_id: DOC-HR-008, title: "Compensation Bands 2025", filename: compensation_bands_2025.md, department: hr, access_level: restricted, version: "2025.1", created_on: 2025-06-20, updated_on: 2025-06-20, tags: [compensation, salary, restricted]}
+  - {doc_id: DOC-HR-009, title: "Public Holiday Calendar 2026", filename: holiday_calendar_2026.txt, department: hr, access_level: public, version: "2026", created_on: 2025-12-01, updated_on: 2025-12-01, tags: [holidays]}
+  - {doc_id: DOC-FIN-001, title: "Travel and Reimbursement Policy", filename: travel_reimbursement_policy.pdf, department: finance, access_level: internal, version: "3.4", created_on: 2018-07-01, updated_on: 2025-02-01, tags: [travel, per-diem, hotel, reimbursement]}
+  - {doc_id: DOC-FIN-002, title: "Expense Claims FAQ", filename: expense_claims_faq.txt, department: finance, access_level: internal, version: "2025.01", created_on: 2021-05-01, updated_on: 2025-01-06, tags: [expenses, faq, receipts]}
+  - {doc_id: DOC-SEC-001, title: "Information Security Policy", filename: information_security_policy.pdf, department: security, access_level: internal, version: "4.0", created_on: 2017-01-01, updated_on: 2025-01-10, tags: [security, classification, mfa, ai-tools]}
+  - {doc_id: DOC-SEC-002, title: "Security Incident Reporting Procedure", filename: incident_reporting_procedure.md, department: security, access_level: internal, version: "2.0", created_on: 2020-02-01, updated_on: 2025-02-05, tags: [incident, phishing, severity]}
+  - {doc_id: DOC-SEC-003, title: "Security Incident Response Runbook", filename: security_incident_runbook.md, department: security, access_level: confidential, version: "1.8", created_on: 2022-08-01, updated_on: 2025-02-14, tags: [incident-response, runbook, confidential]}
+  - {doc_id: DOC-IT-001, title: "IT Support Procedures", filename: it_support_procedures.md, department: it, access_level: internal, version: "4.2", created_on: 2019-01-01, updated_on: 2025-03-03, tags: [it-support, sla, priority, tickets]}
+  - {doc_id: DOC-IT-002, title: "OrbitConnect VPN Troubleshooting Guide", filename: vpn_troubleshooting.md, department: it, access_level: internal, version: "3.1", created_on: 2020-03-15, updated_on: 2025-02-20, tags: [vpn, error-codes, troubleshooting]}
+  - {doc_id: DOC-IT-003, title: "Password Reset Procedure", filename: password_reset_procedure.txt, department: it, access_level: internal, version: "2.3", created_on: 2019-06-01, updated_on: 2025-01-10, tags: [password, mfa, lockout]}
+  - {doc_id: DOC-IT-004, title: "Software Installation Guidelines", filename: software_installation_guidelines.md, department: it, access_level: internal, version: "1.6", created_on: 2021-09-01, updated_on: 2024-12-12, tags: [software, open-source, admin-rights]}
+  - {doc_id: DOC-IT-005, title: "IT Frequently Asked Questions", filename: it_faq.md, department: it, access_level: internal, version: "2025.03", created_on: 2021-01-01, updated_on: 2025-03-03, tags: [faq, wifi, access-request]}
+  - {doc_id: DOC-IT-006, title: "Laptop and Mobile Device Policy", filename: laptop_device_policy.md, department: it, access_level: internal, version: "2.2", created_on: 2020-01-01, updated_on: 2025-01-08, tags: [laptop, byod, lost-device]}
+  - {doc_id: DOC-LEG-001, title: "Code of Business Conduct", filename: code_of_conduct.md, department: legal, access_level: public, version: "5.0", created_on: 2016-01-01, updated_on: 2024-07-01, tags: [conduct, gifts, conflict-of-interest]}
+  - {doc_id: DOC-LEG-002, title: "Data Privacy Policy", filename: data_privacy_policy.md, department: legal, access_level: internal, version: "1.3", created_on: 2023-11-01, updated_on: 2024-11-18, tags: [privacy, dpdp, retention]}
+  - {doc_id: DOC-LEG-003, title: "Whistleblower Policy", filename: whistleblower_policy.pdf, department: legal, access_level: public, version: "2.0", created_on: 2018-09-01, updated_on: 2024-09-15, tags: [whistleblower, ethics-hotline, retaliation]}
+  - {doc_id: DOC-ENG-001, title: "Engineering API Design Guidelines", filename: engineering_api_guidelines.md, department: engineering, access_level: internal, version: "2.4", created_on: 2021-02-01, updated_on: 2025-01-25, tags: [api, rest, versioning, technical]}

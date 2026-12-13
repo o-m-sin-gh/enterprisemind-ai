@@ -1,0 +1,15 @@
+# Ingestion pipeline configuration (version this file; changes affect reproducibility).
+version: 1
+cleaning:
+  unicode_form: NFKC            # normalises ligatures (ﬁ -> fi), full-width chars, NBSP
+  join_hyphenated_linebreaks: true
+  header_footer:
+    enabled: true
+    min_pages: 2                # only detect repeated lines in docs with >= 2 pages
+    min_page_fraction: 0.6      # line must repeat (digits ignored) on >= 60% of pages
+    edge_lines: 2               # inspect first/last N lines of each page
+structure:
+  pdf_heading_size_ratio: 1.15  # span size >= body_size * ratio => heading candidate
+  max_heading_chars: 120
+tokenizer:
+  kind: regex                   # Phase 1 approximation; Phase 2 switches to the embedding model tokenizer

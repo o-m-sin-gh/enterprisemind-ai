@@ -1,0 +1,21 @@
+LEAVE POLICY VERSION 2.1 (ARCHIVED)
+
+Synthetic document created for the EnterpriseMind AI demo. Orbitra Solutions is a fictional company.
+
+STATUS: SUPERSEDED. This version was replaced by Leave Policy v3.0 on 1 April 2025. It is retained for audit purposes only and must not be used to answer current leave questions.
+
+ANNUAL LEAVE
+
+Permanent employees were entitled to 15 days of annual leave per calendar year, accruing at 1.25 days per month. Up to 8 days could be carried forward to the next year. Encashment was not permitted.
+
+CASUAL LEAVE
+
+Employees received 7 days of casual leave per year. Casual leave could not be carried forward.
+
+SICK LEAVE
+
+Employees received 10 days of sick leave per year. A medical certificate was required for more than 3 consecutive days.
+
+APPROVAL
+
+Leave requests were submitted by email to the reporting manager at least 5 days in advance. There was no automatic escalation.
