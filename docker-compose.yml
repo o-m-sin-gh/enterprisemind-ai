@@ -32,6 +32,11 @@ services:
       EM_MAX_UPLOAD_MB: ${EM_MAX_UPLOAD_MB:-20}
       EM_EMBEDDING_MODEL: ${EM_EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
       EM_RERANKER_MODEL: ${EM_RERANKER_MODEL:-cross-encoder/ms-marco-MiniLM-L-6-v2}
+      # LLM settings come from your .env; the key is passed to the API container only.
+      EM_LLM_PROVIDER: ${EM_LLM_PROVIDER:-groq}
+      EM_LLM_MODEL: ${EM_LLM_MODEL:-}
+      EM_LLM_API_KEY: ${EM_LLM_API_KEY:-}
+      EM_LLM_BASE_URL: ${EM_LLM_BASE_URL:-}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

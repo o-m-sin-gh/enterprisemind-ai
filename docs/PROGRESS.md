@@ -5,8 +5,8 @@
 | 1 Foundation and ingestion | **Complete** (2026-12-13) | See PHASE1_REPORT.md |
 | 2 Semantic retrieval | **Complete** (2026-12-13) | See PHASE2_REPORT.md |
 | 3 Hybrid retrieval and reranking | **Complete** (2026-12-13) | See PHASE3_REPORT.md |
-| 4 RAG | Next | Needs an LLM provider key in `.env` or a local model |
-| 5 Custom NLP models | Not started | |
+| 4 RAG | **Complete** (2026-12-13) | See PHASE4_REPORT.md; Groq path not yet measured (no key in sandbox) |
+| 5 Custom NLP models | Next | Intent classifier |
 | 6 Agentic AI | Not started | |
 | 7 MCP and enterprise tools | Not started | |
 | 8 Security and approvals | Not started | |
@@ -60,3 +60,14 @@
 - 114 tests passing (106 default + 3 PostgreSQL + 5 real-model).
 - Finding: PostgreSQL `ts_rank_cd` (no IDF) scored far below BM25 (dev nDCG@5 0.580 vs 0.728).
 - From this phase on, commits are authored as o-m-sin-gh.
+
+### 2026-12-13: Phase 4
+
+- LLM provider switched from the planned Gemini to Groq (user's choice), with OpenAI and Ollama
+  supported through one OpenAI-compatible client and a local transformers provider.
+- Implemented context building, grounded prompt, citation validation, layered abstention
+  (no results, reranker score gate, model decline, strict citations) and `/api/v1/ask`.
+- Evaluated with Qwen2.5-1.5B-Instruct on CPU (no hosted key in the sandbox): two prompt
+  versions on dev, gate chosen on dev, held-out once, manual review of every answer, and an
+  indirect prompt-injection probe.
+- 133 tests passing (125 default + 3 PostgreSQL + 5 real-model).

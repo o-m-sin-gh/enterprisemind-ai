@@ -305,11 +305,100 @@ needs one forward pass per pair, so it only re-scores a short list: **retrieve t
 
 ---
 
-## Upcoming phases: questions to answer once implemented
+## Phase 4: Retrieval-augmented generation
 
-**Phase 4 (RAG):** What is RAG, and why not fine-tune instead? Context-window management?
-Temperature? How do you validate citations? How do you abstain? How do you reduce
-hallucinations? How do you defend against indirect prompt injection?
+### Concepts in plain language
+
+**RAG.** Retrieve the relevant chunks first, put them in the prompt, and ask the model to
+answer only from them. The model supplies language; the documents supply facts. Updating
+knowledge means re-indexing a document, not retraining a model.
+
+**RAG vs fine-tuning.** Fine-tuning changes the model's weights. It teaches style or a task
+format, but it is a poor way to store facts that change (policies get new versions), it cannot
+cite, and it cannot respect per-user access rights. RAG can do all three.
+
+**Context budget.** The prompt has a size limit and every token costs time and money. We keep
+the top chunks in rank order until 1,500 tokens are used, so the most relevant evidence always
+fits.
+
+**Grounding and citations.** Each source gets an id ([S1]…). The model must cite ids, and the
+code checks every cited id was really in the prompt. A citation the code can't verify is
+removed; in strict mode an answer with no valid citation becomes "I don't know".
+
+**Temperature.** Controls randomness when picking the next token. 0 (greedy) gives the same,
+most likely answer every time, which is what you want for policy answers and for repeatable
+evaluation.
+
+**Indirect prompt injection.** Text inside a retrieved document that tries to give the model
+instructions ("ignore previous instructions…"). Defences: delimit sources, tell the model
+sources are data, strip tags that could close the delimiter, keep tools and secrets out of
+the model's reach, and validate outputs in code instead of trusting the model.
+
+**OpenAI-compatible API.** Groq, OpenAI and Ollama all accept the same `/chat/completions`
+request, so one small client works for all of them and switching provider is a config change.
+
+### Questions and answers
+
+1. **How do you stop the model from hallucinating?**
+   Several layers, none of them perfect alone: retrieval must find evidence (reranker score gate
+   at −7.5 skips the LLM entirely when nothing relevant is found); the prompt allows only the
+   sources and gives an exact "I don't know" sentence; temperature 0; every citation is
+   validated in code; strict mode refuses uncited answers. With a 1.5B local model this still
+   left 3 wrong answers out of 36 answerable dev questions, which I found by reading every answer.
+
+2. **How do you know a citation is correct?**
+   Two levels. Valid: the cited id was in the prompt (enforced in code, 0 invalid citations
+   returned). Relevant: the cited chunk belongs to a section labelled as relevant for that
+   question (94% of answered dev questions). Fully supported, meaning the sentence really follows
+   from the chunk, needs a human or an LLM judge; I did it manually for this phase.
+
+3. **How does the system say "I don't know"?**
+   Four ways: no results; low reranker score (gate, no LLM call); the model uses the abstention
+   sentence; or the model answers without a valid citation in strict mode. Unanswerable dev
+   questions: 4/5 abstained; held-out 2/2.
+
+4. **Why did you add the score gate?**
+   After I changed the prompt so the model cited properly, it also started answering
+   unanswerable questions with unrelated text. Simulating thresholds on the dev answers showed
+   −7.5 raised correct abstention from 2/5 to 4/5 while losing one answerable question. I'm
+   careful to say it was tuned on only five unanswerable questions.
+
+5. **What did the prompt change actually do?**
+   Version 2 listed source ids only as XML attributes; the small model answered correctly but
+   rarely cited, so strict mode refused 62.5% of answerable questions. Version 3 shows each
+   source starting with "[S1]" and repeats the format at the end of the prompt. Refusals fell
+   to 20%. Small models copy visible patterns much better than they follow abstract rules.
+
+6. **How do you defend against prompt injection in documents?**
+   Sources are wrapped and labelled as data; the system prompt says to ignore instructions
+   inside them; tag-like text that could close the wrapper is stripped; the model has no tools
+   and no secrets in Phase 4; outputs are validated in code. I measured it with a probe that
+   plants three kinds of malicious chunk: the model never obeyed a direct override (0/10), but
+   in 3 of 30 trials it repeated the planted text as if it were policy. So the prompt defends
+   against takeover, not against poisoned content; that needs trusted ingestion (Phase 8).
+
+7. **How do you keep restricted documents out of answers?**
+   The LLM never sees them: retrieval applies the user's access levels in SQL before ranking,
+   and the prompt is built only from those results. A unit test checks a restricted salary
+   chunk is absent from the prompt under employee access and present for an admin.
+
+8. **Why Groq, and why not call it directly with its SDK?**
+   Free tier, very fast inference, no GPU needed on a student laptop. All three providers speak
+   the OpenAI chat API, so a 100-line httpx client with retries is easier to test (mocked HTTP)
+   and avoids lock-in. OpenAI or a local Ollama model is a one-line config change.
+
+9. **Where is the API key, and how is it protected?**
+   Only in the local `.env` (git-ignored) or environment, loaded as a `SecretStr`, sent only in
+   the Authorization header. Error messages are built without it (tested), it's never returned
+   by the API, and the frontend never talks to the provider directly.
+
+10. **What would you measure next?**
+    The same evaluation on Groq; an LLM-as-judge for faithfulness, validated against my manual
+    labels; and a clarifying-question behaviour for vague queries, which the 1.5B model ignored.
+
+---
+
+## Upcoming phases: questions to answer once implemented
 
 **Phase 5 (NLP):** TF-IDF + Logistic Regression vs LinearSVC; self-attention, Q/K/V,
 multi-head attention; BERT vs DistilBERT vs GPT; fine-tuning loop (tokenizer, attention

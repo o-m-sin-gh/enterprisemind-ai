@@ -8,7 +8,7 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 > All documents and records are **synthetic**. They describe a fictional company
 > ("Orbitra Solutions") and contain no real or confidential company data.
 
-## Current status: Phase 3 complete (ingestion + hybrid search + reranking)
+## Current status: Phase 4 complete (ingestion, hybrid search, grounded RAG answers)
 
 | Component | Status |
 |---|---|
@@ -19,11 +19,12 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 | Token-aware chunking, MiniLM embeddings, pgvector semantic search with access filters | Implemented and evaluated (Phase 2) |
 | Retrieval evaluation set (60 questions) + metrics scripts | Implemented |
 | BM25 + PostgreSQL full-text search, RRF hybrid retrieval, cross-encoder reranking | Implemented and evaluated (Phase 3) |
-| RAG, intent classifier, agents, MCP, auth/RBAC, frontend | Planned (Phases 4–9) |
+| RAG `/api/v1/ask`: cited answers, abstention, provider-swappable LLM (Groq default, OpenAI, Ollama) | Implemented; evaluated with a local 1.5B model (no Groq key in the build sandbox) |
+| Intent classifier, agents, MCP, auth/RBAC, frontend | Planned (Phases 5–9) |
 
 Measured results live in [reports/RESULTS.md](reports/RESULTS.md). The full plan is in
 [docs/PLANNING.md](docs/PLANNING.md), with the Phase 1 report in
-[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md) and [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md).
+[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md) and [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md).
 
 Headline (dev split, 40 scored questions): hybrid + rerank reaches nDCG@5 0.855 vs 0.805 for
 semantic search alone, at about 310 ms p95 on CPU; 0 restricted-document leaks.
@@ -69,6 +70,7 @@ pip install -r requirements-dev.txt
 pip install --no-deps -e .
 
 Copy-Item .env.example .env
+# For /api/v1/ask: get a free Groq key (https://console.groq.com/keys) and set EM_LLM_API_KEY in .env
 docker compose up -d db              # PostgreSQL + pgvector on 127.0.0.1:5432
 alembic upgrade head                 # create the schema
 python scripts\build_corpus.py       # render the 5 PDFs from data\documents\pdf_sources
@@ -109,6 +111,13 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search/semantic
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search/keyword -ContentType "application/json" -Body $body
 ```
 
+Ask a question (needs `EM_LLM_PROVIDER` + key in `.env`; returns 503 `llm_unavailable` otherwise):
+
+```powershell
+$q = @{ question = "How many days of annual leave do employees get?" } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/ask -ContentType "application/json" -Body $q
+```
+
 Uploading the same bytes again returns HTTP 200 with `"duplicate": true` and the existing
 document ID. Unsupported types return 415, files over the limit 413.
 
@@ -142,6 +151,7 @@ must match `POSTGRES_PASSWORD` in your `.env` (`change-me-locally` in `.env.exam
 | GET | `/api/v1/documents/{id}/status` | Ingestion status + latest job with per-step timings |
 | DELETE | `/api/v1/documents/{id}` | Delete document, sections, jobs, chunks and stored file |
 | POST | `/api/v1/documents/{id}/reindex` | Re-chunk and re-embed one document into the active (or named) index |
+| POST | `/api/v1/ask` | Grounded answer with `[S#]` citations, abstention reason, token usage, timings (needs an LLM provider) |
 | POST | `/api/v1/search` | Default pipeline (`EM_RETRIEVAL_PIPELINE`, hybrid + rerank); same body as below |
 | POST | `/api/v1/search/keyword` | BM25 (`method: bm25`) or PostgreSQL full-text (`method: fts`) |
 | POST | `/api/v1/search/hybrid` | Semantic + keyword fused with RRF; `rerank` (default true), `keyword_method`, `candidates` |
@@ -170,8 +180,8 @@ docs/                   plan, progress, decisions, interview prep, phase reports
 ## Documentation
 
 - [docs/PLANNING.md](docs/PLANNING.md): requirements, architecture, MVP, stack, datasets, roadmap
-- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md): what each phase delivered, with actual results
-- [reports/retrieval/](reports/retrieval/): retrieval evaluation reports
+- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md): what each phase delivered, with actual results
+- [reports/retrieval/](reports/retrieval/), [reports/rag/](reports/rag/): retrieval and answer evaluation reports
 - [docs/DECISIONS.md](docs/DECISIONS.md): technical decision log
 - [docs/PROGRESS.md](docs/PROGRESS.md): development progress
 - [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md): concepts and interview questions per phase

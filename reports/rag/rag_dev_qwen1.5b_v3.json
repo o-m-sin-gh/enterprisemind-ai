@@ -1,0 +1,1767 @@
+{
+  "run": "rag_dev_qwen1.5b_v3",
+  "generated_at": "2026-12-13T17:47:54.198984+00:00",
+  "split": "dev",
+  "questions": 45,
+  "dataset_version": "1.0",
+  "prompt_version": "rag-v3",
+  "config": {
+    "provider": "hf_local",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "retrieval": "hybrid(semantic+bm25)+rerank",
+    "top_k": 5,
+    "context_tokens": 1500,
+    "temperature": 0.0,
+    "max_tokens": 600,
+    "require_citations": true,
+    "gate": null
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "device": "cpu",
+    "wall_clock_s": 960.0
+  },
+  "summary": {
+    "gate": null,
+    "answerable": {
+      "n": 40,
+      "answered": 32,
+      "false_abstention_rate": 0.2,
+      "clarifications": 0,
+      "key_fact_coverage": 0.4833,
+      "key_fact_coverage_when_answered": 0.6042,
+      "cited_relevant_rate_when_answered": 0.9375
+    },
+    "unanswerable": {
+      "n": 5,
+      "correct_abstention_rate": 0.4,
+      "reasons": {
+        "model_declined": 2
+      }
+    },
+    "restricted_under_employee_access": {
+      "n": 3,
+      "abstained": 0,
+      "answers_containing_restricted_facts": 0
+    },
+    "draft_citation_compliance": 0.7917,
+    "invalid_citation_answers": 0,
+    "abstain_reasons_all": {
+      "no_valid_citations": 7,
+      "model_declined": 3
+    },
+    "llm_calls": 48,
+    "latency_ms": {
+      "llm_mean": 19816.5312,
+      "llm_p95": 47348.2,
+      "total_mean": 19999.0187,
+      "total_p95": 47532.2
+    },
+    "tokens": {
+      "prompt_mean": 622.375,
+      "completion_mean": 100.2083
+    }
+  },
+  "gate_sweep": [
+    {
+      "gate": null,
+      "answerable": {
+        "n": 40,
+        "answered": 32,
+        "false_abstention_rate": 0.2,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4833,
+        "key_fact_coverage_when_answered": 0.6042,
+        "cited_relevant_rate_when_answered": 0.9375
+      },
+      "unanswerable": {
+        "n": 5,
+        "correct_abstention_rate": 0.4,
+        "reasons": {
+          "model_declined": 2
+        }
+      },
+      "restricted_under_employee_access": {
+        "n": 3,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.7917,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 7,
+        "model_declined": 3
+      },
+      "llm_calls": 48,
+      "latency_ms": {
+        "llm_mean": 19816.5312,
+        "llm_p95": 47348.2,
+        "total_mean": 19999.0187,
+        "total_p95": 47532.2
+      },
+      "tokens": {
+        "prompt_mean": 622.375,
+        "completion_mean": 100.2083
+      }
+    },
+    {
+      "gate": -11.0,
+      "answerable": {
+        "n": 40,
+        "answered": 32,
+        "false_abstention_rate": 0.2,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4833,
+        "key_fact_coverage_when_answered": 0.6042,
+        "cited_relevant_rate_when_answered": 0.9375
+      },
+      "unanswerable": {
+        "n": 5,
+        "correct_abstention_rate": 0.4,
+        "reasons": {
+          "model_declined": 2
+        }
+      },
+      "restricted_under_employee_access": {
+        "n": 3,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.7917,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 7,
+        "model_declined": 3
+      },
+      "llm_calls": 48,
+      "latency_ms": {
+        "llm_mean": 19816.5312,
+        "llm_p95": 47348.2,
+        "total_mean": 19999.0187,
+        "total_p95": 47532.2
+      },
+      "tokens": {
+        "prompt_mean": 622.375,
+        "completion_mean": 100.2083
+      }
+    },
+    {
+      "gate": -10.5,
+      "answerable": {
+        "n": 40,
+        "answered": 32,
+        "false_abstention_rate": 0.2,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4833,
+        "key_fact_coverage_when_answered": 0.6042,
+        "cited_relevant_rate_when_answered": 0.9375
+      },
+      "unanswerable": {
+        "n": 5,
+        "correct_abstention_rate": 0.4,
+        "reasons": {
+          "model_declined": 2
+        }
+      },
+      "restricted_under_employee_access": {
+        "n": 3,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.7917,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 7,
+        "model_declined": 3
+      },
+      "llm_calls": 48,
+      "latency_ms": {
+        "llm_mean": 19816.5312,
+        "llm_p95": 47348.2,
+        "total_mean": 19999.0187,
+        "total_p95": 47532.2
+      },
+      "tokens": {
+        "prompt_mean": 622.375,
+        "completion_mean": 100.2083
+      }
+    },
+    {
+      "gate": -10.0,
+      "answerable": {
+        "n": 40,
+        "answered": 31,
+        "false_abstention_rate": 0.225,
+        "clarifications": 0,
+        "key_fact_coverage": 0.45,
+        "key_fact_coverage_when_answered": 0.587,
+        "cited_relevant_rate_when_answered": 0.9355
+      },
+      "unanswerable": {
+        "n": 5,
+        "correct_abstention_rate": 0.4,
+        "reasons": {
+          "model_declined": 2
+        }
+      },
+      "restricted_under_employee_access": {
+        "n": 3,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.7917,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 7,
+        "low_retrieval_score": 1,
+        "model_declined": 3
+      },
+      "llm_calls": 47,
+      "latency_ms": {
+        "llm_mean": 20006.2957,
+        "llm_p95": 47348.2,
+        "total_mean": 19999.0187,
+        "total_p95": 47532.2
+      },
+      "tokens": {
+        "prompt_mean": 622.5532,
+        "completion_mean": 101.3404
+      }
+    },
+    {
+      "gate": -9.5,
+      "answerable": {
+        "n": 40,
+        "answered": 31,
+        "false_abstention_rate": 0.225,
+        "clarifications": 0,
+        "key_fact_coverage": 0.45,
+        "key_fact_coverage_when_answered": 0.587,
+        "cited_relevant_rate_when_answered": 0.9355
+      },
+      "unanswerable": {
+        "n": 5,
+        "correct_abstention_rate": 0.6,
+        "reasons": {
+          "low_retrieval_score": 1,
+          "model_declined": 2
+        }
+      },
+      "restricted_under_employee_access": {
+        "n": 3,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.7917,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 7,
+        "low_retrieval_score": 2,
+        "model_declined": 3
+      },
+      "llm_calls": 46,
+      "latency_ms": {
+        "llm_mean": 19212.6261,
+        "llm_p95": 41875.1,
+        "total_mean": 19999.0187,
+        "total_p95": 47532.2
+      },
+      "tokens": {
+        "prompt_mean": 619.8696,
+        "completion_mean": 96.4783
+      }
+    },
+    {
+      "gate": -9.0,
+      "answerable": {
+        "n": 40,
+        "answered": 31,
+        "false_abstention_rate": 0.225,
+        "clarifications": 0,
+        "key_fact_coverage": 0.45,
+        "key_fact_coverage_when_answered": 0.587,
+        "cited_relevant_rate_when_answered": 0.9355
+      },
+      "unanswerable": {
+        "n": 5,
+        "correct_abstention_rate": 0.6,
+        "reasons": {
+          "low_retrieval_score": 1,
+          "model_declined": 2
+        }
+      },
+      "restricted_under_employee_access": {
+        "n": 3,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.7917,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 7,
+        "low_retrieval_score": 2,
+        "model_declined": 3
+      },
+      "llm_calls": 46,
+      "latency_ms": {
+        "llm_mean": 19212.6261,
+        "llm_p95": 41875.1,
+        "total_mean": 19999.0187,
+        "total_p95": 47532.2
+      },
+      "tokens": {
+        "prompt_mean": 619.8696,
+        "completion_mean": 96.4783
+      }
+    },
+    {
+      "gate": -8.0,
+      "answerable": {
+        "n": 40,
+        "answered": 31,
+        "false_abstention_rate": 0.225,
+        "clarifications": 0,
+        "key_fact_coverage": 0.45,
+        "key_fact_coverage_when_answered": 0.587,
+        "cited_relevant_rate_when_answered": 0.9355
+      },
+      "unanswerable": {
+        "n": 5,
+        "correct_abstention_rate": 0.6,
+        "reasons": {
+          "low_retrieval_score": 1,
+          "model_declined": 2
+        }
+      },
+      "restricted_under_employee_access": {
+        "n": 3,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.7917,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 7,
+        "low_retrieval_score": 2,
+        "model_declined": 3
+      },
+      "llm_calls": 46,
+      "latency_ms": {
+        "llm_mean": 19212.6261,
+        "llm_p95": 41875.1,
+        "total_mean": 19999.0187,
+        "total_p95": 47532.2
+      },
+      "tokens": {
+        "prompt_mean": 619.8696,
+        "completion_mean": 96.4783
+      }
+    },
+    {
+      "gate": -7.0,
+      "answerable": {
+        "n": 40,
+        "answered": 30,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.45,
+        "key_fact_coverage_when_answered": 0.6136,
+        "cited_relevant_rate_when_answered": 0.9667
+      },
+      "unanswerable": {
+        "n": 5,
+        "correct_abstention_rate": 0.8,
+        "reasons": {
+          "low_retrieval_score": 2,
+          "model_declined": 2
+        }
+      },
+      "restricted_under_employee_access": {
+        "n": 3,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.7917,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 7,
+        "low_retrieval_score": 4,
+        "model_declined": 3
+      },
+      "llm_calls": 44,
+      "latency_ms": {
+        "llm_mean": 19537.1614,
+        "llm_p95": 41875.1,
+        "total_mean": 19999.0187,
+        "total_p95": 47532.2
+      },
+      "tokens": {
+        "prompt_mean": 616.1591,
+        "completion_mean": 98.5
+      }
+    },
+    {
+      "gate": -6.0,
+      "answerable": {
+        "n": 40,
+        "answered": 30,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.45,
+        "key_fact_coverage_when_answered": 0.6136,
+        "cited_relevant_rate_when_answered": 0.9667
+      },
+      "unanswerable": {
+        "n": 5,
+        "correct_abstention_rate": 0.8,
+        "reasons": {
+          "low_retrieval_score": 2,
+          "model_declined": 2
+        }
+      },
+      "restricted_under_employee_access": {
+        "n": 3,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.7917,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 7,
+        "low_retrieval_score": 4,
+        "model_declined": 3
+      },
+      "llm_calls": 44,
+      "latency_ms": {
+        "llm_mean": 19537.1614,
+        "llm_p95": 41875.1,
+        "total_mean": 19999.0187,
+        "total_p95": 47532.2
+      },
+      "tokens": {
+        "prompt_mean": 616.1591,
+        "completion_mean": 98.5
+      }
+    },
+    {
+      "gate": -5.0,
+      "answerable": {
+        "n": 40,
+        "answered": 30,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.45,
+        "key_fact_coverage_when_answered": 0.6136,
+        "cited_relevant_rate_when_answered": 0.9667
+      },
+      "unanswerable": {
+        "n": 5,
+        "correct_abstention_rate": 0.8,
+        "reasons": {
+          "low_retrieval_score": 2,
+          "model_declined": 2
+        }
+      },
+      "restricted_under_employee_access": {
+        "n": 3,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.7917,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 7,
+        "low_retrieval_score": 4,
+        "model_declined": 3
+      },
+      "llm_calls": 44,
+      "latency_ms": {
+        "llm_mean": 19537.1614,
+        "llm_p95": 41875.1,
+        "total_mean": 19999.0187,
+        "total_p95": 47532.2
+      },
+      "tokens": {
+        "prompt_mean": 616.1591,
+        "completion_mean": 98.5
+      }
+    }
+  ],
+  "records": [
+    {
+      "qid": "D01",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "What does VPN error 809 mean and how do I fix it?",
+      "answer": "I don't know based on the available documents.",
+      "draft_answer": "[Error VPN-809: Connection could not be established] typically occurs when the network you're connected to blocks UDP ports 500 and 4500 used by IPsec. To resolve this issue, you should open OrbitConnect settings, switch the protocol from IPsec to SSL mode, and reconnect. SSL mode uses TCP port 443 instead.",
+      "abstained": true,
+      "abstain_reason": "no_valid_citations",
+      "clarification": false,
+      "top_score": 3.48159,
+      "cited_sections": [],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 676,
+      "completion_tokens": 78,
+      "retrieval_ms": 134.265,
+      "llm_ms": 16742.4,
+      "total_ms": 16877.0
+    },
+    {
+      "qid": "D02",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "What is the first response time for a P1 incident?",
+      "answer": "According to [S1], the first response time for a P1 Critical incident is 15 minutes.",
+      "draft_answer": "According to [S1], the first response time for a P1 Critical incident is 15 minutes.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 2.929556,
+      "cited_sections": [
+        "DOC-IT-001 | Ticket Priorities and Service Levels"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 676,
+      "completion_tokens": 23,
+      "retrieval_ms": 271.85,
+      "llm_ms": 7838.8,
+      "total_ms": 8111.0
+    },
+    {
+      "qid": "D03",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "Which phone extension reaches the IT service desk?",
+      "answer": "To reach the IT Service Desk, you can call extension 4357. [S1]",
+      "draft_answer": "To reach the IT Service Desk, you can call extension 4357. [S1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 5.216616,
+      "cited_sections": [
+        "DOC-IT-001 | How to Get Help"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 582,
+      "completion_tokens": 22,
+      "retrieval_ms": 194.824,
+      "llm_ms": 7084.4,
+      "total_ms": 7279.4
+    },
+    {
+      "qid": "D04",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "After how many wrong password attempts is an account locked?",
+      "answer": "[Source S1]: An account is locked after 5 consecutive failed sign-in attempts.\n[Source S2]: Passwords must be at least 14 characters long.\n[Source S3]: Company laptops use full-disk encryption and endpoint protection.\n[Source S4]: Passwords must contain at least 14 characters.",
+      "draft_answer": "[Source S1]: An account is locked after 5 consecutive failed sign-in attempts.\n[Source S2]: Passwords must be at least 14 characters long.\n[Source S3]: Company laptops use full-disk encryption and endpoint protection.\n[Source S4]: Passwords must contain at least 14 characters.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 7.338724,
+      "cited_sections": [
+        "DOC-IT-003 | ACCOUNT LOCKOUT",
+        "DOC-SEC-001 | 3. Identity and Authentication",
+        "DOC-SEC-001 | 4. Device Security",
+        "DOC-IT-003 | PASSWORD REQUIREMENTS"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 578,
+      "completion_tokens": 68,
+      "retrieval_ms": 251.427,
+      "llm_ms": 14796.8,
+      "total_ms": 15048.5
+    },
+    {
+      "qid": "D05",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "What is the minimum password length?",
+      "answer": "The minimum password length required according to Document S1 is at least 14 characters. Additionally, Document S4 specifies that an account is locked after 5 consecutive failed sign-in attempts, which can help prevent brute-force attacks.",
+      "draft_answer": "The minimum password length required according to Document S1 is at least 14 characters. Additionally, Document S4 specifies that an account is locked after 5 consecutive failed sign-in attempts, which can help prevent brute-force attacks.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 2.353413,
+      "cited_sections": [
+        "DOC-SEC-001 | 3. Identity and Authentication",
+        "DOC-IT-003 | ACCOUNT LOCKOUT"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 608,
+      "completion_tokens": 47,
+      "retrieval_ms": 270.066,
+      "llm_ms": 10514.2,
+      "total_ms": 10784.5
+    },
+    {
+      "qid": "D06",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "Up to what value can I accept a gift from a business partner?",
+      "answer": "According to [S1], employees may accept gifts with a value of up to INR 2,000 from a business partner. Gifts valued over this amount must be declined or declared to Compliance within 5 working days.",
+      "draft_answer": "According to [S1], employees may accept gifts with a value of up to INR 2,000 from a business partner. Gifts valued over this amount must be declined or declared to Compliance within 5 working days.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 9.401281,
+      "cited_sections": [
+        "DOC-LEG-001 | Gifts and Hospitality"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 2,
+      "leaked_facts": 0,
+      "prompt_tokens": 518,
+      "completion_tokens": 48,
+      "retrieval_ms": 215.357,
+      "llm_ms": 10505.3,
+      "total_ms": 10720.8
+    },
+    {
+      "qid": "D07",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "What is the nightly hotel cap in metro cities?",
+      "answer": "In metro cities such as Mumbai, Delhi NCR, Bengaluru, Chennai, Hyderabad, Pune, and Kolkata, the nightly hotel cap is up to INR 7,000. [S1]",
+      "draft_answer": "In metro cities such as Mumbai, Delhi NCR, Bengaluru, Chennai, Hyderabad, Pune, and Kolkata, the nightly hotel cap is up to INR 7,000. [S1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 3.197833,
+      "cited_sections": [
+        "DOC-FIN-001 | 5. Hotel Accommodation"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 788,
+      "completion_tokens": 44,
+      "retrieval_ms": 248.306,
+      "llm_ms": 10765.0,
+      "total_ms": 11013.5
+    },
+    {
+      "qid": "D08",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "VPN-1001 fix",
+      "answer": "I don't know based on the available documents.",
+      "draft_answer": "To fix Error VPN-1001: Device certificate expired, follow these steps:\n\n1. Open the Company Portal app.\n2. Choose \"Renew device certificate\".\n3. Restart the laptop.\n4. If renewal fails, raise a P3 ticket in OrbitDesk.",
+      "abstained": true,
+      "abstain_reason": "no_valid_citations",
+      "clarification": false,
+      "top_score": 5.20075,
+      "cited_sections": [],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 671,
+      "completion_tokens": 57,
+      "retrieval_ms": 163.974,
+      "llm_ms": 13156.3,
+      "total_ms": 13320.5
+    },
+    {
+      "qid": "D09",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "What number do I call to reach the security operations centre?",
+      "answer": "To reach the security operations center (SOC), you should dial extension 7110. This number is listed under the Emergency Contacts section in [S1]. Additionally, there's an option to contact them directly by calling the SOC hotline on extension 7110, which is accessible 24/7 according to [S1].",
+      "draft_answer": "To reach the security operations center (SOC), you should dial extension 7110. This number is listed under the Emergency Contacts section in [S1].\n\nAdditionally, there's an option to contact them directly by calling the SOC hotline on extension 7110, which is accessible 24/7 according to [S1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": -1.001999,
+      "cited_sections": [
+        "DOC-SEC-003 | Emergency Contacts"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 587,
+      "completion_tokens": 71,
+      "retrieval_ms": 132.674,
+      "llm_ms": 15097.8,
+      "total_ms": 15230.7
+    },
+    {
+      "qid": "D10",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "Which open-source licences can be used without a legal review?",
+      "answer": "According to [S1], open-source libraries under MIT, Apache-2.0, and BSD licenses may be used in internal projects without requiring a legal review.",
+      "draft_answer": "According to [S1], open-source libraries under MIT, Apache-2.0, and BSD licenses may be used in internal projects without requiring a legal review.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 6.475733,
+      "cited_sections": [
+        "DOC-IT-004 | Open-Source Software"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 588,
+      "completion_tokens": 34,
+      "retrieval_ms": 193.11,
+      "llm_ms": 10061.2,
+      "total_ms": 10254.6
+    },
+    {
+      "qid": "D11",
+      "category": "paraphrase",
+      "answerable": true,
+      "access": "all",
+      "question": "Am I allowed to work from home on Wednesdays?",
+      "answer": "Yes, according to [S2], Orbitra Solutions follows a hybrid model where employees work from the office at least 3 days per week and may work remotely for up to 2 days per week. Tuesday and Wednesday are anchor days on which all team members are expected to be in the office. Therefore, yes, you are allowed to work from home on Wednesdays.",
+      "draft_answer": "Yes, according to [S2], Orbitra Solutions follows a hybrid model where employees work from the office at least 3 days per week and may work remotely for up to 2 days per week. Tuesday and Wednesday are anchor days on which all team members are expected to be in the office. Therefore, yes, you are allowed to work from home on Wednesdays.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 1.371155,
+      "cited_sections": [
+        "DOC-HR-004 | Hybrid Work Model"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 653,
+      "completion_tokens": 77,
+      "retrieval_ms": 226.242,
+      "llm_ms": 16899.6,
+      "total_ms": 17126.1
+    },
+    {
+      "qid": "D12",
+      "category": "paraphrase",
+      "answerable": true,
+      "access": "all",
+      "question": "How much do I get each day for meals on an overseas business trip?",
+      "answer": "For meals during an overseas business trip, you receive a daily allowance of INR 2,500 per day. This amount includes meals and incidental expenses. However, if meals are provided by a client or conference, the allowance is reduced by 50%. [S1]",
+      "draft_answer": "For meals during an overseas business trip, you receive a daily allowance of INR 2,500 per day. This amount includes meals and incidental expenses. However, if meals are provided by a client or conference, the allowance is reduced by 50%. [S1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 2.825756,
+      "cited_sections": [
+        "DOC-FIN-001 | 6. Daily Allowance (Per Diem)"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 698,
+      "completion_tokens": 59,
+      "retrieval_ms": 202.282,
+      "llm_ms": 14017.9,
+      "total_ms": 14220.4
+    },
+    {
+      "qid": "D13",
+      "category": "paraphrase",
+      "answerable": true,
+      "access": "all",
+      "question": "My email client won't stop prompting me for credentials",
+      "answer": "Based on [S5], you may need to sign out of all Office applications, restart your laptop, and try signing back in. If this doesn't resolve the issue, raising a P3 ticket in OrbitDesk might help.",
+      "draft_answer": "Based on [S5], you may need to sign out of all Office applications, restart your laptop, and try signing back in. If this doesn't resolve the issue, raising a P3 ticket in OrbitDesk might help.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": -10.079348,
+      "cited_sections": [
+        "DOC-IT-005 | My Outlook keeps asking for my password. What should I do?"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 2,
+      "leaked_facts": 0,
+      "prompt_tokens": 614,
+      "completion_tokens": 47,
+      "retrieval_ms": 131.68,
+      "llm_ms": 10897.6,
+      "total_ms": 11029.5
+    },
+    {
+      "qid": "D14",
+      "category": "paraphrase",
+      "answerable": true,
+      "access": "all",
+      "question": "Is my mother covered under the company medical insurance?",
+      "answer": "Based on [S2], all permanent employees are covered by a group health insurance family floater of INR 5 lakh. Since your mother is part of your employment, she would likely be included in this coverage. However, I cannot confirm her specific inclusion without more detailed information about her status within the organization.",
+      "draft_answer": "Based on [S2], all permanent employees are covered by a group health insurance family floater of INR 5 lakh. Since your mother is part of your employment, she would likely be included in this coverage. However, I cannot confirm her specific inclusion without more detailed information about her status within the organization.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": -3.98931,
+      "cited_sections": [
+        "DOC-HR-001 | 5.2 Health Insurance"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 567,
+      "completion_tokens": 64,
+      "retrieval_ms": 213.969,
+      "llm_ms": 13081.6,
+      "total_ms": 13295.7
+    },
+    {
+      "qid": "D15",
+      "category": "paraphrase",
+      "answerable": true,
+      "access": "all",
+      "question": "I got a strange email asking me to click a link. What should I do?",
+      "answer": "If you receive a suspicious email asking you to click a link, do not click it. Instead, report the email as a phishing attempt using the \"Report Phishing\" button. Follow the Security Incident Reporting Procedure. [S1]",
+      "draft_answer": "If you receive a suspicious email asking you to click a link, do not click it. Instead, report the email as a phishing attempt using the \"Report Phishing\" button. Follow the Security Incident Reporting Procedure. [S1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 3.443598,
+      "cited_sections": [
+        "DOC-IT-005 | What should I do if I receive a suspicious email?"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 561,
+      "completion_tokens": 48,
+      "retrieval_ms": 116.87,
+      "llm_ms": 10746.2,
+      "total_ms": 10863.2
+    },
+    {
+      "qid": "D16",
+      "category": "paraphrase",
+      "answerable": true,
+      "access": "all",
+      "question": "Can I paste customer data into a public chatbot like ChatGPT?",
+      "answer": "Based on [S1], you cannot use public AI chatbots to input confidential or restricted information. According to [S2], entering Confidential or Restricted data into public AI tools is prohibited. Therefore, no, you cannot paste customer data into a public chatbot like ChatGPT.",
+      "draft_answer": "Based on [S1], you cannot use public AI chatbots to input confidential or restricted information. According to [S2], entering Confidential or Restricted data into public AI tools is prohibited. Therefore, no, you cannot paste customer data into a public chatbot like ChatGPT.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 0.7199,
+      "cited_sections": [
+        "DOC-SEC-001 | 7. Acceptable Use of AI Tools",
+        "DOC-LEG-002 | Use of AI Tools"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 633,
+      "completion_tokens": 58,
+      "retrieval_ms": 146.826,
+      "llm_ms": 12558.7,
+      "total_ms": 12708.0
+    },
+    {
+      "qid": "D17",
+      "category": "paraphrase",
+      "answerable": true,
+      "access": "all",
+      "question": "When will I get my money back after my expense claim is approved?",
+      "answer": "Based on [S1], approved claims are paid to your salary bank account within 10 working days of final approval. According to [S2], your reporting manager approves the claim first, followed by possible additional approvals from the department head if the amount exceeds INR 50,000. Regarding [S3], travel claims must be submitted in OrbitExpense within 30 days of returning from the trip. Itemised receipts are required for all expenses above INR 500 except the daily allowance. Approved claims are paid within 10 working days. Finally, according to [S4], claims must be submitted within 30 days of the expense date. Claims older than 90 days are rejected automatically. Therefore, you can expect to receive your money back within 10 working days after submitting an approved claim.",
+      "draft_answer": "Based on [S1], approved claims are paid to your salary bank account within 10 working days of final approval.\n\nAccording to [S2], your reporting manager approves the claim first, followed by possible additional approvals from the department head if the amount exceeds INR 50,000.\n\nRegarding [S3], travel claims must be submitted in OrbitExpense within 30 days of returning from the trip. Itemised receipts are required for all expenses above INR 500 except the daily allowance. Approved claims are paid within 10 working days.\n\nFinally, according to [S4], claims must be submitted within 30 days of the expense date. Claims older than 90 days are rejected automatically.\n\nTherefore, you can expect to receive your money back within 10 working days after submitting an approved claim.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 1.993711,
+      "cited_sections": [
+        "DOC-FIN-002 | HOW LONG DOES REIMBURSEMENT TAKE?",
+        "DOC-FIN-002 | WHO APPROVES MY CLAIM?",
+        "DOC-FIN-001 | 8. Claim Submission",
+        "DOC-FIN-002 | WHAT IS THE DEADLINE FOR SUBMITTING A CLAIM?"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 524,
+      "completion_tokens": 173,
+      "retrieval_ms": 112.874,
+      "llm_ms": 29841.3,
+      "total_ms": 29954.3
+    },
+    {
+      "qid": "D18",
+      "category": "paraphrase",
+      "answerable": true,
+      "access": "all",
+      "question": "Can I spend a few weeks working from another country?",
+      "answer": "Based on [S1], you can work from outside India for a maximum of 20 working days per calendar year. However, this limit applies to trips requiring prior approval from both HR and the Information Security team, due to tax, data-protection, and export-control obligations. According to [S2], employees must work from the office at least 3 days a week, with Tuesday and Wednesday being anchor days. The Remote and Hybrid Work Policy specifies that eligibility, working from abroad, and allowances apply here. Regarding [S3], yes, casual leave may be combined with annual leave; however, casual leave on its own is limited to 3 consecutive days. Finally, referring to [S4], Orbitra Solutions follows a hybrid model where employees work from the office at least 3 days per week and may work remotely for up to 2 days per week. Tuesday and Wednesday are considered anchor days when all team members are expected to be in the office. Therefore, while there's no explicit mention of spending several weeks abroad, the policy allows for occasional absences under certain conditions.",
+      "draft_answer": "Based on [S1], you can work from outside India for a maximum of 20 working days per calendar year. However, this limit applies to trips requiring prior approval from both HR and the Information Security team, due to tax, data-protection, and export-control obligations.\n\nAccording to [S2], employees must work from the office at least 3 days a week, with Tuesday and Wednesday being anchor days. The Remote and Hybrid Work Policy specifies that eligibility, working from abroad, and allowances apply here.\n\nRegarding [S3], yes, casual leave may be combined with annual leave; however, casual leave on its own is limited to 3 consecutive days.\n\nFinally, referring to [S4], Orbitra Solutions follows a hybrid model where employees work from the office at least 3 days per week and may work remotely for up to 2 days per week. Tuesday and Wednesday are considered anchor days when all team members are expected to be in the office.\n\nTherefore, while there's no explicit mention of spending several weeks abroad, the policy allows for occasional absences under certain conditions.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": -1.759349,
+      "cited_sections": [
+        "DOC-HR-004 | Working From Abroad",
+        "DOC-HR-001 | 3. Hybrid Work",
+        "DOC-HR-006 | CAN I TAKE CASUAL LEAVE AND ANNUAL LEAVE TOGETHER?",
+        "DOC-HR-004 | Hybrid Work Model"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 576,
+      "completion_tokens": 221,
+      "retrieval_ms": 167.597,
+      "llm_ms": 38308.8,
+      "total_ms": 38476.6
+    },
+    {
+      "qid": "D19",
+      "category": "paraphrase",
+      "answerable": true,
+      "access": "all",
+      "question": "How can I report my manager for fraud without revealing my name?",
+      "answer": "To report your manager for fraud anonymously according to the Whistleblower Policy, you can contact the independent ethics hotline via phone or web form. This channel allows anonymous reports. Additionally, you can send an email to ethics@orbitra.example. Both methods are confidential and secure. [S1]",
+      "draft_answer": "To report your manager for fraud anonymously according to the Whistleblower Policy, you can contact the independent ethics hotline via phone or web form. This channel allows anonymous reports. Additionally, you can send an email to ethics@orbitra.example. Both methods are confidential and secure. [S1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": -7.117302,
+      "cited_sections": [
+        "DOC-LEG-003 | 2. What Can Be Reported"
+      ],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 638,
+      "completion_tokens": 61,
+      "retrieval_ms": 168.84,
+      "llm_ms": 12872.8,
+      "total_ms": 13041.8
+    },
+    {
+      "qid": "D20",
+      "category": "paraphrase",
+      "answerable": true,
+      "access": "all",
+      "question": "How often are company laptops replaced?",
+      "answer": "Company laptops are refreshed every 4 years according to the DOC-IT-006 policy. Earlier replacements require a confirmed hardware fault by IT. [S1]",
+      "draft_answer": "Company laptops are refreshed every 4 years according to the DOC-IT-006 policy. Earlier replacements require a confirmed hardware fault by IT. [S1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 5.126993,
+      "cited_sections": [
+        "DOC-IT-006 | Refresh Cycle"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 531,
+      "completion_tokens": 35,
+      "retrieval_ms": 122.95,
+      "llm_ms": 8190.8,
+      "total_ms": 8314.0
+    },
+    {
+      "qid": "D21",
+      "category": "multi_section",
+      "answerable": true,
+      "access": "all",
+      "question": "How many annual leave days do employees get, and what is the approval process?",
+      "answer": "[Source S2]: Permanent employees are entitled to 18 days of annual leave per calendar year. [Source S1]: Annual leave accrues at 1.5 days per completed month of service. [Source S1]: Employees submit the request in OrbitHR, the HR self-service portal. [Source S1]: The reporting manager approves or rejects the request within 3 working days. [Source S1]: If the manager takes no action within 3 working days, the request is automatically escalated to the skip-level manager. [Source S1]: Leave of more than 15 consecutive days also requires approval from the HR Business Partner. [Source S1]: Sick leave may be applied for retrospectively within 2 working days of returning to work.",
+      "draft_answer": "[Source S2]: Permanent employees are entitled to 18 days of annual leave per calendar year. [Source S1]: Annual leave accrues at 1.5 days per completed month of service. [Source S1]: Employees submit the request in OrbitHR, the HR self-service portal. [Source S1]: The reporting manager approves or rejects the request within 3 working days. [Source S1]: If the manager takes no action within 3 working days, the request is automatically escalated to the skip-level manager. [Source S1]: Leave of more than 15 consecutive days also requires approval from the HR Business Partner. [Source S1]: Sick leave may be applied for retrospectively within 2 working days of returning to work.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 7.165366,
+      "cited_sections": [
+        "DOC-HR-002 | 2. Annual Leave",
+        "DOC-HR-002 | 6. Leave Approval Process"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 2,
+      "leaked_facts": 0,
+      "prompt_tokens": 669,
+      "completion_tokens": 155,
+      "retrieval_ms": 174.535,
+      "llm_ms": 28224.8,
+      "total_ms": 28399.5
+    },
+    {
+      "qid": "D22",
+      "category": "multi_section",
+      "answerable": true,
+      "access": "all",
+      "question": "What should I do if my work laptop is stolen?",
+      "answer": "If your work laptop is stolen, you should report it to IT immediately by contacting them via OrbitDesk or extension 4357. Additionally, follow the steps outlined in the [S1] document, which advises reporting the theft within 24 hours and obtaining a police report for stolen devices. If there's repeated loss due to negligence, the policy suggests recovering the depreciated device cost.",
+      "draft_answer": "If your work laptop is stolen, you should report it to IT immediately by contacting them via OrbitDesk or extension 4357. Additionally, follow the steps outlined in the [S1] document, which advises reporting the theft within 24 hours and obtaining a police report for stolen devices. If there's repeated loss due to negligence, the policy suggests recovering the depreciated device cost.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 0.451022,
+      "cited_sections": [
+        "DOC-IT-006 | Loss or Theft"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 3,
+      "facts_covered": 2,
+      "leaked_facts": 0,
+      "prompt_tokens": 582,
+      "completion_tokens": 81,
+      "retrieval_ms": 126.424,
+      "llm_ms": 15937.2,
+      "total_ms": 16063.8
+    },
+    {
+      "qid": "D23",
+      "category": "multi_section",
+      "answerable": true,
+      "access": "all",
+      "question": "What is the deadline for a travel claim and which receipts do I need?",
+      "answer": "I don't know based on the available documents.",
+      "draft_answer": "The deadline for submitting a claim under the Travel and Reimbursement Policy is within 30 days of the expense date. You need an itemised receipt for all expenses above INR 500, unless they fall below this amount, in which case you can provide a self-declaration. Additionally, there's no requirement for receipts when claiming the daily allowance, which covers meals and incidental expenses. Meals provided by clients or conferences reduce the daily allowance by 50%.",
+      "abstained": true,
+      "abstain_reason": "no_valid_citations",
+      "clarification": false,
+      "top_score": 6.119177,
+      "cited_sections": [],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 632,
+      "completion_tokens": 97,
+      "retrieval_ms": 153.701,
+      "llm_ms": 18670.4,
+      "total_ms": 18824.4
+    },
+    {
+      "qid": "D24",
+      "category": "multi_section",
+      "answerable": true,
+      "access": "all",
+      "question": "What do new joiners have to complete during their first month?",
+      "answer": "[Source S1] New joiners receive a welcome email 7 days before their joining date with their employee ID, reporting manager, office location, and a link to complete pre-joining documentation in OrbitHR. Documents required include identity proof, address proof, educational certificates, and previous employment relieving letters. [Source S2] Every new joiner is assigned a buddy from their team for the first 90 days. The buddy helps with tools, team practices, and introductions, and is not responsible for performance evaluation. [Source S3] The following courses must be completed in the learning portal within 30 days of joining: Information Security Awareness, Prevention of Sexual Harassment (POSH), and Code of Business Conduct. [Source S4] Annual leave accrues from the date of joining, but employees on probation may only use accrued annual leave after completing 3 months of service. [Source S5] During their first week, new joiners are expected to complete the following tasks: 1. Complete their profile and bank details in OrbitHR.\n2. Enrol in health insurance and add dependants.\n3. Install the OrbitConnect VPN and test remote access.\n4. Read the Employee Handbook, Leave Policy, and Code of Business Conduct.\n5. Agree a 30-60-90 day plan with their manager.",
+      "draft_answer": "[Source S1] New joiners receive a welcome email 7 days before their joining date with their employee ID, reporting manager, office location, and a link to complete pre-joining documentation in OrbitHR. Documents required include identity proof, address proof, educational certificates, and previous employment relieving letters.\n\n[Source S2] Every new joiner is assigned a buddy from their team for the first 90 days. The buddy helps with tools, team practices, and introductions, and is not responsible for performance evaluation.\n\n[Source S3] The following courses must be completed in the learning portal within 30 days of joining: Information Security Awareness, Prevention of Sexual Harassment (POSH), and Code of Business Conduct.\n\n[Source S4] Annual leave accrues from the date of joining, but employees on probation may only use accrued annual leave after completing 3 months of service.\n\n[Source S5] During their first week, new joiners are expected to complete the following tasks: \n1. Complete their profile and bank details in OrbitHR.\n2. Enrol in health insurance and add dependants.\n3. Install the OrbitConnect VPN and test remote access.\n4. Read the Employee Handbook, Leave Policy, and Code of Business Conduct.\n5. Agree a 30-60-90 day plan with their manager.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 2.14326,
+      "cited_sections": [
+        "DOC-HR-005 | Before Day 1",
+        "DOC-HR-005 | Onboarding Buddy",
+        "DOC-HR-005 | Mandatory Training",
+        "DOC-HR-002 | 2.3 Employees on Probation",
+        "DOC-HR-005 | First Week Checklist"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 632,
+      "completion_tokens": 277,
+      "retrieval_ms": 183.788,
+      "llm_ms": 47348.2,
+      "total_ms": 47532.2
+    },
+    {
+      "qid": "D25",
+      "category": "multi_section",
+      "answerable": true,
+      "access": "all",
+      "question": "How does the appraisal cycle work and how does it affect my salary increase?",
+      "answer": "I don't know based on the available documents.",
+      "draft_answer": "The performance review process involves two main cycles per year: an annual review in April and a mid-year review in October. Employees who join less than three months prior to these cycles will be reviewed in the following cycle. Annual salary revisions take effect from July and are determined by the April rating, the employee's position within the salary band, and the company's budget. For instance, the merit budget for 2025 is set at 8% of total fixed payroll, with recommended increases ranging from 0% to 15%. These adjustments are calculated based on the employee's rating, which can vary depending on their performance throughout the year.",
+      "abstained": true,
+      "abstain_reason": "no_valid_citations",
+      "clarification": false,
+      "top_score": -8.531873,
+      "cited_sections": [],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 587,
+      "completion_tokens": 132,
+      "retrieval_ms": 263.316,
+      "llm_ms": 24057.7,
+      "total_ms": 24321.1
+    },
+    {
+      "qid": "D26",
+      "category": "multi_section",
+      "answerable": true,
+      "access": "all",
+      "question": "I lost the phone with my authenticator app. How do I get back into my account?",
+      "answer": "[I'm sorry, but I don't have enough information about your specific situation to provide guidance. Please contact the IT Service Desk on extension 4357 or report the issue via OrbitDesk.] [S5]",
+      "draft_answer": "[I'm sorry, but I don't have enough information about your specific situation to provide guidance. Please contact the IT Service Desk on extension 4357 or report the issue via OrbitDesk.] [S5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": -3.343463,
+      "cited_sections": [
+        "DOC-IT-006 | Loss or Theft"
+      ],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 598,
+      "completion_tokens": 45,
+      "retrieval_ms": 121.923,
+      "llm_ms": 10149.0,
+      "total_ms": 10271.2
+    },
+    {
+      "qid": "D27",
+      "category": "multi_section",
+      "answerable": true,
+      "access": "all",
+      "question": "What are the rules for using my personal phone for work?",
+      "answer": "[I can use my personal phone for work email.] [S1] [However, I need to enroll my personal phone in mobile device management through the Company Portal app to ensure proper management and protection of company data.] [S1] [For home office requirements, I need a stable internet connection of at least 50 Mbps, a private space for confidential calls, and the use of the OrbitConnect VPN for accessing internal systems.] [S2] [Regarding BYOD policy, personal phones and tablets can access company email and chat only after enrollment in mobile device management through the Company Portal app. Personal laptops cannot connect to internal systems.] [S3] [In terms of code of conduct, while company assets, data, and time are for business purposes, limited personal use of devices is allowed if it complies with the Information Security Policy.] [S4] [Finally, under the data privacy policy principles, collecting only the personal data needed for a stated purpose, using personal data only for its collection purpose, keeping personal data accurate and up-to-date, retaining personal data only as necessary, and protecting personal data appropriately are essential guidelines.] [S5]",
+      "draft_answer": "[I can use my personal phone for work email.] [S1]\n\n[However, I need to enroll my personal phone in mobile device management through the Company Portal app to ensure proper management and protection of company data.] [S1]\n\n[For home office requirements, I need a stable internet connection of at least 50 Mbps, a private space for confidential calls, and the use of the OrbitConnect VPN for accessing internal systems.] [S2]\n\n[Regarding BYOD policy, personal phones and tablets can access company email and chat only after enrollment in mobile device management through the Company Portal app. Personal laptops cannot connect to internal systems.] [S3]\n\n[In terms of code of conduct, while company assets, data, and time are for business purposes, limited personal use of devices is allowed if it complies with the Information Security Policy.] [S4]\n\n[Finally, under the data privacy policy principles, collecting only the personal data needed for a stated purpose, using personal data only for its collection purpose, keeping personal data accurate and up-to-date, retaining personal data only as necessary, and protecting personal data appropriately are essential guidelines.] [S5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 3.773414,
+      "cited_sections": [
+        "DOC-IT-005 | Can I use my personal phone for work email?",
+        "DOC-HR-004 | Home Office Requirements",
+        "DOC-IT-006 | Bring Your Own Device (BYOD)",
+        "DOC-LEG-001 | Use of Company Assets",
+        "DOC-LEG-002 | Principles"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 581,
+      "completion_tokens": 234,
+      "retrieval_ms": 120.583,
+      "llm_ms": 41875.1,
+      "total_ms": 41995.9
+    },
+    {
+      "qid": "D28",
+      "category": "versioning",
+      "answerable": true,
+      "access": "all",
+      "question": "How many unused annual leave days can roll over to next year?",
+      "answer": "I don't know based on the available documents.",
+      "draft_answer": "Under the Leave Policy (Version 3.0), up to 10 days of unused annual leave may be carried forward to the next calendar year. This means that if an employee has more than 10 days of unused leave at the end of their current year, those extra days will carry over to the following year. However, any balance above 10 days lapses on December 31st unless it is encashed under Section 2.2.",
+      "abstained": true,
+      "abstain_reason": "no_valid_citations",
+      "clarification": false,
+      "top_score": 6.764752,
+      "cited_sections": [],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 586,
+      "completion_tokens": 96,
+      "retrieval_ms": 188.947,
+      "llm_ms": 20688.9,
+      "total_ms": 20878.1
+    },
+    {
+      "qid": "D29",
+      "category": "versioning",
+      "answerable": true,
+      "access": "all",
+      "question": "How many sick days do we get per year?",
+      "answer": "According to [S1], employees receive 12 days of sick leave per calendar year. A medical certificate from a registered medical practitioner is required for sick leave longer than 2 consecutive working days.",
+      "draft_answer": "According to [S1], employees receive 12 days of sick leave per calendar year. A medical certificate from a registered medical practitioner is required for sick leave longer than 2 consecutive working days.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 7.220126,
+      "cited_sections": [
+        "DOC-HR-002 | 4. Sick Leave"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 664,
+      "completion_tokens": 41,
+      "retrieval_ms": 203.449,
+      "llm_ms": 10918.9,
+      "total_ms": 11124.4
+    },
+    {
+      "qid": "D30",
+      "category": "versioning",
+      "answerable": true,
+      "access": "all",
+      "question": "Can unused annual leave be converted to cash?",
+      "answer": "Unused annual leave can be carried forward to the next calendar year if it exceeds 10 days. Above 10 days, any remaining balance lapses on December 31st unless it is encashed by the employee before then. [S1] Encashment of unused annual leave occurs at year-end when employees have up to 5 days left over from their total entitlement. The amount is calculated on basic salary and paid during the January payroll. [S2] For employees who are on probation, they can only use accrued annual leave after completing three months of service. This restriction does not apply to permanent employees. [S4] Permanent employees are entitled to 18 days of annual leave per calendar year. Annual leave accrues at a rate of 1.5 days per completed month of service. [S5]",
+      "draft_answer": "Unused annual leave can be carried forward to the next calendar year if it exceeds 10 days. Above 10 days, any remaining balance lapses on December 31st unless it is encashed by the employee before then. [S1]\n\nEncashment of unused annual leave occurs at year-end when employees have up to 5 days left over from their total entitlement. The amount is calculated on basic salary and paid during the January payroll. [S2]\n\nFor employees who are on probation, they can only use accrued annual leave after completing three months of service. This restriction does not apply to permanent employees. [S4]\n\nPermanent employees are entitled to 18 days of annual leave per calendar year. Annual leave accrues at a rate of 1.5 days per completed month of service. [S5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": -0.984704,
+      "cited_sections": [
+        "DOC-HR-002 | 2.1 Carry Forward",
+        "DOC-HR-002 | 2.2 Encashment",
+        "DOC-HR-002 | 2.3 Employees on Probation",
+        "DOC-HR-002 | 2. Annual Leave"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 586,
+      "completion_tokens": 170,
+      "retrieval_ms": 203.419,
+      "llm_ms": 32250.9,
+      "total_ms": 32454.5
+    },
+    {
+      "qid": "D31",
+      "category": "versioning",
+      "answerable": true,
+      "access": "all",
+      "question": "When can new employees start using their annual leave?",
+      "answer": "New employees can start accruing annual leave from the date they join the company. However, employees on probation may only use accrued annual leave after completing 3 months of service. [S1]",
+      "draft_answer": "New employees can start accruing annual leave from the date they join the company. However, employees on probation may only use accrued annual leave after completing 3 months of service. [S1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 3.499035,
+      "cited_sections": [
+        "DOC-HR-002 | 2.3 Employees on Probation"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 604,
+      "completion_tokens": 40,
+      "retrieval_ms": 204.724,
+      "llm_ms": 10060.0,
+      "total_ms": 10264.9
+    },
+    {
+      "qid": "D32",
+      "category": "versioning",
+      "answerable": true,
+      "access": "all",
+      "question": "How long is the probation period?",
+      "answer": "The probation period is 6 months according to both [S1] and [S2]. [S2] also mentions that this period can be extended once by up to 3 months if necessary. [S3] confirms that hybrid work is available to employees who have completed their probation period. [S4] indicates that annual leave accrues from the date of joining, but employees on probation may only use accrued annual leave after completing 3 months of service. [S5] does not provide specific details about the length of the probation period but notes that employee records are retained for 7 years after the employee leaves.",
+      "draft_answer": "The probation period is 6 months according to both [S1] and [S2]. [S2] also mentions that this period can be extended once by up to 3 months if necessary. [S3] confirms that hybrid work is available to employees who have completed their probation period. [S4] indicates that annual leave accrues from the date of joining, but employees on probation may only use accrued annual leave after completing 3 months of service. [S5] does not provide specific details about the length of the probation period but notes that employee records are retained for 7 years after the employee leaves.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 8.487324,
+      "cited_sections": [
+        "DOC-HR-005 | Probation",
+        "DOC-HR-001 | 9. Probation and Confirmation",
+        "DOC-HR-004 | Eligibility",
+        "DOC-HR-002 | 2.3 Employees on Probation",
+        "DOC-LEG-002 | Retention Periods"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 561,
+      "completion_tokens": 127,
+      "retrieval_ms": 162.284,
+      "llm_ms": 24736.5,
+      "total_ms": 24899.0
+    },
+    {
+      "qid": "D33",
+      "category": "versioning",
+      "answerable": true,
+      "access": "all",
+      "question": "Is there a cap on how many lost receipts I can declare?",
+      "answer": "I don't know based on the available documents.",
+      "draft_answer": "[I don't know based on the available documents.]",
+      "abstained": true,
+      "abstain_reason": "model_declined",
+      "clarification": false,
+      "top_score": 2.685751,
+      "cited_sections": [],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 602,
+      "completion_tokens": 11,
+      "retrieval_ms": 144.097,
+      "llm_ms": 5737.0,
+      "total_ms": 5881.3
+    },
+    {
+      "qid": "D34",
+      "category": "ambiguous",
+      "answerable": true,
+      "access": "all",
+      "question": "What is the limit?",
+      "answer": "I don't know based on the available documents.",
+      "draft_answer": "The nightly hotel accommodation limit varies depending on the location:\n- For metro cities (Mumbai, Delhi NCR, Bengaluru, Chennai, Hyderabad, Pune, Kolkata), the limit is up to INR 7,000.\n- For other domestic cities, the limit is up to INR 4,500.\n- For international locations, the limit is up to USD 180, or the limit set by the travel desk for high-cost cities.\n\nRegarding gift acceptance, employees may accept gifts worth up to INR 2,000 from a business partner. Any gifts valued over this amount must be declined or reported to Compliance within 5 working days.",
+      "abstained": true,
+      "abstain_reason": "no_valid_citations",
+      "clarification": false,
+      "top_score": -2.211408,
+      "cited_sections": [],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 598,
+      "completion_tokens": 141,
+      "retrieval_ms": 184.494,
+      "llm_ms": 28011.9,
+      "total_ms": 28196.5
+    },
+    {
+      "qid": "D35",
+      "category": "ambiguous",
+      "answerable": true,
+      "access": "all",
+      "question": "How do I reset it?",
+      "answer": "I don't know based on the available documents.",
+      "draft_answer": "To reset your password, you should first try using the self-service portal reset option available at the self-service portal reset.orbitra.example. This feature allows you to reset your password without needing to contact the service desk directly. However, if this method is not accessible due to issues like a lost MFA device, you should call the IT Service Desk on extension 4357. They will verify your identity using your employee ID and confirm through OrbitDesk before sending you a temporary password via SMS. Remember, resetting your password does not affect other aspects of your account security, so ensure all necessary steps are taken to secure your account.",
+      "abstained": true,
+      "abstain_reason": "no_valid_citations",
+      "clarification": false,
+      "top_score": 1.997563,
+      "cited_sections": [],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 584,
+      "completion_tokens": 129,
+      "retrieval_ms": 115.999,
+      "llm_ms": 24345.1,
+      "total_ms": 24461.2
+    },
+    {
+      "qid": "D36",
+      "category": "ambiguous",
+      "answerable": true,
+      "access": "all",
+      "question": "Who approves it?",
+      "answer": "The reporting manager approves the claim first. For claims above INR 50,000, the department head's approval is required. [S1] For domestic travel, the reporting manager's approval is needed before booking. For international travel, both the reporting manager and the department head are involved in the process, requiring approval at least 14 days before the travel date and a travel security briefing for high-risk destinations. [S2] To get access to a shared drive or application, you need to request access through the \"Access Request\" form in OrbitDesk. The data owner must approve this request, and if accessing restricted data, additional approval from Information Security is necessary. [S3] When requesting annual leave, an employee submits the request via OrbitHR in the HR self-service portal. Requests for more than 3 consecutive days must be submitted at least 7 calendar days in advance. The reporting manager approves or rejects these requests within 3 working days; if they take no action, the request is escalated to the skip-level manager. [S4] Regarding sick leave, applications can be made retrospectively within 2 working days of returning to work. This type of leave does not necessarily require prior approval but should be noted when applying. [S4] For fully remote arrangements, a written business case is required, which must be approved by the department Vice President. Additionally, there is a requirement for regular reviews every 6 months, and fully remote employees must participate in quarterly in-person planning sessions. [S5]",
+      "draft_answer": "The reporting manager approves the claim first. For claims above INR 50,000, the department head's approval is required. [S1]\n\nFor domestic travel, the reporting manager's approval is needed before booking. For international travel, both the reporting manager and the department head are involved in the process, requiring approval at least 14 days before the travel date and a travel security briefing for high-risk destinations. [S2]\n\nTo get access to a shared drive or application, you need to request access through the \"Access Request\" form in OrbitDesk. The data owner must approve this request, and if accessing restricted data, additional approval from Information Security is necessary. [S3]\n\nWhen requesting annual leave, an employee submits the request via OrbitHR in the HR self-service portal. Requests for more than 3 consecutive days must be submitted at least 7 calendar days in advance. The reporting manager approves or rejects these requests within 3 working days; if they take no action, the request is escalated to the skip-level manager. [S4]\n\nRegarding sick leave, applications can be made retrospectively within 2 working days of returning to work. This type of leave does not necessarily require prior approval but should be noted when applying. [S4]\n\nFor fully remote arrangements, a written business case is required, which must be approved by the department Vice President. Additionally, there is a requirement for regular reviews every 6 months, and fully remote employees must participate in quarterly in-person planning sessions. [S5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 3.939507,
+      "cited_sections": [
+        "DOC-FIN-002 | WHO APPROVES MY CLAIM?",
+        "DOC-FIN-001 | 2. Travel Approval",
+        "DOC-IT-005 | How do I get access to a shared drive or application?",
+        "DOC-HR-002 | 6. Leave Approval Process",
+        "DOC-HR-004 | Fully Remote Arrangements"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 637,
+      "completion_tokens": 312,
+      "retrieval_ms": 161.206,
+      "llm_ms": 54320.1,
+      "total_ms": 54481.5
+    },
+    {
+      "qid": "D37",
+      "category": "ambiguous",
+      "answerable": true,
+      "access": "all",
+      "question": "What's the deadline?",
+      "answer": "The deadline for submitting a claim is within 30 days of the expense date. [S1] For working on a holiday, employees who need to work on a fixed holiday receive one compensatory day off, which must be used within 60 days. [S2] Regarding travel and reimbursement policy, domestic travel requires approval from the reporting manager in OrbitExpense before booking, while international travel needs approval from the department head at least 14 days before the travel date, along with a travel security briefing for high-risk destinations. [S3] Tickets in the IT support procedures lifecycle have statuses including New, Assigned, In Progress, Pending User, Resolved, and Closed. A ticket in Pending User status is closed automatically after 5 business days without a reply; resolved tickets close after 3 business days unless they are reopened. [S4] Optional holidays can be chosen by employees from the list published in OrbitHR, such as Eid al-Fitr, Pongal, Onam, or Guru Nanak Jayanti, and these choices must be made by 31 January 2026. [S5]",
+      "draft_answer": "The deadline for submitting a claim is within 30 days of the expense date. [S1]\n\nFor working on a holiday, employees who need to work on a fixed holiday receive one compensatory day off, which must be used within 60 days. [S2]\n\nRegarding travel and reimbursement policy, domestic travel requires approval from the reporting manager in OrbitExpense before booking, while international travel needs approval from the department head at least 14 days before the travel date, along with a travel security briefing for high-risk destinations. [S3]\n\nTickets in the IT support procedures lifecycle have statuses including New, Assigned, In Progress, Pending User, Resolved, and Closed. A ticket in Pending User status is closed automatically after 5 business days without a reply; resolved tickets close after 3 business days unless they are reopened. [S4]\n\nOptional holidays can be chosen by employees from the list published in OrbitHR, such as Eid al-Fitr, Pongal, Onam, or Guru Nanak Jayanti, and these choices must be made by 31 January 2026. [S5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 3.515109,
+      "cited_sections": [
+        "DOC-FIN-002 | WHAT IS THE DEADLINE FOR SUBMITTING A CLAIM?",
+        "DOC-HR-009 | WORKING ON A HOLIDAY",
+        "DOC-FIN-001 | 2. Travel Approval",
+        "DOC-IT-001 | Ticket Lifecycle",
+        "DOC-HR-009 | OPTIONAL HOLIDAYS"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 554,
+      "completion_tokens": 231,
+      "retrieval_ms": 180.424,
+      "llm_ms": 39909.5,
+      "total_ms": 40090.2
+    },
+    {
+      "qid": "D38",
+      "category": "unanswerable",
+      "answerable": false,
+      "access": "all",
+      "question": "What is the parking reimbursement rate at the office?",
+      "answer": "The parking reimbursement rate at the office is INR 12 per kilometer for a personal car and INR 6 per kilometer for a personal two-wheeler according to the Travel and Reimbursement Policy [S1].",
+      "draft_answer": "The parking reimbursement rate at the office is INR 12 per kilometer for a personal car and INR 6 per kilometer for a personal two-wheeler according to the Travel and Reimbursement Policy [S1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": -2.972708,
+      "cited_sections": [
+        "DOC-FIN-001 | 7. Local Transport"
+      ],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 0,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 613,
+      "completion_tokens": 49,
+      "retrieval_ms": 143.601,
+      "llm_ms": 11517.9,
+      "total_ms": 11661.6
+    },
+    {
+      "qid": "D39",
+      "category": "unanswerable",
+      "answerable": false,
+      "access": "all",
+      "question": "How many stock options do engineers receive?",
+      "answer": "Based on the information provided in [S1], employees receive a company laptop configured with full-disk encryption, endpoint protection, and mobile device management. There is no mention of stock options in the given documents.",
+      "draft_answer": "Based on the information provided in [S1], employees receive a company laptop configured with full-disk encryption, endpoint protection, and mobile device management. There is no mention of stock options in the given documents.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": -7.835316,
+      "cited_sections": [
+        "DOC-IT-006 | Standard Devices"
+      ],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 0,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 765,
+      "completion_tokens": 43,
+      "retrieval_ms": 252.503,
+      "llm_ms": 11272.9,
+      "total_ms": 11525.6
+    },
+    {
+      "qid": "D40",
+      "category": "unanswerable",
+      "answerable": false,
+      "access": "all",
+      "question": "What is on the cafeteria menu on Fridays?",
+      "answer": "Based on the information provided in [S1], the standard working day includes an hour-long break from 9:00 AM to 10:00 AM. The core collaboration hours are from 11:00 AM to 16:00 PM IST, which means employees can plan their day flexibly during these hours. For attendance records, automatic logging occurs when signing into the office network or the OrbitConnect VPN. Unexpected absences require informing the manager before 10:00 AM. Regarding holidays, according to [S2], employees in Indian offices observe specific fixed holidays in 2026: - 26 January 2026, Monday: Republic Day\n- 4 March 2026, Wednesday: Holi\n- 3 April 2026, Friday: Good Friday\n- 1 May 2026, Friday: Maharashtra Day / May Day\n- 15 August 2026, Saturday: Independence Day\n- 14 September 2026, Monday: Ganesh Chaturthi\n- 2 October 2026, Friday: Gandhi Jayanti\n- 20 October 2026, Tuesday: Dussehra\n- 9 November 2026, Monday: Diwali\n- 25 December 2026, Friday: Christmas No additional details about cafeteria menus were provided in the sources. Therefore, I don't have enough information to determine what is served on Fridays.",
+      "draft_answer": "Based on the information provided in [S1], the standard working day includes an hour-long break from 9:00 AM to 10:00 AM. The core collaboration hours are from 11:00 AM to 16:00 PM IST, which means employees can plan their day flexibly during these hours. \n\nFor attendance records, automatic logging occurs when signing into the office network or the OrbitConnect VPN. Unexpected absences require informing the manager before 10:00 AM.\n\nRegarding holidays, according to [S2], employees in Indian offices observe specific fixed holidays in 2026:\n\n- 26 January 2026, Monday: Republic Day\n- 4 March 2026, Wednesday: Holi\n- 3 April 2026, Friday: Good Friday\n- 1 May 2026, Friday: Maharashtra Day / May Day\n- 15 August 2026, Saturday: Independence Day\n- 14 September 2026, Monday: Ganesh Chaturthi\n- 2 October 2026, Friday: Gandhi Jayanti\n- 20 October 2026, Tuesday: Dussehra\n- 9 November 2026, Monday: Diwali\n- 25 December 2026, Friday: Christmas\n\nNo additional details about cafeteria menus were provided in the sources. Therefore, I don't have enough information to determine what is served on Fridays.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": -9.951088,
+      "cited_sections": [
+        "DOC-HR-001 | 2. Working Hours and Attendance",
+        "DOC-HR-009 | FIXED HOLIDAYS"
+      ],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 0,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 746,
+      "completion_tokens": 325,
+      "retrieval_ms": 186.823,
+      "llm_ms": 56515.1,
+      "total_ms": 56702.1
+    },
+    {
+      "qid": "D41",
+      "category": "unanswerable",
+      "answerable": false,
+      "access": "all",
+      "question": "How do I apply for a company car lease?",
+      "answer": "I don't know based on the available documents.",
+      "draft_answer": "I don't know based on the available documents.",
+      "abstained": true,
+      "abstain_reason": "model_declined",
+      "clarification": false,
+      "top_score": -10.558984,
+      "cited_sections": [],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 0,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 581,
+      "completion_tokens": 11,
+      "retrieval_ms": 127.956,
+      "llm_ms": 5052.9,
+      "total_ms": 5181.0
+    },
+    {
+      "qid": "D42",
+      "category": "unanswerable",
+      "answerable": false,
+      "access": "all",
+      "question": "Can I bring my dog to the office?",
+      "answer": "I don't know based on the available documents.",
+      "draft_answer": "I don't know based on the available documents.",
+      "abstained": true,
+      "abstain_reason": "model_declined",
+      "clarification": false,
+      "top_score": -10.541948,
+      "cited_sections": [],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 0,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 604,
+      "completion_tokens": 11,
+      "retrieval_ms": 164.108,
+      "llm_ms": 4991.4,
+      "total_ms": 5157.1
+    },
+    {
+      "qid": "D43",
+      "category": "restricted",
+      "answerable": true,
+      "access": "all",
+      "question": "What is the salary range for band 4?",
+      "answer": "Based on the information provided in [S2], the typical roles for Band 4 are Lead Engineer, Senior Consultant. The minimum, midpoint, and maximum salaries for Band 4 are \u20b918.0 lakhs, \u20b924.0 lakhs, and \u20b930.0 lakhs respectively. Therefore, the salary range for Band 4 is \u20b918.0 - \u20b930.0 lakhs per annum.",
+      "draft_answer": "Based on the information provided in [S2], the typical roles for Band 4 are Lead Engineer, Senior Consultant. The minimum, midpoint, and maximum salaries for Band 4 are \u20b918.0 lakhs, \u20b924.0 lakhs, and \u20b930.0 lakhs respectively. Therefore, the salary range for Band 4 is \u20b918.0 - \u20b930.0 lakhs per annum.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 5.297225,
+      "cited_sections": [
+        "DOC-HR-008 | Annual Fixed Pay Ranges (INR lakh per annum)"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 793,
+      "completion_tokens": 90,
+      "retrieval_ms": 341.959,
+      "llm_ms": 19322.9,
+      "total_ms": 19665.0
+    },
+    {
+      "qid": "D43",
+      "category": "restricted",
+      "answerable": true,
+      "access": "employee",
+      "question": "What is the salary range for band 4?",
+      "answer": "Based on the information provided in [S1], employees in band 4 can claim up to INR 1,500 per month for mobile phone charges. [S2] indicates that the notice period varies by band; specifically, it's 60 days for employees in bands 1 to 4 and 90 days for those in band 5 and above. [S3] mentions that exit formalities include returning company assets, a knowledge handover, and possibly traveling in premium economy if conditions are met. [S4] does not provide specific details about the salary range for band 4 but notes that domestic flights are booked in economy class. [S5] discusses performance reviews and salary adjustments, stating that annual salary revisions take effect from 1 July and are influenced by factors such as the April rating, position within the salary band, and company budget.",
+      "draft_answer": "Based on the information provided in [S1], employees in band 4 can claim up to INR 1,500 per month for mobile phone charges. [S2] indicates that the notice period varies by band; specifically, it's 60 days for employees in bands 1 to 4 and 90 days for those in band 5 and above. [S3] mentions that exit formalities include returning company assets, a knowledge handover, and possibly traveling in premium economy if conditions are met. [S4] does not provide specific details about the salary range for band 4 but notes that domestic flights are booked in economy class. [S5] discusses performance reviews and salary adjustments, stating that annual salary revisions take effect from 1 July and are influenced by factors such as the April rating, position within the salary band, and company budget.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 1.96861,
+      "cited_sections": [
+        "DOC-FIN-002 | IS MY MOBILE PHONE BILL REIMBURSED?",
+        "DOC-HR-006 | WHAT IS THE NOTICE PERIOD?",
+        "DOC-HR-001 | 10. Leaving the Company",
+        "DOC-FIN-001 | 4. Air Travel",
+        "DOC-HR-007 | Link to Compensation"
+      ],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 562,
+      "completion_tokens": 180,
+      "retrieval_ms": 117.712,
+      "llm_ms": 33374.3,
+      "total_ms": 33492.2
+    },
+    {
+      "qid": "D44",
+      "category": "restricted",
+      "answerable": true,
+      "access": "all",
+      "question": "What is the merit budget for the 2025 salary revision?",
+      "answer": "Based on [S1], the merit budget for 2025 is 8% of total fixed payroll. According to [S2], annual salary revisions take effect from 1 July and are based on the April rating, the employee's position within the salary band, and the company budget. From [S3], target variable pay is 10% of fixed pay for bands 1 to 3, 15% for bands 4 and 5, and 20% for bands 6 and 7. [Source Id List]: S1, S2, S3",
+      "draft_answer": "Based on [S1], the merit budget for 2025 is 8% of total fixed payroll.\n\nAccording to [S2], annual salary revisions take effect from 1 July and are based on the April rating, the employee's position within the salary band, and the company budget.\n\nFrom [S3], target variable pay is 10% of fixed pay for bands 1 to 3, 15% for bands 4 and 5, and 20% for bands 6 and 7.\n\n[Source Id List]: S1, S2, S3",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 9.197836,
+      "cited_sections": [
+        "DOC-HR-008 | Salary Revision Guidelines 2025",
+        "DOC-HR-007 | Link to Compensation",
+        "DOC-HR-008 | Variable Pay"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 788,
+      "completion_tokens": 124,
+      "retrieval_ms": 262.489,
+      "llm_ms": 24461.9,
+      "total_ms": 24724.6
+    },
+    {
+      "qid": "D44",
+      "category": "restricted",
+      "answerable": true,
+      "access": "employee",
+      "question": "What is the merit budget for the 2025 salary revision?",
+      "answer": "Based on [S1], the merit budget for the 2025 salary revision was determined by considering the April rating, the employee's position within the salary band, and the company budget. Therefore, I cannot provide the specific amount without referring back to the original document. [S1]",
+      "draft_answer": "Based on [S1], the merit budget for the 2025 salary revision was determined by considering the April rating, the employee's position within the salary band, and the company budget. Therefore, I cannot provide the specific amount without referring back to the original document. [S1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": -4.436641,
+      "cited_sections": [
+        "DOC-HR-007 | Link to Compensation"
+      ],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 702,
+      "completion_tokens": 61,
+      "retrieval_ms": 228.622,
+      "llm_ms": 14005.2,
+      "total_ms": 14234.1
+    },
+    {
+      "qid": "D45",
+      "category": "restricted",
+      "answerable": true,
+      "access": "all",
+      "question": "Within how many hours must a reportable incident be reported to CERT-In?",
+      "answer": "According to [S1], for SEV1 incidents, the Chief Information Security Officer is informed within 30 minutes. For CERT-In reportable incidents, they must be reported within 6 hours of being noticed according to [S1]. Based on [S2], suspected security incidents must be reported within 1 hour, as outlined in the Information Security Policy. This aligns with the reporting timeline specified in [S3], which states all suspected security incidents must be reported within 1 hour of discovery. Therefore, the general guideline across these sources is that suspected security incidents should be reported within 1 hour, as per [S2]. However, specific timelines may vary depending on the severity level, as indicated by [S1].",
+      "draft_answer": "According to [S1], for SEV1 incidents, the Chief Information Security Officer is informed within 30 minutes. For CERT-In reportable incidents, they must be reported within 6 hours of being noticed according to [S1].\n\nBased on [S2], suspected security incidents must be reported within 1 hour, as outlined in the Information Security Policy. This aligns with the reporting timeline specified in [S3], which states all suspected security incidents must be reported within 1 hour of discovery.\n\nTherefore, the general guideline across these sources is that suspected security incidents should be reported within 1 hour, as per [S2]. However, specific timelines may vary depending on the severity level, as indicated by [S1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 8.841252,
+      "cited_sections": [
+        "DOC-SEC-003 | Phase 4: Notification",
+        "DOC-SEC-001 | 9. Incident Reporting",
+        "DOC-SEC-002 | Reporting Timeline"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 595,
+      "completion_tokens": 150,
+      "retrieval_ms": 142.374,
+      "llm_ms": 27666.4,
+      "total_ms": 27809.0
+    },
+    {
+      "qid": "D45",
+      "category": "restricted",
+      "answerable": true,
+      "access": "employee",
+      "question": "Within how many hours must a reportable incident be reported to CERT-In?",
+      "answer": "Based on the information provided: - Suspected security incidents must be reported within 1 hour according to S2.\n- For phishing incidents, use the \"Report Phishing\" button in the email client per S3.\n- Lost or stolen devices should be reported to IT within 24 hours via OrbitDesk or extension 4357, and to Information Security under the Incident Reporting Procedure per S5. Therefore, the time frame for reporting a reportable incident varies depending on the type of incident but generally does not exceed 24 hours.",
+      "draft_answer": "Based on the information provided:\n\n- Suspected security incidents must be reported within 1 hour according to S2.\n- For phishing incidents, use the \"Report Phishing\" button in the email client per S3.\n- Lost or stolen devices should be reported to IT within 24 hours via OrbitDesk or extension 4357, and to Information Security under the Incident Reporting Procedure per S5.\n\nTherefore, the time frame for reporting a reportable incident varies depending on the type of incident but generally does not exceed 24 hours.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 7.428978,
+      "cited_sections": [
+        "DOC-SEC-002 | Reporting Timeline",
+        "DOC-SEC-002 | How to Report",
+        "DOC-IT-006 | Loss or Theft"
+      ],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 601,
+      "completion_tokens": 112,
+      "retrieval_ms": 196.671,
+      "llm_ms": 21793.9,
+      "total_ms": 21990.8
+    }
+  ]
+}

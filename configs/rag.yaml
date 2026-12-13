@@ -1,0 +1,21 @@
+# RAG configuration (Phase 4). Runtime values come from environment variables (EM_*), this
+# file documents the chosen defaults and where they were decided.
+version: 1
+llm:
+  provider: groq                     # EM_LLM_PROVIDER: groq | openai | ollama | hf_local | none
+  default_models:                    # EM_LLM_MODEL overrides; checked 2026-12-13
+    groq: openai/gpt-oss-20b
+    openai: gpt-6-luna
+    ollama: llama3.2:3b
+    hf_local: Qwen/Qwen2.5-1.5B-Instruct   # used for the sandbox evaluation
+  temperature: 0                     # deterministic, factual answers
+  max_tokens: 600
+  timeout_s: 30
+retrieval: hybrid_rerank             # EM_RETRIEVAL_PIPELINE (Phase 3)
+context:
+  top_k: 5                           # EM_RAG_TOP_K
+  budget_tokens: 1500                # EM_RAG_CONTEXT_TOKENS
+prompt_version: rag-v3               # src/enterprisemind/rag/prompts.py
+abstention:
+  min_rerank_score: -7.5             # EM_RAG_MIN_RERANK_SCORE, chosen on dev (D-026)
+  require_citations: true            # EM_RAG_REQUIRE_CITATIONS (D-025)

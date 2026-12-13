@@ -61,7 +61,7 @@ respects access rights and never acts without authorisation.
 | Small synthetic corpus makes metrics noisy | Report sample sizes; avoid over-claiming; expand corpus in Phase 2–3 |
 | Evaluation leakage (tuning on test queries) | Dev / held-out split fixed before tuning; held-out run only at phase ends |
 | LLM judge bias | Human-review sample, document judge model and prompt |
-| Gemini free-tier limits / cost | Provider abstraction, caching of eval runs, Ollama fallback |
+| LLM free-tier limits / cost | Provider abstraction (Groq default, OpenAI, Ollama, local transformers), caching of eval runs |
 | Model downloads on slow networks | CPU-sized models (MiniLM ~90 MB), cache directory documented |
 
 ---
@@ -91,7 +91,7 @@ pgvector from day one; SQLite is used only to make unit tests fast and dependenc
 Intelligence│ Intent classifier (P5) │   │ Agent layer: LangGraph supervisor│
           │ Query rewrite, RAG (P4)  │   │ + knowledge / HR / IT agents (P6)│
           │ LLM provider interface   │   │ approval checkpoints (P8)        │
-          │ (Gemini, Ollama)         │   └───────┬─────────────────────────┘
+          │ (Groq/OpenAI/Ollama)     │   └───────┬─────────────────────────┘
           └──────────┬───────────────┘           │ MCP client
                      │                   ┌───────▼─────────────────────────┐
           ┌──────────▼───────────────┐   │ MCP server: typed, authorised    │
@@ -135,15 +135,15 @@ response + metrics.
 | 3 | Token-aware chunking | 2 | Implemented |
 | 4 | Sentence Transformer embeddings (all-MiniLM-L6-v2 baseline) | 2 | Implemented |
 | 5 | PostgreSQL + pgvector storage | 1–2 | Implemented |
-| 6 | Keyword search | 3 | Planned |
+| 6 | Keyword search | 3 | Implemented and evaluated |
 | 7 | Semantic search | 2 | Implemented and evaluated |
 | 8 | Hybrid retrieval (RRF) | 3 | Implemented and evaluated |
 | 9 | Cross-encoder reranking | 3 | Implemented and evaluated |
-| 10 | Gemini RAG with verified citations | 4 | Planned |
+| 10 | RAG with verified citations (Groq default; provider-swappable) | 4 | Implemented; evaluated with a local 1.5B model |
 | 11 | ≥50 reviewed retrieval evaluation queries + metrics | 2–3 | Implemented (60 questions) |
-| 12 | FastAPI endpoints | 1+ | Document endpoints implemented |
+| 12 | FastAPI endpoints | 1+ | Documents, search, ask implemented |
 | 13 | Basic React chat UI | 9 (minimal version earlier) | Planned |
-| 14 | Automated tests | 1+ | Implemented for Phase 1 |
+| 14 | Automated tests | 1+ | Implemented through Phase 4 |
 | 15 | Reproducible README | 1+ | Implemented |
 
 After the MVP: intent classifier → LangGraph agents → MCP → approvals (in that order).
@@ -163,7 +163,7 @@ After the MVP: intent classifier → LangGraph agents → MCP → approvals (in 
 | Embeddings (P2) | sentence-transformers, `all-MiniLM-L6-v2` (384-d) | Small, CPU-fast, well-known baseline; compare BGE-small / E5-small later |
 | Reranker (P3) | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Small, standard passage reranker |
 | Keyword search (P3) | PostgreSQL full-text (`tsvector`, `ts_rank_cd`) and a BM25 implementation for comparison | FTS lives in the same DB; BM25 is the textbook baseline interviewers expect |
-| LLM (P4) | Google Gemini via provider interface; Ollama (Llama/Qwen) optional | Cloud quality + local/offline option; interface avoids vendor lock-in |
+| LLM (P4) | Groq (free tier) by default via an OpenAI-compatible client; OpenAI and Ollama supported; local transformers for offline evaluation | Changed from Gemini at the user's request (2026-12-13): fast free tier, no GPU needed; one client covers three providers |
 | NLP training (P5) | scikit-learn (TF-IDF + LR/LinearSVC), PyTorch + Transformers (DistilBERT) | Classical baselines vs transfer learning |
 | Agents (P6) | LangGraph | Explicit typed state graph, conditional edges, checkpoints for human approval |
 | Tools (P7) | Official MCP Python SDK | Standard tool discovery and schemas |
@@ -342,7 +342,7 @@ for: keyword, semantic, hybrid, hybrid + rerank, on identical queries.
 | 1 Foundation | Reproducible setup + ingestion baseline | See section 11 |
 | 2 Semantic retrieval | Chunking, embeddings, pgvector search, eval set v1 | Recall@5 / MRR measured on ≥50 reviewed queries |
 | 3 Hybrid + rerank | FTS/BM25, RRF, cross-encoder, comparison report | 4-way comparison table with latency |
-| 4 RAG | Gemini provider, prompts, context builder, citations, abstention | Faithfulness / citation accuracy measured; unanswerable handled |
+| 4 RAG | LLM providers, prompts, context builder, citations, abstention | Faithfulness / citation accuracy measured; unanswerable handled |
 | 5 Custom NLP | Intent dataset, TF-IDF baselines, DistilBERT fine-tune, confidence routing | Macro-F1 + confusion matrix for all models, leakage checks |
 | 6 Agents | LangGraph supervisor + knowledge/HR/IT agents | ≥1 agent executes a validated tool; step limits tested |
 | 7 MCP | MCP server + client, typed tools | Tool discovery + execution tests |

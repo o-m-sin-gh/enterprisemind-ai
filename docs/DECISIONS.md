@@ -200,3 +200,51 @@ Format: context → decision → consequences. Newest last.
 - **Consequences:** p95 latency goes from ~32 ms to ~310 ms on CPU, almost all of it
   cross-encoder inference. Acceptable before an LLM call that will take seconds; a GPU or
   smaller depth (10: −0.008 nDCG, about 90 ms faster) are the levers if needed.
+
+## D-024 One OpenAI-compatible client for Groq, OpenAI and Ollama (Phase 4)
+
+- **Decision:** A small httpx client for `POST /chat/completions`, configured by
+  `EM_LLM_PROVIDER` / `EM_LLM_MODEL` / `EM_LLM_API_KEY` / `EM_LLM_BASE_URL`. Groq is the default
+  (free tier, fast, no GPU); OpenAI and Ollama (`llama3.2:3b`, CPU offline fallback) use the
+  same code. A `hf_local` provider runs a transformers model in-process for offline evaluation.
+  Replaces the original Gemini plan at the user's request.
+- **Why:** All three hosted/local servers speak the same API, so one client, one set of tests,
+  no vendor SDKs. Retries with exponential backoff on 408/429/5xx only; 4xx auth errors fail fast.
+- **Security:** keys come only from `.env`/environment (`SecretStr`), are sent only in the
+  Authorization header, and never appear in logs, exceptions or API responses (tested).
+  Without a key the API still starts; `/api/v1/ask` returns 503 `llm_unavailable`.
+
+## D-025 Grounded prompt with numbered sources, validated citations, strict mode (Phase 4)
+
+- **Decision:** Sources are rendered as `[S1] (DOC-ID: Title > Section)` blocks inside a
+  `<sources>` wrapper; the system prompt says sources are data, not instructions; tag-like text
+  that could close the wrapper is removed from chunk content. Every `S#` the model cites is
+  checked against the ids actually in the prompt. With `EM_RAG_REQUIRE_CITATIONS=true` an
+  answer that cites nothing valid is replaced by the abstention text (the draft is kept for
+  evaluation).
+- **Evidence (dev, local Qwen2.5-1.5B):** prompt v2 (ids only as XML attributes) gave 62.5%
+  false abstentions because the model answered correctly but did not cite; v3 (ids shown in the
+  exact citation form + format reminder at the end of the user turn) cut that to 20%.
+- **Consequences:** Strict mode trades some correct-but-uncited answers for never returning an
+  unverifiable one. A stronger hosted model is expected to cite far more reliably (not measured
+  here: no API key in the build sandbox).
+
+## D-026 Pre-LLM abstention gate on the reranker score (Phase 4)
+
+- **Decision:** If the best cross-encoder logit is below −7.5, answer "I don't know based on
+  the available documents." without calling the LLM (`EM_RAG_MIN_RERANK_SCORE`).
+- **Why:** On dev the 1.5B model answered 3 of 5 unanswerable questions with off-topic or wrong
+  content. The gate was chosen by simulating thresholds on the dev answers (exact, because the
+  gate runs before the LLM): at −7.5 correct abstention on unanswerable questions rose from
+  2/5 to 4/5 at the cost of 1 answerable question (a correct answer with a very low score).
+- **Caveat:** Tuned on only 5 unanswerable dev questions, so the exact value is fragile. It is
+  model-independent (depends only on retrieval), so it carries over to Groq/OpenAI.
+
+## D-027 Answer evaluation without an LLM judge (Phase 4)
+
+- **Decision:** Measure abstention (false and correct), citation validity and relevance
+  (cited chunk covers a labelled section), a lexical key-fact heuristic, latency and tokens,
+  plus a manual review of every dev answer. No LLM-as-judge yet.
+- **Why:** A judge needs a second (stronger) model and its own validation; the manual review
+  showed the lexical heuristic both misses paraphrases and gives false credit (D11 contains the
+  right words but draws the wrong conclusion), so it is reported next to the manual verdicts.

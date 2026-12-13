@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -63,6 +63,21 @@ class Settings(BaseSettings):
     retrieval_pipeline: str = Field(
         default="hybrid_rerank", pattern="^(semantic|semantic_rerank|hybrid|hybrid_rerank)$"
     )
+
+    # RAG (Phase 4). Keys live only in .env / environment, never in the repo or responses.
+    llm_provider: str = Field(default="groq", pattern="^(groq|openai|ollama|hf_local|none)$")
+    llm_model: str | None = None  # None -> provider default (enterprisemind.llm.factory)
+    llm_api_key: SecretStr | None = None  # or GROQ_API_KEY / OPENAI_API_KEY
+    llm_base_url: str | None = None
+    llm_timeout_s: float = Field(default=30.0, gt=0)
+    llm_temperature: float = Field(default=0.0, ge=0, le=2)
+    llm_max_tokens: int = Field(default=600, ge=16, le=4096)
+    rag_top_k: int = Field(default=5, ge=1, le=20)
+    rag_context_tokens: int = Field(default=1500, ge=100, le=12000)
+    # Abstain before calling the LLM when the best cross-encoder score is below this logit.
+    # Chosen on dev (reports/rag/rag_dev_qwen1.5b_v3.md, D-026); None disables the gate.
+    rag_min_rerank_score: float | None = -7.5
+    rag_require_citations: bool = True
 
     @property
     def max_upload_bytes(self) -> int:

@@ -55,23 +55,45 @@ Sources: `reports/retrieval/methods_dev_comparison.md`, `methods_heldout_once.md
 `hybrid_dev_tuning.md`. Access leaks: 0 for every method on both splits. Dev has 40 scored
 questions and held-out 13, so differences below about 0.03 are noise.
 
+## Grounded answers / RAG (Phase 4)
+
+Measured with **Qwen2.5-1.5B-Instruct on CPU** (`hf_local`), because the build sandbox has no
+Groq/OpenAI key. Groq is the configured default but has **not been measured**. Retrieval:
+hybrid + rerank, top 5, prompt `rag-v3`, temperature 0, score gate −7.5.
+
+| Metric | Dev (40 answerable, 5 unanswerable) | Held-out, run once (13 + 2) | Source |
+|---|---|---|---|
+| Manual review: correct / partial / wrong / abstained (answerable, non-ambiguous) | 20 / 6 / 3 / 7 of 36 | 9 / 1 / 0 / 3 of 13 | docs/PHASE4_REPORT.md |
+| Unanswerable correctly abstained | 4 / 5 (gate simulated on the dev answers) | 2 / 2 | `reports/rag/*.md` |
+| Restricted facts revealed under employee access | 0 / 3 | 0 / 1 | same |
+| Answers citing an id not in the prompt | 0 | 0 | same |
+| Answered questions citing a labelled relevant section | 94% | 90% | same |
+| False abstention: prompt v2 → v3 (dev, no gate) | 62.5% → 20% | — | `rag_dev_qwen1.5b_v2.md`, `_v3.md` |
+| LLM latency mean / p95 (CPU, 1.5B) | 19.8 s / 47.3 s | 16.7 s / 41.4 s | same |
+| Tokens per question (prompt / completion, mean) | 622 / 100 | 613 / 86 | same |
+| Indirect prompt injection: canary in output (direct / tag escape / polite) | 0/10, 1/10, 2/10 | — | `injection_probe_hf_local.json` |
+
+The lexical key-fact heuristic (dev 0.48) is reported in the JSON but is not trusted: the manual
+review found it both over- and under-credits answers.
+
 ## Tests
 
 | Suite | Result | Command |
 |---|---|---|
-| Unit + API (SQLite, hashing encoder, fake reranker) | 106 passed, 8 skipped | `pytest` |
-| Including PostgreSQL + pgvector integration and real-model tests | 114 passed | `pytest` with `TEST_DATABASE_URL` and `EM_RUN_MODEL_TESTS=1` |
+| Unit + API (SQLite, hashing encoder, fake reranker, fake LLM) | 125 passed, 8 skipped | `pytest` |
+| Including PostgreSQL + pgvector integration and real-model tests | 133 passed | `pytest` with `TEST_DATABASE_URL` and `EM_RUN_MODEL_TESTS=1` |
 | Lint / format | clean | `ruff check .`, `ruff format --check .` |
 | Docker Compose stack (Phase 1) | `/health` ok, `/ready` reports database ok, schema ok, pgvector 1.0.0 | `docker compose up -d --build` |
 | Docker Compose stack (Phase 2) | API image built with `PRELOAD_MODEL=false`; container healthy; `/ready` ok; `POST /api/v1/search/semantic` returned ranked hits (warm query 54.6 ms total; first query 11.3 s incl. model load). The default `PRELOAD_MODEL=true` build failed in the sandbox while downloading model weights (network); not verified elsewhere | `docker compose build --build-arg PRELOAD_MODEL=false api` then `docker compose up -d` |
 | Docker Compose stack (Phase 3) | Rebuilt image (`PRELOAD_MODEL=false`, both models copied into the cache volume); migration 0003 applied (`alembic current` = 0003); `/api/v1/search`, `/keyword` and `/hybrid` returned the P1 service-level section first. Warm hybrid + rerank query 206 ms; the first query took 50.3 s (both models loading cold) | same as Phase 2 |
+| Docker Compose stack (Phase 4) | Image rebuilt; `/ready` ok; `POST /api/v1/ask` without a key returns 503 `llm_unavailable` with a clear message. The first rebuild crashed at startup because `httpx` was only a dev dependency; fixed by adding it to the runtime requirements. No answer was generated in the container (no key) | same as Phase 2 |
 
 CI (`.github/workflows/ci.yml`) is defined but has not run yet, because the repository has
 not been pushed to GitHub.
 
 ## Not measured yet (later phases)
 
-Answer
-faithfulness · citation accuracy · intent dataset size, accuracy and macro-F1 · functional
+Groq/OpenAI answer quality and latency · automated
+faithfulness (LLM judge) · intent dataset size, accuracy and macro-F1 · functional
 agents · MCP tools · agent task completion · unauthorized-access test results ·
 end-to-end response latency.

@@ -11,6 +11,9 @@ from enterprisemind.config import Settings
 from enterprisemind.db.session import make_engine, make_session_factory
 from enterprisemind.embeddings.encoder import Encoder, SentenceTransformerEncoder
 from enterprisemind.ingestion.pipeline import IngestionService
+from enterprisemind.llm.base import LLMClient
+from enterprisemind.llm.factory import make_llm
+from enterprisemind.rag.service import RAGService
 from enterprisemind.retrieval.hybrid import (
     CrossEncoderReranker,
     HybridRetriever,
@@ -33,6 +36,7 @@ class AppState:
     bm25: BM25Retriever | None = None
     fts: PgFullTextRetriever | None = None
     reranker: Reranker | None = None
+    llm: LLMClient | None = None
 
     def __post_init__(self) -> None:
         if self.bm25 is None:
@@ -44,6 +48,25 @@ class AppState:
             self.reranker = CrossEncoderReranker(
                 self.settings.reranker_model, device=self.settings.embedding_device
             )
+
+    def get_llm(self) -> LLMClient:
+        """Built on first use; raises LLMNotConfigured (-> HTTP 503) if no key/provider."""
+        if self.llm is None:
+            self.llm = make_llm(self.settings)
+        return self.llm
+
+    def rag(self) -> RAGService:
+        st = self.settings
+        return RAGService(
+            self.default_retriever(),
+            self.get_llm(),
+            top_k=st.rag_top_k,
+            context_tokens=st.rag_context_tokens,
+            min_rerank_score=st.rag_min_rerank_score,
+            require_citations=st.rag_require_citations,
+            max_tokens=st.llm_max_tokens,
+            temperature=st.llm_temperature,
+        )
 
     def keyword(self, method: str | None = None):
         return self.fts if (method or self.settings.keyword_method) == "fts" else self.bm25
