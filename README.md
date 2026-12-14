@@ -8,7 +8,12 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 > All documents and records are **synthetic**. They describe a fictional company
 > ("Orbitra Solutions") and contain no real or confidential company data.
 
-## Current status: Phase 10 complete (ingestion, hybrid search, grounded RAG, intent routing, HR/IT agents, MCP tools, auth, RBAC, approvals, audit, React workspace, tracing and reproducible evaluation)
+## Status: all 11 planned phases complete
+
+Built and tested on synthetic data, and run locally with Docker Compose. It has not been
+deployed to a server, and the login is demo-grade (no TLS, SSO or MFA). LLM results in the
+reports come from a local 1.5B model on CPU. The default provider (Groq) needs your own key and
+has not been measured. See [Limitations](#limitations).
 
 | Component | Status |
 |---|---|
@@ -27,9 +32,11 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 | React + TypeScript workspace: chat with sources and approval cards, reviews, knowledge base, retrieval playground, evaluation dashboard, audit log | Implemented; component tests and a browser smoke test against the real API (Phase 9) |
 | Request tracing (stages, LLM tokens and latency; no content stored), ops metrics API and Operations page, reproducible evaluation runner with quality gates, API latency benchmark | Implemented; no-LLM suites reproduce the committed reports exactly (Phase 10) |
 
-Measured results live in [reports/RESULTS.md](reports/RESULTS.md). The full plan is in
-[docs/PLANNING.md](docs/PLANNING.md), with the Phase 1 report in
-[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md), [docs/PHASE6_REPORT.md](docs/PHASE6_REPORT.md), [docs/PHASE7_REPORT.md](docs/PHASE7_REPORT.md) and [docs/PHASE8_REPORT.md](docs/PHASE8_REPORT.md).
+| Fresh-clone setup in Docker (`scripts/init_env.py`, `scripts/setup_demo.py`), deployment guide, demo script | Verified from an empty folder (Phase 11) |
+
+Measured results live in [reports/RESULTS.md](reports/RESULTS.md). The plan is in
+[docs/PLANNING.md](docs/PLANNING.md), and each phase has a report in `docs/PHASE<n>_REPORT.md`
+(see [Documentation](#documentation)).
 
 Headline (dev split, 40 scored questions): hybrid + rerank reaches nDCG@5 0.855 vs 0.805 for
 semantic search alone, at about 310 ms p95 on CPU; 0 restricted-document leaks.
@@ -47,23 +54,29 @@ semantic search alone, at about 310 ms p95 on CPU; 0 restricted-document leaks.
 ```powershell
 git clone <your-repo-url> enterprisemind-ai
 cd enterprisemind-ai
-Copy-Item .env.example .env          # edit POSTGRES_PASSWORD if you like
-# Required since Phase 8: a random JWT secret (and a demo password for the synthetic accounts)
-python -c "import secrets; print('EM_JWT_SECRET=' + secrets.token_urlsafe(48))" | Add-Content .env
-Add-Content .env "EM_DEMO_PASSWORD=<choose 10+ characters>"
-docker compose up -d --build         # starts PostgreSQL+pgvector and the API (runs migrations)
-docker compose ps                    # both services should show "healthy"
-
-# Build the PDFs and ingest the corpus inside the API container
-docker compose exec api python scripts/build_corpus.py
-docker compose exec api python scripts/ingest_corpus.py
-docker compose exec api python scripts/build_index.py --name structure-200-40 --strategy structure --size 200 --overlap 40 --activate
-docker compose exec api python scripts/seed_synthetic.py   # employees, leave, tickets, login accounts
-docker compose cp api:/app/reports/ingestion/ingestion_report.json reports/ingestion/
-
-Invoke-RestMethod http://127.0.0.1:8000/ready
-Start-Process http://127.0.0.1:8000/docs   # interactive OpenAPI docs
+python scripts\init_env.py           # creates .env: random JWT secret + the demo password you type
+docker compose up -d --build         # PostgreSQL+pgvector, the API (runs migrations) and the web app
+docker compose ps                    # db and api should show "healthy"
+docker compose exec api python scripts/setup_demo.py   # corpus, index, accounts, intent model (~1 min + downloads)
+Start-Process http://127.0.0.1:8080  # sign in as EMP-010 with your demo password
 ```
+
+`setup_demo.py` can be run again safely; finished steps are skipped. The first build downloads
+PyTorch (CPU) and bakes the two small MiniLM models into the image (about 180 MB).
+
+**Answers need an LLM.** Search, documents, reviews, approvals and the dashboards work
+without one. For chat answers, add one of these to `.env`, then run `docker compose up -d`:
+
+```powershell
+# Groq (default provider, free key at https://console.groq.com/keys)
+Add-Content .env "EM_LLM_API_KEY=<your Groq key>"
+# or Ollama running on Windows (CPU is fine for llama3.2:3b): ollama pull llama3.2:3b
+Add-Content .env "EM_LLM_PROVIDER=ollama"
+Add-Content .env "EM_LLM_BASE_URL=http://host.docker.internal:11434/v1"
+```
+
+Full guide with troubleshooting: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). A five-minute demo
+walkthrough: [docs/DEMO.md](docs/DEMO.md).
 
 ### Option B: Python on the host, database in Docker (best for development)
 
@@ -78,20 +91,17 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU build
 pip install -r requirements-dev.txt
 pip install --no-deps -e .
 
-Copy-Item .env.example .env
-# Set EM_JWT_SECRET (required) and EM_DEMO_PASSWORD in .env, see Option A for a one-liner
-# For /api/v1/ask: get a free Groq key (https://console.groq.com/keys) and set EM_LLM_API_KEY in .env
+python scripts\init_env.py           # .env with a JWT secret and your demo password
+# For chat answers: set EM_LLM_API_KEY (Groq) in .env, or EM_LLM_PROVIDER=ollama
 docker compose up -d db              # PostgreSQL + pgvector on 127.0.0.1:5432
-alembic upgrade head                 # create the schema
-python scripts\build_corpus.py       # render the 5 PDFs from data\documents\pdf_sources
-python scripts\ingest_corpus.py      # ingest all 24 documents, write reports\ingestion\ingestion_report.json
-# Build the semantic index (downloads all-MiniLM-L6-v2, ~90 MB, on first run) and evaluate it
-python scripts\build_index.py --name structure-200-40 --strategy structure --size 200 --overlap 40 --activate
-python scripts\evaluate_retrieval.py --split dev
-# Compare retrieval methods (downloads the cross-encoder reranker, ~90 MB, on first run)
-python scripts\evaluate_retrieval.py --split dev --methods semantic,bm25,hybrid,hybrid_rerank
+python scripts\setup_demo.py         # migrations, corpus, index, accounts, intent model
+uvicorn app.main:app --app-dir backend --reload        # API on http://127.0.0.1:8000/docs
 
-uvicorn app.main:app --app-dir backend --reload
+# second terminal: the web app (Node.js 22)
+cd frontend; npm ci; npm run dev     # http://127.0.0.1:5173
+
+# optional: evaluations
+python scripts\run_eval_suite.py     # reruns the no-LLM evaluations and compares with reports\
 ```
 
 > If you changed `POSTGRES_PASSWORD` in `.env`, update `EM_DATABASE_URL` to match. The
@@ -307,14 +317,27 @@ reports/                measured results only
 docs/                   plan, progress, decisions, interview prep, phase reports
 ```
 
+## Limitations
+
+- Synthetic data only (24 documents, about 60 employees); numbers do not transfer to a real
+  corpus without re-evaluation.
+- All LLM quality and latency numbers come from Qwen2.5-1.5B on CPU in the build sandbox.
+  Groq/OpenAI were not measured (no key there).
+- Demo-grade security: own login with JWT, no TLS, SSO, MFA or rate limiting; Compose binds
+  to 127.0.0.1 only. Not deployed to any server or cloud.
+- Traces are aggregated in the application database; no alerting, no cost tracking, no LLM
+  judge. Details per phase in the reports' "Known limitations" sections.
+
 ## Documentation
 
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Windows setup (Docker or host), configuration, troubleshooting
+- [docs/DEMO.md](docs/DEMO.md): five-minute demo script
 - [docs/PLANNING.md](docs/PLANNING.md): requirements, architecture, MVP, stack, datasets, roadmap
-- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md), [docs/PHASE6_REPORT.md](docs/PHASE6_REPORT.md), [docs/PHASE7_REPORT.md](docs/PHASE7_REPORT.md), [docs/PHASE8_REPORT.md](docs/PHASE8_REPORT.md): what each phase delivered, with actual results
+- Phase reports, what each phase delivered with actual results: [1](docs/PHASE1_REPORT.md), [2](docs/PHASE2_REPORT.md), [3](docs/PHASE3_REPORT.md), [4](docs/PHASE4_REPORT.md), [5](docs/PHASE5_REPORT.md), [6](docs/PHASE6_REPORT.md), [7](docs/PHASE7_REPORT.md), [8](docs/PHASE8_REPORT.md), [9](docs/PHASE9_REPORT.md), [10](docs/PHASE10_REPORT.md), [11](docs/PHASE11_REPORT.md)
 - [reports/retrieval/](reports/retrieval/), [reports/rag/](reports/rag/): retrieval and answer evaluation reports
 - [docs/DECISIONS.md](docs/DECISIONS.md): technical decision log
 - [docs/PROGRESS.md](docs/PROGRESS.md): development progress
-- [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md): concepts and interview questions per phase
+- [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md): interview pack (pitch, numbers, concepts and questions per phase)
 
 ## License
 

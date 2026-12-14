@@ -154,7 +154,7 @@ Small set, one small local model; not measured on Groq/OpenAI.
 
 ## Reproducibility and latency (Phase 10)
 
-Verification run `reports/runs/20261214T154152Z_phase10` on commit 44ab389 (clean tree):
+Verification run `reports/runs/20261214T154152Z_phase10` on commit 1c3be01 (clean tree; the run manifest records it as 44ab389, its id before commit messages were rewritten in Phase 11):
 retrieval (36 metrics), intent (12), MCP replay (5) and approval replay (8) matched the
 committed reports exactly; all 9 quality gates passed. Qwen2.5-1.5B on CPU repeated its
 Phase 4/6 outputs: 8/8 RAG answers and 4/4 agent tasks identical.
@@ -174,7 +174,7 @@ Search at concurrency 4: p50 630 ms, 6.2 req/s (vs 176 ms, 6.0 req/s at 1): CPU-
 
 | Suite | Result | Command |
 |---|---|---|
-| Unit + API (SQLite, hashing encoder, fake reranker, fake/scripted LLM, fake intent model) | 220 passed, 8 skipped (Phase 10) | `pytest` |
+| Unit + API (SQLite, hashing encoder, fake reranker, fake/scripted LLM, fake intent model) | 221 passed, 8 skipped (Phase 11) | `pytest` |
 | Including PostgreSQL + pgvector integration and real-model tests | 133 passed (Phase 4; not re-run in Phase 5) | `pytest` with `TEST_DATABASE_URL` and `EM_RUN_MODEL_TESTS=1` |
 | Lint / format | clean | `ruff check .`, `ruff format --check .` |
 | Frontend typecheck + component tests (Vitest, jsdom, mocked API) | tsc clean; 9/9 passed (Phase 10) | `cd frontend; npm run typecheck; npm test` |
@@ -193,6 +193,8 @@ Search at concurrency 4: p50 630 ms, 6.2 req/s (vs 176 ms, 6.0 req/s at 1): CPU-
 | Docker Compose stack (Phase 9) | API image rebuilt; frontend image (nginx) built from mirrored base images (Docker Hub rate-limited in the sandbox); `http://127.0.0.1:8080` served the app with the CSP header; smoke test through nginx without an LLM: 12/12 checks passed | `docker compose up -d --build` |
 
 | Docker Compose stack (Phase 10) | API and frontend images rebuilt; migration 0006; a search through nginx was traced (retrieval 446 ms, rerank 151 ms, caller EMP-120); smoke test 13/13 without an LLM | `docker compose up -d --build` |
+
+| Fresh clone, Docker (Phase 11) | Empty folder → `init_env.py` → `compose up` → `setup_demo.py` (index 8.0 s, intent model 14.5 s; re-run skips finished steps) → browser smoke 13/13 on port 8080; `/ask` without a key returns 503 `llm_unavailable`. Models copied into the cache volume (sandbox cannot reach the HF CDN from containers) | README Option A |
 
 CI (`.github/workflows/ci.yml`) is defined but has not run yet, because the repository has
 not been pushed to GitHub.

@@ -1,8 +1,48 @@
 # Interview Preparation
 
-Each phase adds concepts explained in plain language plus questions with answers tied to
-what this project *actually* does. Answers for later phases are written only after that
-phase is implemented, so every answer can point to real code.
+The pack starts with a short pitch, the architecture in one minute and a cheat sheet of
+measured numbers (each with its source file). After that, every phase has concepts explained
+in plain language and questions with answers tied to what this project actually does.
+
+## Pitch (30 seconds)
+
+"I built EnterpriseMind, an enterprise assistant over company documents and HR/IT systems,
+end to end. Documents are ingested and indexed in PostgreSQL with pgvector. Questions go
+through hybrid search with reranking and are answered with citations, only from what the
+user's role may read. A custom intent classifier routes requests to RAG or to LangGraph agents
+with typed HR/IT tools, also exposed through an MCP server. Every write needs the user's
+approval, everything is audited and traced, and evaluation is reproducible with one command.
+It runs on synthetic data for a fictional company, in Docker, with a React front end."
+
+## Architecture in one minute
+
+```
+Browser (React, token in memory) ──/api──> nginx ──> FastAPI (JWT, RBAC, tracing)
+   ├─ /search  : MiniLM embeddings (pgvector) + BM25 ──RRF──> cross-encoder rerank
+   ├─ /ask     : intent (MiniLM+LR) ─> retrieval (role filter in SQL) ─> LLM ─> citation check / abstain
+   ├─ /agent   : LangGraph supervisor ─> HR / IT agent ─> allow-listed tools (local or MCP)
+   │               writes ─> approval request (exact args + hash, 15 min, owner only) ─> user approves
+   └─ /ops     : request traces (timings, tokens; no content) ─> Operations page
+PostgreSQL 16: documents, chunks + vectors, HR/IT records, accounts, approvals, audit (append-only), traces
+LLM: Groq by default (OpenAI, Ollama, local transformers swappable by configuration)
+```
+
+## Numbers cheat sheet (all measured; synthetic data; LLM = Qwen2.5-1.5B on CPU)
+
+| What | Number | Source |
+|---|---|---|
+| Retrieval, held-out (13 scored questions), hybrid + rerank | recall@5 0.96, MRR@10 1.00, nDCG@5 0.97 (semantic alone: 0.92 / 0.91 / 0.89) | `reports/retrieval/methods_heldout_once.md` |
+| Retrieval, dev (40 scored), hybrid + rerank | recall@5 0.91 vs 0.85 semantic | `reports/retrieval/methods_dev_comparison.md` |
+| RAG held-out (Qwen 1.5B) | 10/13 answerable answered; 69% key facts when answered; 90% cited a relevant source; 2/2 unanswerable abstained; 0 invalid citations | `reports/rag/rag_heldout_qwen1.5b_v3_once.md` |
+| Intent (MiniLM + LR), macro-F1 | test 0.81, challenge 0.82, external 0.76 | `reports/intent/final_evaluation.md` |
+| Agents (Qwen 1.5B) | dev 22/30, held-out 9/12, 0 unwanted writes | `reports/agents/` |
+| MCP replay / approval replay | 42/42 identical / 42/42 same final records, 0 changes before approval | `reports/mcp/`, `reports/security/` |
+| Red team | 12/12 attacks blocked, 0 leaks | `reports/security/redteam_qwen1.5b_v1.md` |
+| Latency (4 CPUs) | search p50 179 ms; RAG answer p50 11.6 s (LLM 99%) | `reports/ops/benchmark_local_qwen1.5b.md` |
+| Reproducibility | no-LLM suites match exactly; local LLM 8/8 answers identical | `reports/runs/20261214T154152Z_phase10/` |
+| Tests | 221 pytest, 9 frontend, browser smoke 13–15 checks | `reports/RESULTS.md` |
+
+Say what is not measured: Groq/OpenAI quality and latency, real company data, production load.
 
 ---
 
@@ -752,7 +792,38 @@ labels, and online feedback (thumbs up/down) tied to trace ids.
 
 ---
 
-## Upcoming phases: questions to answer once implemented
+## Phase 11: Deployment and documentation
 
-**Phase 11 (deployment):** Fresh-clone setup, scaling, LLM judges and their bias,
-limitations, what you would change for production.
+**How do I know the README works?** I cloned the repository into an empty folder and
+followed it: `init_env.py`, `docker compose up -d --build`, `setup_demo.py`, then the browser
+smoke test against the new stack (13/13 checks). That run found three real gaps: duplicate
+keys in `.env` from append-only instructions, the intent model mount pointing at a host folder
+that a fresh clone does not have, and a model cache folder owned by root when models were not
+baked into the image. All three are fixed.
+
+**Why a setup script instead of more README steps?** Seven manual commands in the right
+order is where people get stuck. One idempotent script can be run again after a failure or an
+update; every step checks whether it is already done.
+
+**How would you scale it?**
+- Run the API stateless behind a load balancer, with migrations as a separate job.
+- Use managed PostgreSQL. pgvector with HNSW indexes is fine up to millions of chunks; beyond
+  that, consider a dedicated vector store.
+- Run the cross-encoder on a GPU, or cut the rerank depth.
+- Use a hosted LLM with streaming.
+- Move ingestion to a queue (Celery or RQ) so uploads do not block requests.
+- Pre-aggregate metrics and export traces with OTLP.
+
+**LLM-as-judge: why not, and how would you add it?** A judge needs calibration. I would label
+around 100 answers by hand, measure the judge's agreement with those labels, and watch for
+known biases (position, length, favouring its own family of models). Until then I report
+deterministic checks: key-fact coverage, citation validity and abstention.
+
+**What would you change for production?**
+- SSO with MFA, TLS, and rate limiting.
+- A secrets manager.
+- Real data connectors with their own permissions.
+- Evaluation on real questions with consent.
+- A hosted model measured for quality, latency and cost.
+- An external audit store.
+- Alerting on p95 latency, error rate and token spend.

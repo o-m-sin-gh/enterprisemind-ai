@@ -1,5 +1,5 @@
-# Local development stack. Ports are bound to 127.0.0.1 because the Phase 1 API has no
-# authentication yet (added in Phase 8). Do not expose this stack on a network.
+# Local demo stack: PostgreSQL + pgvector, the API and the web app (nginx). Ports are bound to
+# 127.0.0.1: the login is demo-grade (no TLS, SSO or MFA), so do not expose it on a network.
 name: enterprisemind
 
 services:
@@ -46,6 +46,8 @@ services:
       # Phase 8: required; compose stops with this message if it is not set in .env
       EM_JWT_SECRET: ${EM_JWT_SECRET:?Set EM_JWT_SECRET in .env (see .env.example)}
       EM_JWT_TTL_MINUTES: ${EM_JWT_TTL_MINUTES:-30}
+      # Password given to the synthetic demo accounts by scripts/setup_demo.py (demo data only)
+      EM_DEMO_PASSWORD: ${EM_DEMO_PASSWORD:-}
       EM_AGENT_WRITE_APPROVAL: ${EM_AGENT_WRITE_APPROVAL:-true}
       # Phase 9: the evaluation dashboard reads the committed report files (read-only mount)
       EM_REPORTS_DIR: /app/published_reports
@@ -56,7 +58,7 @@ services:
     volumes:
       - docstore:/app/storage/documents
       - hfcache:/home/appuser/.cache/huggingface
-      - ./artifacts/intent:/app/artifacts/intent:ro
+      - intent:/app/artifacts/intent   # trained by scripts/setup_demo.py (Phase 11)
       - ./reports:/app/published_reports:ro
     depends_on:
       db:
@@ -73,5 +75,6 @@ services:
 
 volumes:
   pgdata:
+  intent:
   docstore:
   hfcache:

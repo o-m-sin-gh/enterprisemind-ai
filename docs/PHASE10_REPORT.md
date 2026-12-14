@@ -186,7 +186,7 @@ pytest -q; cd frontend; npm test
 | Browser smoke test, Docker (nginx on 8080, no LLM) | 13/13 checks |
 | Migration 0006 | upgrade, downgrade, upgrade and `alembic check` clean on PostgreSQL |
 
-### Verification run `reports/runs/20261214T154152Z_phase10` (commit 44ab389, clean tree)
+### Verification run `reports/runs/20261214T154152Z_phase10` (commit 1c3be01, clean tree; recorded as 44ab389 before commit messages were rewritten in Phase 11)
 | Suite | Status | Compared | Seconds |
 |---|---|---|---|
 | retrieval (45 dev questions, 9 configs) | reproduced exactly | 36 metrics | 67.6 |

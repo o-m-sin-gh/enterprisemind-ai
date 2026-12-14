@@ -48,7 +48,6 @@ class AppState:
     reranker: Reranker | None = None
     llm: LLMClient | None = None
     intent: IntentRouter | None = None
-    _intent_checked: bool = False
     _agents: AgentService | None = None
     _security: dict | None = None
     _traces: TraceStore | None = None
@@ -110,9 +109,10 @@ class AppState:
             )
 
     def get_intent(self) -> IntentRouter | None:
-        """Loaded on first use from EM_INTENT_MODEL_DIR; None if no trained model exists."""
-        if self.intent is None and not self._intent_checked:
-            self._intent_checked = True
+        """Loaded on first use from EM_INTENT_MODEL_DIR; None while no trained model exists."""
+        # Re-checked while missing (one stat call), so a model trained after start-up, e.g. by
+        # scripts/setup_demo.py, is picked up without restarting the API.
+        if self.intent is None:
             path = self.settings.intent_model_dir
             if (path / "meta.json").exists():
                 from enterprisemind.intent.models import load_model

@@ -24,8 +24,10 @@ COPY scripts ./scripts
 COPY data ./data
 RUN pip install --no-deps . \
     && useradd --create-home --uid 1000 appuser \
-    && mkdir -p /app/storage/documents /app/reports \
-    && chown -R appuser:appuser /app/storage /app/reports /app/data/documents/corpus
+    && mkdir -p /app/storage/documents /app/reports /app/artifacts/intent \
+    && mkdir -p /home/appuser/.cache/huggingface \
+    && chown -R appuser:appuser /app/storage /app/reports /app/artifacts /app/data/documents/corpus \
+       /home/appuser/.cache
 
 USER appuser
 ENV EM_STORAGE_DIR=/app/storage/documents \

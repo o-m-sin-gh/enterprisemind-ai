@@ -12,7 +12,7 @@
 | 8 Security and approvals | **Complete** (2026-12-14) | See PHASE8_REPORT.md; demo-grade login (no SSO/MFA) |
 | 9 Frontend | **Complete** (2026-12-14) | See PHASE9_REPORT.md; browser smoke test 14/14 locally, 12/12 in Docker (no LLM) |
 | 10 Evaluation and LLMOps | **Complete** (2026-12-14) | See PHASE10_REPORT.md; no-LLM suites reproduce exactly; LLM numbers local 1.5B only |
-| 11 Deployment and documentation | Next | Docker + CI skeleton exists from Phase 1 |
+| 11 Deployment and documentation | **Complete** (2026-12-14) | See PHASE11_REPORT.md; fresh-clone Docker setup verified; CI not yet run on GitHub |
 
 ## Log
 
@@ -59,7 +59,7 @@
   (dev nDCG@5 0.805 → 0.855); hybrid alone was roughly equal to semantic.
 - 114 tests passing (106 default + 3 PostgreSQL + 5 real-model).
 - Finding: PostgreSQL `ts_rank_cd` (no IDF) scored far below BM25 (dev nDCG@5 0.580 vs 0.728).
-- From this phase on, commits are authored as o-m-sin-gh.
+- Commits are authored as o-m-sin-gh (Phases 1-2 were re-attributed in Phase 11).
 
 ### 2026-12-13: Phase 4
 
@@ -151,7 +151,18 @@
   outcomes, endpoints and a per-request waterfall.
 - `scripts/run_eval_suite.py`: manifest (commit, data hashes, packages), exact comparison with
   the committed reports, quality gates; CI runs the no-LLM suites. `scripts/benchmark_api.py`.
-- Measured: verification run on commit 44ab389 reproduced retrieval, intent, MCP and approval
+- Measured: verification run on commit 1c3be01 (44ab389 before the message rewrite) reproduced retrieval, intent, MCP and approval
   reports exactly; Qwen 1.5B repeated 8/8 RAG answers and 4/4 agent tasks; search p50 179 ms,
   RAG answer p50 11.6 s (LLM 99% of it). 220 pytest, 9 frontend tests, smoke 15/15.
 - Open: Groq measurement, cost table, LLM judge, OTLP export and alerting.
+
+### 2026-12-14: Phase 11
+
+- `scripts/init_env.py` (creates `.env`) and `scripts/setup_demo.py` (idempotent: migrations,
+  corpus, index, accounts, intent model). Compose: intent model in a named volume, demo
+  password passed to the API; image owns its model cache folder.
+- Fresh clone from an empty folder through the README's Docker path: three gaps found and
+  fixed; browser smoke test 13/13 on the new stack.
+- README rewrite, `docs/DEPLOYMENT.md`, `docs/DEMO.md`, interview pack (pitch, architecture,
+  numbers cheat sheet). Commit messages rewritten without Co-Authored-By and Claude-Session lines; all commits authored by o-m-sin-gh.
+- 221 pytest, 9 frontend tests. All 11 planned phases complete.
