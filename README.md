@@ -8,7 +8,7 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 > All documents and records are **synthetic**. They describe a fictional company
 > ("Orbitra Solutions") and contain no real or confidential company data.
 
-## Current status: Phase 8 complete (ingestion, hybrid search, grounded RAG, intent routing, HR/IT agents, MCP tools, auth, RBAC, approvals, audit)
+## Current status: Phase 9 complete (ingestion, hybrid search, grounded RAG, intent routing, HR/IT agents, MCP tools, auth, RBAC, approvals, audit, React workspace)
 
 | Component | Status |
 |---|---|
@@ -24,7 +24,7 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 | LangGraph supervisor + HR and IT agents (allow-listed, validated tools; loop guards; run log), synthetic HR/IT records | Implemented and evaluated with a local 1.5B model (Phase 6) |
 | MCP server (10 typed HR/IT tools, resources, prompts; stdio) + MCP client backend for the agents | Implemented and tested; replay of all 42 agent tasks identical to in-process tools (Phase 7) |
 | Login (JWT), RBAC with role-scoped retrieval, human approval of agent writes, manager/IT reviews, append-only audit log | Implemented and tested; red-team prompts run with a local 1.5B model (Phase 8) |
-| Frontend | Planned (Phase 9) |
+| React + TypeScript workspace: chat with sources and approval cards, reviews, knowledge base, retrieval playground, evaluation dashboard, audit log | Implemented; component tests and a browser smoke test against the real API (Phase 9) |
 
 Measured results live in [reports/RESULTS.md](reports/RESULTS.md). The full plan is in
 [docs/PLANNING.md](docs/PLANNING.md), with the Phase 1 report in
@@ -243,6 +243,7 @@ must match `POSTGRES_PASSWORD` in your `.env` (`change-me-locally` in `.env.exam
 | GET | `/api/v1/leave-requests/review` | Leave to review: direct reports (managers) or everyone (hr_manager) |
 | POST | `/api/v1/leave-requests/{id}/decision` | `{"approve": true\|false}`; never your own request |
 | GET/POST | `/api/v1/it/access-requests`, `/{id}/decision` | Access tickets awaiting approval (it_admin) |
+| GET | `/api/v1/reports/summary` | Headline numbers from the committed evaluation reports (dashboard) |
 | GET | `/api/v1/audit` | Audit log, filter by actor, action prefix, outcome, time (sys_admin) |
 | POST | `/api/v1/intent` | Intent label, confidence, route and probabilities (503 until a model is trained) |
 | POST | `/api/v1/ask` | Grounded answer with `[S#]` citations, abstention reason, token usage, timings (needs an LLM provider) |
@@ -260,11 +261,29 @@ for the employee's confirmation; security events go to an append-only audit log.
 demo setup (own login, no SSO/MFA, no TLS), so Docker Compose still binds to `127.0.0.1`.
 See [docs/PHASE8_REPORT.md](docs/PHASE8_REPORT.md).
 
+## Web app (Phase 9)
+
+![Chat with an approval card](docs/images/phase9-chat-approval.png)
+
+```powershell
+# with the API running on 127.0.0.1:8000 (Node.js 22)
+cd frontend
+npm ci
+npm run dev     # http://127.0.0.1:5173, sign in as EMP-010 with your EM_DEMO_PASSWORD
+npm test
+```
+
+With Docker, `docker compose up -d --build` also starts the frontend on
+http://127.0.0.1:8080 (nginx serves the build and forwards `/api` to the API container).
+The token stays in browser memory (a reload signs you out) and provider keys never reach the
+browser. See [docs/PHASE9_REPORT.md](docs/PHASE9_REPORT.md).
+
 ## Project layout
 
 ```
 src/enterprisemind/     core library (config, db, ingestion, embeddings, retrieval, llm, rag, intent, enterprise, agents, mcp_server, security)
 backend/app/            FastAPI layer (routers, schemas, dependency injection)
+frontend/               React + TypeScript workspace (Vite, Tailwind, TanStack Query, Recharts)
 migrations/             Alembic migrations
 data/documents/         manifest.yaml, corpus/ (MD/TXT + generated PDFs), pdf_sources/
 scripts/                build_corpus.py, ingest_corpus.py, db-init/

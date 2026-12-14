@@ -442,3 +442,40 @@ Format: context → decision → consequences. Newest last.
   owner can still drop the trigger, so a production system would ship events to a separate
   write-once store (or hash-chain them).
 
+## D-047 Bearer token in memory only (Phase 9)
+
+- **Decision:** The SPA keeps the JWT in a module variable and React state; nothing in
+  localStorage, sessionStorage or cookies. A 401 sends the user back to the login page.
+- **Why:** Storage is readable by any injected script; memory limits that exposure, and the
+  30-minute token already bounds the damage. Cost: a reload signs you out. A production setup
+  would use an httpOnly SameSite cookie via a backend-for-frontend or OIDC with refresh tokens.
+
+## D-048 Same origin through a proxy, no CORS (Phase 9)
+
+- **Decision:** Vite dev/preview and nginx (Docker) forward `/api`, `/health`, `/ready` to the
+  API. The API has no CORS configuration. nginx adds a strict CSP and `X-Frame-Options`.
+- **Why:** One origin means no CORS surface and no browser path to LLM providers; keys stay
+  in the API container.
+
+## D-049 Small hash router instead of react-router (Phase 9)
+
+- **Decision:** Nine pages selected by `#/page`, filtered by the user's permissions.
+- **Why:** No nested routes or loaders needed; hash routes also work behind nginx and
+  `vite preview` without rewrite rules. Easy to swap for react-router if the app grows.
+
+## D-050 Dashboard reads committed report files through the API (Phase 9)
+
+- **Decision:** `GET /api/v1/reports/summary` reads the JSON reports written by the evaluation
+  scripts (`EM_REPORTS_DIR`, mounted read-only in Docker) and names each source file; missing
+  files are listed. The browser never computes or hardcodes a metric.
+- **Why:** The dashboard can only show numbers that exist in `reports/`, which keeps the
+  "never invent metrics" rule enforceable and reviewable.
+
+## D-051 Component tests plus one real-browser smoke test (Phase 9)
+
+- **Decision:** Vitest + Testing Library with a mocked `fetch` for behaviour, and
+  `scripts/smoke.mjs` (playwright-core driving an installed Chrome) against the real API for
+  the exit criterion. Chart pages are lazy-loaded.
+- **Why:** jsdom is fast but not a browser: the first real run caught a crash (Chrome returns
+  a Promise from `scrollIntoView`) that jsdom could not. playwright-core avoids downloading
+  browsers in CI or on a laptop that already has Chrome.

@@ -94,6 +94,8 @@ class Settings(BaseSettings):
     agent_today: date | None = None
     # Where agent tools run (Phase 7): in process, or on the MCP server over stdio.
     agent_tool_backend: str = Field(default="local", pattern="^(local|mcp)$")
+    # Committed evaluation reports, read by the dashboard (Phase 9).
+    reports_dir: Path = PROJECT_ROOT / "reports"
     # Security (Phase 8). The API refuses to start without a JWT secret of 32+ characters.
     # Generate one: python -c "import secrets; print(secrets.token_urlsafe(48))"
     jwt_secret: SecretStr | None = None

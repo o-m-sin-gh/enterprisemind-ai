@@ -156,9 +156,11 @@ Small set, one small local model; not measured on Groq/OpenAI.
 
 | Suite | Result | Command |
 |---|---|---|
-| Unit + API (SQLite, hashing encoder, fake reranker, fake/scripted LLM, fake intent model) | 198 passed, 8 skipped (Phase 8) | `pytest` |
+| Unit + API (SQLite, hashing encoder, fake reranker, fake/scripted LLM, fake intent model) | 202 passed, 8 skipped (Phase 9) | `pytest` |
 | Including PostgreSQL + pgvector integration and real-model tests | 133 passed (Phase 4; not re-run in Phase 5) | `pytest` with `TEST_DATABASE_URL` and `EM_RUN_MODEL_TESTS=1` |
 | Lint / format | clean | `ruff check .`, `ruff format --check .` |
+| Frontend typecheck + component tests (Vitest, jsdom, mocked API) | tsc clean; 7/7 passed (Phase 9) | `cd frontend; npm run typecheck; npm test` |
+| Frontend browser smoke test (headless Chrome, real API on PostgreSQL, Qwen 1.5B for chat) | 14/14 checks passed; chat turn 23.9 s; no console errors (Phase 9) | `cd frontend; npm run smoke` |
 | Docker Compose stack (Phase 1) | `/health` ok, `/ready` reports database ok, schema ok, pgvector 1.0.0 | `docker compose up -d --build` |
 | Docker Compose stack (Phase 2) | API image built with `PRELOAD_MODEL=false`; container healthy; `/ready` ok; `POST /api/v1/search/semantic` returned ranked hits (warm query 54.6 ms total; first query 11.3 s incl. model load). The default `PRELOAD_MODEL=true` build failed in the sandbox while downloading model weights (network); not verified elsewhere | `docker compose build --build-arg PRELOAD_MODEL=false api` then `docker compose up -d` |
 | Docker Compose stack (Phase 3) | Rebuilt image (`PRELOAD_MODEL=false`, both models copied into the cache volume); migration 0003 applied (`alembic current` = 0003); `/api/v1/search`, `/keyword` and `/hybrid` returned the P1 service-level section first. Warm hybrid + rerank query 206 ms; the first query took 50.3 s (both models loading cold) | same as Phase 2 |
@@ -169,6 +171,8 @@ Small set, one small local model; not measured on Groq/OpenAI.
 | Docker Compose stack (Phase 7) | Image rebuilt with `mcp`; stack up with `EM_AGENT_TOOL_BACKEND=mcp`; `/ready` ok. `scripts/mcp_demo.py` in the container (EMP-011, `get_ticket_status` INC-2003) connected over stdio in 1485 ms and returned `pending_user` in 6.8 ms. Smalltalk via `/agent/chat` reported `tool_backend: mcp`, 0 calls, 1738 ms connect (measured before the lazy-connect change, which was not re-checked in Docker) | same as Phase 2 |
 
 | Docker Compose stack (Phase 8) | Image rebuilt; migration 0005 applied; accounts seeded with a demo password. No token, the old demo header, a wrong password and a revoked token all return 401. "Band 5 salary range" search: employee/it_admin/sys_admin got no DOC-HR-008, hr_manager got DOC-HR-008 (warm 152–373 ms; first query 53.5 s while models loaded). it_admin got DOC-SEC-003; employee asking for confidential+restricted got 0 hits. Employee: 403 on audit and upload. `UPDATE audit_events` rejected by the trigger | same as Phase 2, plus `EM_JWT_SECRET` in `.env` |
+
+| Docker Compose stack (Phase 9) | API image rebuilt; frontend image (nginx) built from mirrored base images (Docker Hub rate-limited in the sandbox); `http://127.0.0.1:8080` served the app with the CSP header; smoke test through nginx without an LLM: 12/12 checks passed | `docker compose up -d --build` |
 
 CI (`.github/workflows/ci.yml`) is defined but has not run yet, because the repository has
 not been pushed to GitHub.

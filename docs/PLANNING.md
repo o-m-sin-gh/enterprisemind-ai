@@ -142,11 +142,11 @@ response + metrics.
 | 10 | RAG with verified citations (Groq default; provider-swappable) | 4 | Implemented; evaluated with a local 1.5B model |
 | 11 | ≥50 reviewed retrieval evaluation queries + metrics | 2–3 | Implemented (60 questions) |
 | 12 | FastAPI endpoints | 1+ | Documents, search, ask, intent, agents implemented |
-| 13 | Basic React chat UI | 9 (minimal version earlier) | Planned |
+| 13 | Basic React chat UI | 9 (minimal version earlier) | Implemented (full workspace, Phase 9) |
 | 14 | Automated tests | 1+ | Implemented through Phase 8 |
 | 15 | Reproducible README | 1+ | Implemented |
 
-After the MVP: intent classifier → LangGraph agents → MCP → approvals (in that order). Intent, agents, MCP and approvals are implemented (Phases 5–8).
+After the MVP: intent classifier → LangGraph agents → MCP → approvals (in that order). Intent, agents, MCP and approvals are implemented (Phases 5–8); the React workspace in Phase 9.
 
 ---
 
@@ -206,7 +206,7 @@ enterprisemind-ai/
 │   ├── evaluation/, monitoring/      # planned
 ├── backend/app/                      # implemented: main, api/{health,documents}, schemas, deps, state
 ├── backend/Dockerfile                # implemented
-├── frontend/                         # planned (P9)
+├── frontend/                         # React + TS workspace (P9)
 ├── migrations/                       # implemented: 0001 (documents, sections, ingestion jobs, pgvector)
 ├── scripts/                          # implemented: build_corpus.py, ingest_corpus.py, db-init/
 ├── tests/                            # implemented: 51 tests

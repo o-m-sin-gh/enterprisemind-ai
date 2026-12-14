@@ -10,8 +10,8 @@
 | 6 Agentic AI | **Complete** (2026-12-14) | See PHASE6_REPORT.md; measured with a local 1.5B model only |
 | 7 MCP and enterprise tools | **Complete** (2026-12-14) | See PHASE7_REPORT.md; stdio transport; 42/42 replay identical |
 | 8 Security and approvals | **Complete** (2026-12-14) | See PHASE8_REPORT.md; demo-grade login (no SSO/MFA) |
-| 9 Frontend | Next | React workspace incl. approval and review screens |
-| 10 Evaluation and LLMOps | Not started | |
+| 9 Frontend | **Complete** (2026-12-14) | See PHASE9_REPORT.md; browser smoke test 14/14 locally, 12/12 in Docker (no LLM) |
+| 10 Evaluation and LLMOps | Next | |
 | 11 Deployment and documentation | Not started | Docker + CI skeleton exists from Phase 1 |
 
 ## Log
@@ -129,3 +129,15 @@
   (Qwen 1.5B) 12/12 attacks blocked, 0 leaks, 1/2 positive controls answered. Docker checked.
 - Open: SSO/MFA/rate limiting; HTTP MCP with OAuth; other-employee guard false positive on
   the user's own manager (S11); external audit store.
+
+### 2026-12-14: Phase 9
+
+- React + TypeScript workspace (Vite, Tailwind, TanStack Query, Recharts): login, chat with
+  sources, approval cards and agent trace, workspace, approvals, manager/IT reviews,
+  role-filtered knowledge base, retrieval playground, evaluation dashboard, audit log.
+- Token in memory only; same-origin proxy (Vite dev, nginx in Docker with CSP); provider keys
+  stay server-side. New `GET /api/v1/reports/summary` reads the committed report files.
+- Measured: typecheck clean, 7/7 component tests, 202 pytest passed (4 new); browser smoke
+  test 14/14 against the real API (chat with Qwen 1.5B, 23.9 s), 12/12 against Docker on
+  port 8080 without an LLM. The first browser run found a chat crash in Chrome (fixed).
+- Open: streaming answers, upload screen, refresh tokens/OIDC, accessibility audit.

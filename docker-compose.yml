@@ -47,15 +47,27 @@ services:
       EM_JWT_SECRET: ${EM_JWT_SECRET:?Set EM_JWT_SECRET in .env (see .env.example)}
       EM_JWT_TTL_MINUTES: ${EM_JWT_TTL_MINUTES:-30}
       EM_AGENT_WRITE_APPROVAL: ${EM_AGENT_WRITE_APPROVAL:-true}
+      # Phase 9: the evaluation dashboard reads the committed report files (read-only mount)
+      EM_REPORTS_DIR: /app/published_reports
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
       - docstore:/app/storage/documents
       - hfcache:/home/appuser/.cache/huggingface
       - ./artifacts/intent:/app/artifacts/intent:ro
+      - ./reports:/app/published_reports:ro
     depends_on:
       db:
         condition: service_healthy
+
+  # Phase 9: React app served by nginx; /api is proxied to the api service (one origin).
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - api
 
 volumes:
   pgdata:

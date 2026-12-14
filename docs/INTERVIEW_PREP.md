@@ -676,6 +676,43 @@ rules, and an external audit store.
 
 ---
 
+## Phase 9: React frontend
+
+**Where do you store the JWT in the browser and why?** In memory only. localStorage is
+readable by any script that gets injected (XSS); memory narrows that, and the token expires
+after 30 minutes anyway. Trade-off: a reload signs you out. In production I'd use an httpOnly,
+SameSite cookie set by a backend-for-frontend, or OIDC with refresh tokens.
+
+**If the UI hides the Audit link, is that security?** No. It's convenience. The API checks
+the permission on every request (tests show employees get 403), so a user who types the URL or
+calls the API directly still gets nothing.
+
+**How do you keep LLM keys out of the frontend?** The browser only talks to its own origin;
+Vite in development and nginx in Docker forward `/api` to FastAPI, which holds the key. No
+CORS, no provider SDK in the bundle.
+
+**How does the approval flow look to a user?** The agent's reply shows a card with the exact
+change ("Apply for casual leave 2026-12-21, 1 working day"), request id and expiry. Approve
+calls the approval endpoint; the server executes the stored arguments without the LLM and the
+card shows the server's result. If the model's text claims something already happened, the UI
+shows a warning beside it.
+
+**Why TanStack Query?** It separates server state (cached, refetched, invalidated after a
+mutation) from UI state. After an approval I invalidate `approvals` and `me`, so the
+workspace and lists refresh without manual wiring.
+
+**How did you test the UI?** Component tests with a mocked `fetch` (login errors, token not in
+storage, 401 handling, role-based navigation, approval click), plus a browser smoke test that
+logs in as five roles against the real API. The browser run caught a crash jsdom could not:
+Chrome returns a Promise from `scrollIntoView`, and my effect returned it, which React treats
+as a clean-up function.
+
+**How do you keep the dashboard honest?** It never computes metrics. An API endpoint reads the
+JSON files the evaluation scripts wrote, each block names its source file, and missing files
+are listed instead of shown as numbers.
+
+---
+
 ## Upcoming phases: questions to answer once implemented
 
 **Phase 10–11 (LLMOps):** Token and latency monitoring, evaluation with LLM judges and
