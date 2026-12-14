@@ -337,7 +337,6 @@ docs/                   plan, progress, decisions, interview prep, phase reports
 - [reports/retrieval/](reports/retrieval/), [reports/rag/](reports/rag/): retrieval and answer evaluation reports
 - [docs/DECISIONS.md](docs/DECISIONS.md): technical decision log
 - [docs/PROGRESS.md](docs/PROGRESS.md): development progress
-- [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md): interview pack (pitch, numbers, concepts and questions per phase)
 
 ## License
 
