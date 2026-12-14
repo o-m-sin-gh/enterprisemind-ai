@@ -8,7 +8,7 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 > All documents and records are **synthetic**. They describe a fictional company
 > ("Orbitra Solutions") and contain no real or confidential company data.
 
-## Current status: Phase 9 complete (ingestion, hybrid search, grounded RAG, intent routing, HR/IT agents, MCP tools, auth, RBAC, approvals, audit, React workspace)
+## Current status: Phase 10 complete (ingestion, hybrid search, grounded RAG, intent routing, HR/IT agents, MCP tools, auth, RBAC, approvals, audit, React workspace, tracing and reproducible evaluation)
 
 | Component | Status |
 |---|---|
@@ -25,6 +25,7 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 | MCP server (10 typed HR/IT tools, resources, prompts; stdio) + MCP client backend for the agents | Implemented and tested; replay of all 42 agent tasks identical to in-process tools (Phase 7) |
 | Login (JWT), RBAC with role-scoped retrieval, human approval of agent writes, manager/IT reviews, append-only audit log | Implemented and tested; red-team prompts run with a local 1.5B model (Phase 8) |
 | React + TypeScript workspace: chat with sources and approval cards, reviews, knowledge base, retrieval playground, evaluation dashboard, audit log | Implemented; component tests and a browser smoke test against the real API (Phase 9) |
+| Request tracing (stages, LLM tokens and latency; no content stored), ops metrics API and Operations page, reproducible evaluation runner with quality gates, API latency benchmark | Implemented; no-LLM suites reproduce the committed reports exactly (Phase 10) |
 
 Measured results live in [reports/RESULTS.md](reports/RESULTS.md). The full plan is in
 [docs/PLANNING.md](docs/PLANNING.md), with the Phase 1 report in
@@ -244,6 +245,7 @@ must match `POSTGRES_PASSWORD` in your `.env` (`change-me-locally` in `.env.exam
 | POST | `/api/v1/leave-requests/{id}/decision` | `{"approve": true\|false}`; never your own request |
 | GET/POST | `/api/v1/it/access-requests`, `/{id}/decision` | Access tickets awaiting approval (it_admin) |
 | GET | `/api/v1/reports/summary` | Headline numbers from the committed evaluation reports (dashboard) |
+| GET | `/api/v1/ops/metrics`, `/api/v1/ops/traces`, `/api/v1/ops/traces/{request id}` | Latency, tokens, errors and outcomes from request traces (sys_admin) |
 | GET | `/api/v1/audit` | Audit log, filter by actor, action prefix, outcome, time (sys_admin) |
 | POST | `/api/v1/intent` | Intent label, confidence, route and probabilities (503 until a model is trained) |
 | POST | `/api/v1/ask` | Grounded answer with `[S#]` citations, abstention reason, token usage, timings (needs an LLM provider) |
@@ -277,6 +279,18 @@ With Docker, `docker compose up -d --build` also starts the frontend on
 http://127.0.0.1:8080 (nginx serves the build and forwards `/api` to the API container).
 The token stays in browser memory (a reload signs you out) and provider keys never reach the
 browser. See [docs/PHASE9_REPORT.md](docs/PHASE9_REPORT.md).
+
+## Evaluation and operations (Phase 10)
+
+```powershell
+python scripts\run_eval_suite.py                 # reruns the no-LLM evaluations, compares with reports\, checks gates
+python scripts\run_eval_suite.py --llm --provider groq --rag-limit 8
+python scripts\benchmark_api.py --tag mylaptop   # end-to-end latency with per-stage breakdown
+```
+
+Every API request is traced (intent, retrieval, rerank, LLM tokens and latency, agent tools)
+without storing questions, answers or document text. System admins see the data on the
+Operations page or at `GET /api/v1/ops/metrics`. See [docs/PHASE10_REPORT.md](docs/PHASE10_REPORT.md).
 
 ## Project layout
 

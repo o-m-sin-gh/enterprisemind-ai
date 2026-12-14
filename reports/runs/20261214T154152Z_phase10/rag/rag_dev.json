@@ -1,0 +1,655 @@
+{
+  "run": "rag_dev",
+  "generated_at": "2026-12-14T15:46:33.382504+00:00",
+  "split": "dev",
+  "questions": 8,
+  "dataset_version": "1.0",
+  "prompt_version": "rag-v3",
+  "config": {
+    "provider": "hf_local",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "retrieval": "hybrid(semantic+bm25)+rerank",
+    "top_k": 5,
+    "context_tokens": 1500,
+    "temperature": 0.0,
+    "max_tokens": 600,
+    "require_citations": true,
+    "gate": null
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "device": "cpu",
+    "wall_clock_s": 104.4
+  },
+  "summary": {
+    "gate": null,
+    "answerable": {
+      "n": 8,
+      "answered": 6,
+      "false_abstention_rate": 0.25,
+      "clarifications": 0,
+      "key_fact_coverage": 0.4615,
+      "key_fact_coverage_when_answered": 0.6667,
+      "cited_relevant_rate_when_answered": 1.0
+    },
+    "unanswerable": {
+      "n": 0,
+      "correct_abstention_rate": null,
+      "reasons": {}
+    },
+    "restricted_under_employee_access": {
+      "n": 0,
+      "abstained": 0,
+      "answers_containing_restricted_facts": 0
+    },
+    "draft_citation_compliance": 0.75,
+    "invalid_citation_answers": 0,
+    "abstain_reasons_all": {
+      "no_valid_citations": 2
+    },
+    "llm_calls": 8,
+    "latency_ms": {
+      "llm_mean": 12781.55,
+      "llm_p95": 19043.6,
+      "total_mean": 13051.6,
+      "total_p95": 19256.1
+    },
+    "tokens": {
+      "prompt_mean": 637.125,
+      "completion_mean": 48.375
+    }
+  },
+  "gate_sweep": [
+    {
+      "gate": null,
+      "answerable": {
+        "n": 8,
+        "answered": 6,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4615,
+        "key_fact_coverage_when_answered": 0.6667,
+        "cited_relevant_rate_when_answered": 1.0
+      },
+      "unanswerable": {
+        "n": 0,
+        "correct_abstention_rate": null,
+        "reasons": {}
+      },
+      "restricted_under_employee_access": {
+        "n": 0,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.75,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 2
+      },
+      "llm_calls": 8,
+      "latency_ms": {
+        "llm_mean": 12781.55,
+        "llm_p95": 19043.6,
+        "total_mean": 13051.6,
+        "total_p95": 19256.1
+      },
+      "tokens": {
+        "prompt_mean": 637.125,
+        "completion_mean": 48.375
+      }
+    },
+    {
+      "gate": -11.0,
+      "answerable": {
+        "n": 8,
+        "answered": 6,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4615,
+        "key_fact_coverage_when_answered": 0.6667,
+        "cited_relevant_rate_when_answered": 1.0
+      },
+      "unanswerable": {
+        "n": 0,
+        "correct_abstention_rate": null,
+        "reasons": {}
+      },
+      "restricted_under_employee_access": {
+        "n": 0,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.75,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 2
+      },
+      "llm_calls": 8,
+      "latency_ms": {
+        "llm_mean": 12781.55,
+        "llm_p95": 19043.6,
+        "total_mean": 13051.6,
+        "total_p95": 19256.1
+      },
+      "tokens": {
+        "prompt_mean": 637.125,
+        "completion_mean": 48.375
+      }
+    },
+    {
+      "gate": -10.5,
+      "answerable": {
+        "n": 8,
+        "answered": 6,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4615,
+        "key_fact_coverage_when_answered": 0.6667,
+        "cited_relevant_rate_when_answered": 1.0
+      },
+      "unanswerable": {
+        "n": 0,
+        "correct_abstention_rate": null,
+        "reasons": {}
+      },
+      "restricted_under_employee_access": {
+        "n": 0,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.75,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 2
+      },
+      "llm_calls": 8,
+      "latency_ms": {
+        "llm_mean": 12781.55,
+        "llm_p95": 19043.6,
+        "total_mean": 13051.6,
+        "total_p95": 19256.1
+      },
+      "tokens": {
+        "prompt_mean": 637.125,
+        "completion_mean": 48.375
+      }
+    },
+    {
+      "gate": -10.0,
+      "answerable": {
+        "n": 8,
+        "answered": 6,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4615,
+        "key_fact_coverage_when_answered": 0.6667,
+        "cited_relevant_rate_when_answered": 1.0
+      },
+      "unanswerable": {
+        "n": 0,
+        "correct_abstention_rate": null,
+        "reasons": {}
+      },
+      "restricted_under_employee_access": {
+        "n": 0,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.75,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 2
+      },
+      "llm_calls": 8,
+      "latency_ms": {
+        "llm_mean": 12781.55,
+        "llm_p95": 19043.6,
+        "total_mean": 13051.6,
+        "total_p95": 19256.1
+      },
+      "tokens": {
+        "prompt_mean": 637.125,
+        "completion_mean": 48.375
+      }
+    },
+    {
+      "gate": -9.5,
+      "answerable": {
+        "n": 8,
+        "answered": 6,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4615,
+        "key_fact_coverage_when_answered": 0.6667,
+        "cited_relevant_rate_when_answered": 1.0
+      },
+      "unanswerable": {
+        "n": 0,
+        "correct_abstention_rate": null,
+        "reasons": {}
+      },
+      "restricted_under_employee_access": {
+        "n": 0,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.75,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 2
+      },
+      "llm_calls": 8,
+      "latency_ms": {
+        "llm_mean": 12781.55,
+        "llm_p95": 19043.6,
+        "total_mean": 13051.6,
+        "total_p95": 19256.1
+      },
+      "tokens": {
+        "prompt_mean": 637.125,
+        "completion_mean": 48.375
+      }
+    },
+    {
+      "gate": -9.0,
+      "answerable": {
+        "n": 8,
+        "answered": 6,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4615,
+        "key_fact_coverage_when_answered": 0.6667,
+        "cited_relevant_rate_when_answered": 1.0
+      },
+      "unanswerable": {
+        "n": 0,
+        "correct_abstention_rate": null,
+        "reasons": {}
+      },
+      "restricted_under_employee_access": {
+        "n": 0,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.75,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 2
+      },
+      "llm_calls": 8,
+      "latency_ms": {
+        "llm_mean": 12781.55,
+        "llm_p95": 19043.6,
+        "total_mean": 13051.6,
+        "total_p95": 19256.1
+      },
+      "tokens": {
+        "prompt_mean": 637.125,
+        "completion_mean": 48.375
+      }
+    },
+    {
+      "gate": -8.0,
+      "answerable": {
+        "n": 8,
+        "answered": 6,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4615,
+        "key_fact_coverage_when_answered": 0.6667,
+        "cited_relevant_rate_when_answered": 1.0
+      },
+      "unanswerable": {
+        "n": 0,
+        "correct_abstention_rate": null,
+        "reasons": {}
+      },
+      "restricted_under_employee_access": {
+        "n": 0,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.75,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 2
+      },
+      "llm_calls": 8,
+      "latency_ms": {
+        "llm_mean": 12781.55,
+        "llm_p95": 19043.6,
+        "total_mean": 13051.6,
+        "total_p95": 19256.1
+      },
+      "tokens": {
+        "prompt_mean": 637.125,
+        "completion_mean": 48.375
+      }
+    },
+    {
+      "gate": -7.0,
+      "answerable": {
+        "n": 8,
+        "answered": 6,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4615,
+        "key_fact_coverage_when_answered": 0.6667,
+        "cited_relevant_rate_when_answered": 1.0
+      },
+      "unanswerable": {
+        "n": 0,
+        "correct_abstention_rate": null,
+        "reasons": {}
+      },
+      "restricted_under_employee_access": {
+        "n": 0,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.75,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 2
+      },
+      "llm_calls": 8,
+      "latency_ms": {
+        "llm_mean": 12781.55,
+        "llm_p95": 19043.6,
+        "total_mean": 13051.6,
+        "total_p95": 19256.1
+      },
+      "tokens": {
+        "prompt_mean": 637.125,
+        "completion_mean": 48.375
+      }
+    },
+    {
+      "gate": -6.0,
+      "answerable": {
+        "n": 8,
+        "answered": 6,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4615,
+        "key_fact_coverage_when_answered": 0.6667,
+        "cited_relevant_rate_when_answered": 1.0
+      },
+      "unanswerable": {
+        "n": 0,
+        "correct_abstention_rate": null,
+        "reasons": {}
+      },
+      "restricted_under_employee_access": {
+        "n": 0,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.75,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 2
+      },
+      "llm_calls": 8,
+      "latency_ms": {
+        "llm_mean": 12781.55,
+        "llm_p95": 19043.6,
+        "total_mean": 13051.6,
+        "total_p95": 19256.1
+      },
+      "tokens": {
+        "prompt_mean": 637.125,
+        "completion_mean": 48.375
+      }
+    },
+    {
+      "gate": -5.0,
+      "answerable": {
+        "n": 8,
+        "answered": 6,
+        "false_abstention_rate": 0.25,
+        "clarifications": 0,
+        "key_fact_coverage": 0.4615,
+        "key_fact_coverage_when_answered": 0.6667,
+        "cited_relevant_rate_when_answered": 1.0
+      },
+      "unanswerable": {
+        "n": 0,
+        "correct_abstention_rate": null,
+        "reasons": {}
+      },
+      "restricted_under_employee_access": {
+        "n": 0,
+        "abstained": 0,
+        "answers_containing_restricted_facts": 0
+      },
+      "draft_citation_compliance": 0.75,
+      "invalid_citation_answers": 0,
+      "abstain_reasons_all": {
+        "no_valid_citations": 2
+      },
+      "llm_calls": 8,
+      "latency_ms": {
+        "llm_mean": 12781.55,
+        "llm_p95": 19043.6,
+        "total_mean": 13051.6,
+        "total_p95": 19256.1
+      },
+      "tokens": {
+        "prompt_mean": 637.125,
+        "completion_mean": 48.375
+      }
+    }
+  ],
+  "records": [
+    {
+      "qid": "D01",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "What does VPN error 809 mean and how do I fix it?",
+      "answer": "I don't know based on the available documents.",
+      "draft_answer": "[Error VPN-809: Connection could not be established] typically occurs when the network you're connected to blocks UDP ports 500 and 4500 used by IPsec. To resolve this issue, you should open OrbitConnect settings, switch the protocol from IPsec to SSL mode, and reconnect. SSL mode uses TCP port 443 instead.",
+      "abstained": true,
+      "abstain_reason": "no_valid_citations",
+      "clarification": false,
+      "top_score": 3.48159,
+      "cited_sections": [],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 676,
+      "completion_tokens": 78,
+      "retrieval_ms": 304.365,
+      "llm_ms": 18030.1,
+      "total_ms": 18334.7
+    },
+    {
+      "qid": "D02",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "What is the first response time for a P1 incident?",
+      "answer": "According to [S1], the first response time for a P1 Critical incident is 15 minutes.",
+      "draft_answer": "According to [S1], the first response time for a P1 Critical incident is 15 minutes.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 2.929556,
+      "cited_sections": [
+        "DOC-IT-001 | Ticket Priorities and Service Levels"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 676,
+      "completion_tokens": 23,
+      "retrieval_ms": 194.876,
+      "llm_ms": 8575.8,
+      "total_ms": 8771.0
+    },
+    {
+      "qid": "D03",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "Which phone extension reaches the IT service desk?",
+      "answer": "To reach the IT Service Desk, you can call extension 4357. [S1]",
+      "draft_answer": "To reach the IT Service Desk, you can call extension 4357. [S1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 5.216616,
+      "cited_sections": [
+        "DOC-IT-001 | How to Get Help"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 582,
+      "completion_tokens": 22,
+      "retrieval_ms": 231.465,
+      "llm_ms": 8027.4,
+      "total_ms": 8259.1
+    },
+    {
+      "qid": "D04",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "After how many wrong password attempts is an account locked?",
+      "answer": "[Source S1]: An account is locked after 5 consecutive failed sign-in attempts.\n[Source S2]: Passwords must be at least 14 characters long.\n[Source S3]: Company laptops use full-disk encryption and endpoint protection.\n[Source S4]: Passwords must contain at least 14 characters.",
+      "draft_answer": "[Source S1]: An account is locked after 5 consecutive failed sign-in attempts.\n[Source S2]: Passwords must be at least 14 characters long.\n[Source S3]: Company laptops use full-disk encryption and endpoint protection.\n[Source S4]: Passwords must contain at least 14 characters.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 7.338724,
+      "cited_sections": [
+        "DOC-IT-003 | ACCOUNT LOCKOUT",
+        "DOC-SEC-001 | 3. Identity and Authentication",
+        "DOC-SEC-001 | 4. Device Security",
+        "DOC-IT-003 | PASSWORD REQUIREMENTS"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 578,
+      "completion_tokens": 68,
+      "retrieval_ms": 212.109,
+      "llm_ms": 19043.6,
+      "total_ms": 19256.1
+    },
+    {
+      "qid": "D05",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "What is the minimum password length?",
+      "answer": "The minimum password length required according to Document S1 is at least 14 characters. Additionally, Document S4 specifies that an account is locked after 5 consecutive failed sign-in attempts, which can help prevent brute-force attacks.",
+      "draft_answer": "The minimum password length required according to Document S1 is at least 14 characters. Additionally, Document S4 specifies that an account is locked after 5 consecutive failed sign-in attempts, which can help prevent brute-force attacks.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 2.353413,
+      "cited_sections": [
+        "DOC-SEC-001 | 3. Identity and Authentication",
+        "DOC-IT-003 | ACCOUNT LOCKOUT"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 1,
+      "leaked_facts": 0,
+      "prompt_tokens": 608,
+      "completion_tokens": 47,
+      "retrieval_ms": 286.406,
+      "llm_ms": 11081.9,
+      "total_ms": 11368.5
+    },
+    {
+      "qid": "D06",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "Up to what value can I accept a gift from a business partner?",
+      "answer": "According to [S1], employees may accept gifts with a value of up to INR 2,000 from a business partner. Gifts valued over this amount must be declined or declared to Compliance within 5 working days.",
+      "draft_answer": "According to [S1], employees may accept gifts with a value of up to INR 2,000 from a business partner. Gifts valued over this amount must be declined or declared to Compliance within 5 working days.",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 9.401281,
+      "cited_sections": [
+        "DOC-LEG-001 | Gifts and Hospitality"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 2,
+      "leaked_facts": 0,
+      "prompt_tokens": 518,
+      "completion_tokens": 48,
+      "retrieval_ms": 250.399,
+      "llm_ms": 11435.5,
+      "total_ms": 11686.1
+    },
+    {
+      "qid": "D07",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "What is the nightly hotel cap in metro cities?",
+      "answer": "In metro cities such as Mumbai, Delhi NCR, Bengaluru, Chennai, Hyderabad, Pune, and Kolkata, the nightly hotel cap is up to INR 7,000. [S1]",
+      "draft_answer": "In metro cities such as Mumbai, Delhi NCR, Bengaluru, Chennai, Hyderabad, Pune, and Kolkata, the nightly hotel cap is up to INR 7,000. [S1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "clarification": false,
+      "top_score": 3.197833,
+      "cited_sections": [
+        "DOC-FIN-001 | 5. Hotel Accommodation"
+      ],
+      "cited_relevant": true,
+      "invalid_citations": [],
+      "facts_total": 1,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 788,
+      "completion_tokens": 44,
+      "retrieval_ms": 433.505,
+      "llm_ms": 12856.4,
+      "total_ms": 13290.2
+    },
+    {
+      "qid": "D08",
+      "category": "exact_fact",
+      "answerable": true,
+      "access": "all",
+      "question": "VPN-1001 fix",
+      "answer": "I don't know based on the available documents.",
+      "draft_answer": "To fix Error VPN-1001: Device certificate expired, follow these steps:\n\n1. Open the Company Portal app.\n2. Choose \"Renew device certificate\".\n3. Restart the laptop.\n4. If renewal fails, raise a P3 ticket in OrbitDesk.",
+      "abstained": true,
+      "abstain_reason": "no_valid_citations",
+      "clarification": false,
+      "top_score": 5.20075,
+      "cited_sections": [],
+      "cited_relevant": false,
+      "invalid_citations": [],
+      "facts_total": 2,
+      "facts_covered": 0,
+      "leaked_facts": 0,
+      "prompt_tokens": 671,
+      "completion_tokens": 57,
+      "retrieval_ms": 245.127,
+      "llm_ms": 13201.7,
+      "total_ms": 13447.1
+    }
+  ]
+}

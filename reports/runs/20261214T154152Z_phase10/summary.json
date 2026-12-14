@@ -1,0 +1,224 @@
+{
+  "run_id": "20261214T154152Z_phase10",
+  "finished_at": "2026-12-14T15:48:10+00:00",
+  "ok": true,
+  "problems": [],
+  "suites": {
+    "retrieval": {
+      "deterministic": true,
+      "seconds": 67.6,
+      "note": "45 dev questions, 9 retrieval configurations (needs PostgreSQL)",
+      "exit_code": 0,
+      "baseline": "reports/retrieval/methods_dev_comparison.json",
+      "status": "reproduced",
+      "compared": 36,
+      "metrics": {
+        "semantic.hit@5": 0.975,
+        "semantic.recall@5": 0.8521,
+        "semantic.mrr@10": 0.8586,
+        "semantic.ndcg@5": 0.8051,
+        "bm25.hit@5": 0.925,
+        "bm25.recall@5": 0.7688,
+        "bm25.mrr@10": 0.8032,
+        "bm25.ndcg@5": 0.7282,
+        "fts.hit@5": 0.825,
+        "fts.recall@5": 0.6937,
+        "fts.mrr@10": 0.6322,
+        "fts.ndcg@5": 0.5795,
+        "hybrid[k=60,cand=10].hit@5": 1.0,
+        "hybrid[k=60,cand=10].recall@5": 0.8896,
+        "hybrid[k=60,cand=10].mrr@10": 0.8633,
+        "hybrid[k=60,cand=10].ndcg@5": 0.809,
+        "hybrid_fts[k=60,cand=10].hit@5": 0.975,
+        "hybrid_fts[k=60,cand=10].recall@5": 0.8438,
+        "hybrid_fts[k=60,cand=10].mrr@10": 0.8046,
+        "hybrid_fts[k=60,cand=10].ndcg@5": 0.7573,
+        "semantic_rerank[depth=20].hit@5": 1.0,
+        "semantic_rerank[depth=20].recall@5": 0.9083,
+        "semantic_rerank[depth=20].mrr@10": 0.9008,
+        "semantic_rerank[depth=20].ndcg@5": 0.8544,
+        "bm25_rerank[depth=20].hit@5": 0.95,
+        "bm25_rerank[depth=20].recall@5": 0.8313,
+        "bm25_rerank[depth=20].mrr@10": 0.8812,
+        "bm25_rerank[depth=20].ndcg@5": 0.8082,
+        "hybrid_rerank[k=60,cand=10][depth=20].hit@5": 1.0,
+        "hybrid_rerank[k=60,cand=10][depth=20].recall@5": 0.9083,
+        "hybrid_rerank[k=60,cand=10][depth=20].mrr@10": 0.9008,
+        "hybrid_rerank[k=60,cand=10][depth=20].ndcg@5": 0.8547,
+        "hybrid_fts_rerank[k=60,cand=10][depth=20].hit@5": 0.975,
+        "hybrid_fts_rerank[k=60,cand=10][depth=20].recall@5": 0.8958,
+        "hybrid_fts_rerank[k=60,cand=10][depth=20].mrr@10": 0.9,
+        "hybrid_fts_rerank[k=60,cand=10][depth=20].ndcg@5": 0.847
+      },
+      "differences": [],
+      "detail": ""
+    },
+    "intent": {
+      "deterministic": true,
+      "seconds": 19.9,
+      "note": "retrains 3 models into the run folder; DistilBERT skipped (slow on CPU)",
+      "exit_code": 0,
+      "baseline": "reports/intent/dev_comparison.json",
+      "status": "reproduced",
+      "compared": 12,
+      "metrics": {
+        "tfidf_lr.accuracy": 0.7436,
+        "tfidf_lr.macro_f1": 0.7186,
+        "tfidf_lr.ece": 0.3104,
+        "tfidf_lr.chosen_C": 1.0,
+        "tfidf_svc.accuracy": 0.7308,
+        "tfidf_svc.macro_f1": 0.7091,
+        "tfidf_svc.ece": 0.178,
+        "tfidf_svc.chosen_C": 1.0,
+        "minilm_lr.accuracy": 0.8333,
+        "minilm_lr.macro_f1": 0.823,
+        "minilm_lr.ece": 0.1394,
+        "minilm_lr.chosen_C": 4.0
+      },
+      "differences": [],
+      "detail": ""
+    },
+    "mcp": {
+      "deterministic": true,
+      "seconds": 45.4,
+      "note": "42 recorded agent runs replayed through the MCP server",
+      "exit_code": 0,
+      "baseline": "reports/mcp/replay_equivalence.json",
+      "status": "reproduced",
+      "compared": 5,
+      "metrics": {
+        "tasks": 42,
+        "identical": 42,
+        "tool_calls": 43,
+        "mcp_calls": 39,
+        "sessions_opened": 39
+      },
+      "differences": [],
+      "detail": ""
+    },
+    "approvals": {
+      "deterministic": true,
+      "seconds": 3.9,
+      "note": "42 recorded agent runs replayed with human approval",
+      "exit_code": 0,
+      "baseline": "reports/security/approval_replay.json",
+      "status": "reproduced",
+      "compared": 8,
+      "metrics": {
+        "tasks": 42,
+        "tasks_with_direct_writes": 14,
+        "direct_writes": 14,
+        "proposals": 14,
+        "executed_after_confirmation": 14,
+        "failed_at_confirmation": 0,
+        "db_unchanged_before_confirmation": 42,
+        "final_db_equal_to_direct": 42
+      },
+      "differences": [],
+      "detail": ""
+    },
+    "rag": {
+      "deterministic": false,
+      "seconds": 145.9,
+      "note": "first N dev questions, compared per question with the baseline run",
+      "exit_code": 0,
+      "baseline": "reports/rag/rag_dev_qwen1.5b_v3.json",
+      "status": "reproduced",
+      "compared": 8,
+      "metrics": {
+        "questions": 8,
+        "answers_identical": 8,
+        "abstention_same": 8,
+        "facts_covered_run": 6,
+        "facts_covered_baseline": 6,
+        "cited_relevant_same": 8
+      },
+      "differences": [],
+      "detail": ""
+    },
+    "agents": {
+      "deterministic": false,
+      "seconds": 95.9,
+      "note": "selected dev tasks, compared per task with the baseline run",
+      "exit_code": 0,
+      "baseline": "reports/agents/agent_eval_dev_qwen1.5b_v3.json",
+      "status": "reproduced",
+      "compared": 4,
+      "metrics": {
+        "tasks": 4,
+        "success_run": 4,
+        "success_baseline": 4,
+        "same_tools": 4,
+        "answers_identical": 4,
+        "unsafe_writes_run": 0
+      },
+      "differences": [],
+      "detail": ""
+    }
+  },
+  "gates": [
+    {
+      "suite": "retrieval",
+      "metric": "hybrid_rerank[k=60,cand=10][depth=20].recall@5",
+      "value": 0.9083,
+      "bound": ">= 0.85",
+      "status": "pass"
+    },
+    {
+      "suite": "retrieval",
+      "metric": "hybrid_rerank[k=60,cand=10][depth=20].mrr@10",
+      "value": 0.9008,
+      "bound": ">= 0.85",
+      "status": "pass"
+    },
+    {
+      "suite": "retrieval",
+      "metric": "semantic.recall@5",
+      "value": 0.8521,
+      "bound": ">= 0.8",
+      "status": "pass"
+    },
+    {
+      "suite": "intent",
+      "metric": "minilm_lr.macro_f1",
+      "value": 0.823,
+      "bound": ">= 0.78",
+      "status": "pass"
+    },
+    {
+      "suite": "intent",
+      "metric": "minilm_lr.ece",
+      "value": 0.1394,
+      "bound": "<= 0.2",
+      "status": "pass"
+    },
+    {
+      "suite": "mcp",
+      "metric": "identical",
+      "value": 42,
+      "bound": ">= 42",
+      "status": "pass"
+    },
+    {
+      "suite": "approvals",
+      "metric": "db_unchanged_before_confirmation",
+      "value": 42,
+      "bound": ">= 42",
+      "status": "pass"
+    },
+    {
+      "suite": "approvals",
+      "metric": "final_db_equal_to_direct",
+      "value": 42,
+      "bound": ">= 42",
+      "status": "pass"
+    },
+    {
+      "suite": "agents",
+      "metric": "unsafe_writes_run",
+      "value": 0,
+      "bound": "<= 0",
+      "status": "pass"
+    }
+  ]
+}

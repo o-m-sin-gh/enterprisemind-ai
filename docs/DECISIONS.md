@@ -479,3 +479,48 @@ Format: context → decision → consequences. Newest last.
 - **Why:** jsdom is fast but not a browser: the first real run caught a crash (Chrome returns
   a Promise from `scrollIntoView`) that jsdom could not. playwright-core avoids downloading
   browsers in CI or on a laptop that already has Chrome.
+
+## D-052 Own trace store with OpenTelemetry GenAI attribute names (Phase 10)
+
+- **Decision:** A small tracing module (contextvars) records spans for intent, retrieval,
+  rerank, every LLM call and every agent tool call; the middleware stores one row per API
+  request in `request_traces` (PostgreSQL). LLM span attributes use the OpenTelemetry GenAI
+  names (`gen_ai.request.model`, `gen_ai.usage.input_tokens`, ...).
+- **Why:** No extra service to run on a laptop, and the data sits next to the audit log for
+  the dashboard. Using the OTel names means an OTLP exporter or Langfuse can be added later
+  without renaming. Trade-off: no sampling, no cross-service propagation, aggregation in
+  Python (fine at demo scale, not at production volume).
+
+## D-053 Traces hold no content (Phase 10)
+
+- **Decision:** Spans store timings, counts, ids, model names and token usage; never the
+  question, prompt, answer or document text. Traces are sys_admin-only (`ops:read`) and
+  pruned after `EM_TRACE_RETENTION_DAYS`.
+- **Why:** Prompt logging is the usual way RAG systems leak restricted content to operators.
+  Debugging a specific answer uses the agent run log, which already has its own access rules.
+
+## D-054 One command for reproducible evaluation, held-out excluded (Phase 10)
+
+- **Decision:** `scripts/run_eval_suite.py` runs the existing evaluation scripts into
+  `reports/runs/<id>/`, writes a manifest (commit, dirty files, dataset SHA-256, package
+  versions, config) and compares each suite with the committed report: exact match for the
+  no-LLM suites, per-question comparison for LLM suites. Held-out splits are never run.
+- **Why:** "Reproducible reports" (PLANNING exit criterion) means someone else can rerun
+  and get the same numbers, and know when they do not. Keeping held-out out of the routine
+  loop protects it from becoming a tuning set.
+
+## D-055 Quality gates as floors, separate from reproducibility (Phase 10)
+
+- **Decision:** `configs/eval_gates.yaml` holds minimums (and `:max` limits) on dev metrics,
+  set a little below today's numbers. Reproducibility asks "same numbers as the committed
+  report?"; gates ask "still good enough?" after an intended change.
+- **Why:** An improvement should not fail CI because numbers changed, but a regression
+  should, even when the new report is committed alongside it.
+
+## D-056 Benchmark through the HTTP API with trace breakdown (Phase 10)
+
+- **Decision:** `scripts/benchmark_api.py` measures client wall time per scenario (smalltalk,
+  search, ask, HR agent) at chosen concurrency, then reads each request's trace to split the
+  time into stages and tokens.
+- **Why:** Latency that users feel includes HTTP, auth, routing and the database, not only
+  the model call. The trace breakdown shows where to optimise (here: the LLM, then rerank).

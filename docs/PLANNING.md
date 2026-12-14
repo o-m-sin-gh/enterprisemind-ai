@@ -168,7 +168,7 @@ After the MVP: intent classifier → LangGraph agents → MCP → approvals (in 
 | Agents (P6) | LangGraph | Explicit typed state graph, conditional edges, checkpoints for human approval |
 | Tools (P7) | Official MCP Python SDK | Standard tool discovery and schemas |
 | Evaluation | Custom IR metrics, RAGAS (P4/P10) | Transparent metrics + standard RAG metrics |
-| Observability | Structured JSON logs (P1); Langfuse or OpenTelemetry (P10) | Start simple, add tracing when there is something to trace |
+| Observability | Structured JSON logs (P1); own request traces with OpenTelemetry GenAI attribute names, stored in PostgreSQL (P10, D-052) | Start simple, add tracing when there is something to trace; exportable later |
 | Frontend (P9) | React, Vite, Tailwind, TanStack Query, Recharts | Fast dev loop, standard stack |
 | Testing | pytest, HTTPX/TestClient, Playwright (optional) | Standard |
 | Delivery | Docker, Docker Compose, GitHub Actions | Reproducible local stack and CI |

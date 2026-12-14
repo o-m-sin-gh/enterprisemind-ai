@@ -1,0 +1,95 @@
+{
+  "tag": "search_concurrency",
+  "run_at": "2026-12-14T15:37:05+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "machine": {
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  },
+  "scenarios": {
+    "search@c1": {
+      "scenario": "search",
+      "concurrency": 1,
+      "requests": 40,
+      "ok": 40,
+      "errors": {},
+      "throughput_rps": 5.981,
+      "client_wall": {
+        "n": 40,
+        "p50_ms": 175.92,
+        "p95_ms": 201.0,
+        "mean_ms": 167.15,
+        "max_ms": 272.06
+      },
+      "server_total": {
+        "n": 40,
+        "p50_ms": 169.94,
+        "p95_ms": 193.79,
+        "mean_ms": 161.8,
+        "max_ms": 264.77
+      },
+      "stages": {
+        "rerank": {
+          "n": 40,
+          "p50_ms": 144.63,
+          "p95_ms": 171.63,
+          "mean_ms": 139.22,
+          "max_ms": 238.8
+        },
+        "retrieval": {
+          "n": 40,
+          "p50_ms": 166.16,
+          "p95_ms": 188.97,
+          "mean_ms": 157.28,
+          "max_ms": 256.52
+        }
+      },
+      "llm_calls_mean": 0.0,
+      "tokens_in_mean": null,
+      "tokens_out_mean": null,
+      "outcomes": {}
+    },
+    "search@c4": {
+      "scenario": "search",
+      "concurrency": 4,
+      "requests": 40,
+      "ok": 40,
+      "errors": {},
+      "throughput_rps": 6.204,
+      "client_wall": {
+        "n": 40,
+        "p50_ms": 630.25,
+        "p95_ms": 821.76,
+        "mean_ms": 628.07,
+        "max_ms": 834.55
+      },
+      "server_total": {
+        "n": 40,
+        "p50_ms": 616.14,
+        "p95_ms": 799.11,
+        "mean_ms": 617.59,
+        "max_ms": 818.96
+      },
+      "stages": {
+        "rerank": {
+          "n": 40,
+          "p50_ms": 570.81,
+          "p95_ms": 744.3,
+          "mean_ms": 571.03,
+          "max_ms": 761.17
+        },
+        "retrieval": {
+          "n": 40,
+          "p50_ms": 608.4,
+          "p95_ms": 790.35,
+          "mean_ms": 603.77,
+          "max_ms": 792.87
+        }
+      },
+      "llm_calls_mean": 0.0,
+      "tokens_in_mean": null,
+      "tokens_out_mean": null,
+      "outcomes": {}
+    }
+  }
+}

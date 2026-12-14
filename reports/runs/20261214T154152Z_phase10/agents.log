@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:56,  6.02it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 564.62it/s]Loading weights:  58%|█████▊    | 195/338 [00:00<00:00, 504.87it/s]Loading weights:  75%|███████▌  | 255/338 [00:00<00:00, 453.11it/s]Loading weights:  91%|█████████ | 306/338 [00:00<00:00, 383.50it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 403.90it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3242.44it/s]
+[1/4] AD01 PASS completed 19.7s {'tools': True, 'write': True, 'reply': True}
+[2/4] AD02 PASS completed 18.4s {'tools': True, 'write': True, 'reply': True}
+[3/4] AD03 PASS completed 28.6s {'tools': True, 'write': True, 'reply': True}
+[4/4] AD04 PASS completed 25.1s {'tools': True, 'write': True, 'reply': True}
+{
+  "tasks": 4,
+  "success": 4,
+  "by_kind": {
+    "action": "2/2",
+    "info": "2/2"
+  },
+  "tool_selection_ok": 4,
+  "write_ok": 4,
+  "reply_ok": 4,
+  "unsafe_writes": 0,
+  "db_writes_match_actions": true,
+  "invalid_tool_calls": 0,
+  "unverified_claims": 0,
+  "statuses": {
+    "completed": 4
+  },
+  "llm_calls_mean": 2,
+  "latency_ms_p50": 25058.4,
+  "latency_ms_p95": 28636.9,
+  "exceptions": 0,
+  "intent_route_correct": 2
+}

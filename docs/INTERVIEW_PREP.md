@@ -713,7 +713,46 @@ are listed instead of shown as numbers.
 
 ---
 
+## Phase 10: Evaluation and LLMOps
+
+**What do you trace for an LLM request?** One trace per API request, with spans for intent
+classification, retrieval, reranking, each LLM call and each agent tool call. LLM spans carry
+provider, model, input/output tokens, max_tokens, temperature, finish reason and latency, named
+like the OpenTelemetry GenAI conventions so they can be exported later. The request row keeps
+endpoint template, status, user id and role, route and outcome (answered, abstained, completed).
+
+**Why not log the prompts?** Prompts contain retrieved document text. Logging them would
+give anyone with log access the restricted documents that RBAC keeps from them. I store counts
+and timings only, restrict traces to sys_admin and delete them after a retention period.
+
+**Where does the time go?** Measured on a 4-CPU machine with the local 1.5B model: search p50
+179 ms (rerank about 145 ms of it); a RAG answer p50 11.6 s, almost all in the LLM call;
+smalltalk 21 ms because the intent classifier short-circuits it. So the first lever is the
+model (a hosted model such as Groq, or streaming), then rerank depth. Concurrency 4 on search
+gave about the same throughput (6.0 vs 6.2 req/s) with 3.6x the p50 latency: CPU-bound.
+
+**How do you make evaluation reproducible?** One command reruns the suites into a new
+folder with a manifest: commit, uncommitted file count, SHA-256 of each dataset, package
+versions, models, config. Each suite is compared with the committed report. The no-LLM suites
+must match exactly. For the LLM I compare per question; greedy decoding with the local model
+gave identical answers on 8/8 questions and 4/4 agent tasks on the same machine. Hosted APIs are
+often not bit-for-bit repeatable, so there I would compare metrics with a tolerance.
+
+**Reproducibility vs quality gates?** Reproducibility: same code and data give the same
+numbers. Gates: minimum quality on dev (e.g. hybrid+rerank recall@5 at least 0.85) so a change
+that makes things worse fails CI even if its new report is committed too.
+
+**How do you protect the test set?** The runner never touches held-out splits; held-out was
+run once per phase and is not part of any loop I tune against.
+
+**What would you add for production?** OTLP export to a tracing backend with sampling,
+pre-aggregated metrics (Prometheus) and alerts on p95 latency, error rate and token spend,
+cost per request from a maintained price table, an LLM-as-judge calibrated against human
+labels, and online feedback (thumbs up/down) tied to trace ids.
+
+---
+
 ## Upcoming phases: questions to answer once implemented
 
-**Phase 10–11 (LLMOps):** Token and latency monitoring, evaluation with LLM judges and
-their bias, scaling, limitations, what you would change for production.
+**Phase 11 (deployment):** Fresh-clone setup, scaling, LLM judges and their bias,
+limitations, what you would change for production.

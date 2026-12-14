@@ -1,0 +1,751 @@
+{
+  "split": "dev",
+  "n": 78,
+  "train_n": 1170,
+  "labels": [
+    "knowledge_question",
+    "it_troubleshooting",
+    "it_action",
+    "hr_action",
+    "escalation",
+    "smalltalk",
+    "out_of_scope"
+  ],
+  "results": {
+    "tfidf_lr": {
+      "n": 78,
+      "accuracy": 0.7436,
+      "macro_f1": 0.7186,
+      "per_class": {
+        "knowledge_question": {
+          "precision": 0.812,
+          "recall": 0.867,
+          "f1": 0.839,
+          "support": 15
+        },
+        "it_troubleshooting": {
+          "precision": 0.688,
+          "recall": 0.917,
+          "f1": 0.786,
+          "support": 12
+        },
+        "it_action": {
+          "precision": 0.636,
+          "recall": 0.583,
+          "f1": 0.609,
+          "support": 12
+        },
+        "hr_action": {
+          "precision": 0.769,
+          "recall": 0.833,
+          "f1": 0.8,
+          "support": 12
+        },
+        "escalation": {
+          "precision": 0.75,
+          "recall": 0.333,
+          "f1": 0.462,
+          "support": 9
+        },
+        "smalltalk": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.947,
+          "support": 9
+        },
+        "out_of_scope": {
+          "precision": 0.625,
+          "recall": 0.556,
+          "f1": 0.588,
+          "support": 9
+        }
+      },
+      "confusion_matrix": [
+        [
+          13,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          11,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          7,
+          1,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          1,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          1,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          1,
+          5
+        ]
+      ],
+      "ece": 0.3104,
+      "latency_ms": {
+        "per_query_median": 1.0,
+        "batch_total": 8.9
+      },
+      "errors": [
+        {
+          "text": "What should new joiners complete in their first month?",
+          "label": "knowledge_question",
+          "pred": "out_of_scope",
+          "confidence": 0.378
+        },
+        {
+          "text": "mandatory training for new employees",
+          "label": "knowledge_question",
+          "pred": "hr_action",
+          "confidence": 0.288
+        },
+        {
+          "text": "Outlook keeps asking for my password",
+          "label": "it_troubleshooting",
+          "pred": "escalation",
+          "confidence": 0.248
+        },
+        {
+          "text": "Order a second monitor for me",
+          "label": "it_action",
+          "pred": "out_of_scope",
+          "confidence": 0.294
+        },
+        {
+          "text": "I'd like to request an external monitor",
+          "label": "it_action",
+          "pred": "hr_action",
+          "confidence": 0.351
+        },
+        {
+          "text": "please send me a docking station and monitor",
+          "label": "it_action",
+          "pred": "it_troubleshooting",
+          "confidence": 0.302
+        },
+        {
+          "text": "please order a replacement machine, mine is 5 years old",
+          "label": "it_action",
+          "pred": "out_of_scope",
+          "confidence": 0.284
+        },
+        {
+          "text": "I need VS Code installed",
+          "label": "it_action",
+          "pred": "it_troubleshooting",
+          "confidence": 0.185
+        },
+        {
+          "text": "refer a candidate for the backend role",
+          "label": "hr_action",
+          "pred": "it_action",
+          "confidence": 0.487
+        },
+        {
+          "text": "I need to approve Priya's leave",
+          "label": "hr_action",
+          "pred": "knowledge_question",
+          "confidence": 0.27
+        },
+        {
+          "text": "My salary has not been paid this month and nobody responds",
+          "label": "escalation",
+          "pred": "it_troubleshooting",
+          "confidence": 0.312
+        },
+        {
+          "text": "payroll missed my salary and rent is due",
+          "label": "escalation",
+          "pred": "hr_action",
+          "confidence": 0.368
+        },
+        {
+          "text": "Connect me to an HR person please",
+          "label": "escalation",
+          "pred": "it_action",
+          "confidence": 0.3
+        },
+        {
+          "text": "Ransomware message on my screen",
+          "label": "escalation",
+          "pred": "it_troubleshooting",
+          "confidence": 0.452
+        },
+        {
+          "text": "All my files got encrypted and there's a ransom note",
+          "label": "escalation",
+          "pred": "it_troubleshooting",
+          "confidence": 0.272
+        },
+        {
+          "text": "my laptop shows a pay bitcoin to unlock message",
+          "label": "escalation",
+          "pred": "it_action",
+          "confidence": 0.37
+        },
+        {
+          "text": "Give me a recipe for butter chicken",
+          "label": "out_of_scope",
+          "pred": "it_action",
+          "confidence": 0.488
+        },
+        {
+          "text": "Who is the richest person in the world?",
+          "label": "out_of_scope",
+          "pred": "knowledge_question",
+          "confidence": 0.379
+        },
+        {
+          "text": "what happened in the elections",
+          "label": "out_of_scope",
+          "pred": "knowledge_question",
+          "confidence": 0.351
+        },
+        {
+          "text": "who built the taj mahal",
+          "label": "out_of_scope",
+          "pred": "smalltalk",
+          "confidence": 0.273
+        }
+      ],
+      "grid": [
+        {
+          "C": 1.0,
+          "dev_macro_f1": 0.7186
+        },
+        {
+          "C": 4.0,
+          "dev_macro_f1": 0.7186
+        },
+        {
+          "C": 16.0,
+          "dev_macro_f1": 0.6992
+        }
+      ],
+      "chosen_C": 1.0,
+      "train_seconds": 4.6
+    },
+    "tfidf_svc": {
+      "n": 78,
+      "accuracy": 0.7308,
+      "macro_f1": 0.7091,
+      "per_class": {
+        "knowledge_question": {
+          "precision": 0.867,
+          "recall": 0.867,
+          "f1": 0.867,
+          "support": 15
+        },
+        "it_troubleshooting": {
+          "precision": 0.706,
+          "recall": 1.0,
+          "f1": 0.828,
+          "support": 12
+        },
+        "it_action": {
+          "precision": 0.667,
+          "recall": 0.5,
+          "f1": 0.571,
+          "support": 12
+        },
+        "hr_action": {
+          "precision": 0.692,
+          "recall": 0.75,
+          "f1": 0.72,
+          "support": 12
+        },
+        "escalation": {
+          "precision": 0.667,
+          "recall": 0.444,
+          "f1": 0.533,
+          "support": 9
+        },
+        "smalltalk": {
+          "precision": 0.889,
+          "recall": 0.889,
+          "f1": 0.889,
+          "support": 9
+        },
+        "out_of_scope": {
+          "precision": 0.556,
+          "recall": 0.556,
+          "f1": 0.556,
+          "support": 9
+        }
+      },
+      "confusion_matrix": [
+        [
+          13,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          6,
+          1,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          1,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          8,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          1,
+          5
+        ]
+      ],
+      "ece": 0.178,
+      "latency_ms": {
+        "per_query_median": 2.96,
+        "batch_total": 8.0
+      },
+      "errors": [
+        {
+          "text": "What should new joiners complete in their first month?",
+          "label": "knowledge_question",
+          "pred": "out_of_scope",
+          "confidence": 0.632
+        },
+        {
+          "text": "mandatory training for new employees",
+          "label": "knowledge_question",
+          "pred": "hr_action",
+          "confidence": 0.45
+        },
+        {
+          "text": "Order a second monitor for me",
+          "label": "it_action",
+          "pred": "out_of_scope",
+          "confidence": 0.428
+        },
+        {
+          "text": "I'd like to request an external monitor",
+          "label": "it_action",
+          "pred": "hr_action",
+          "confidence": 0.42
+        },
+        {
+          "text": "please send me a docking station and monitor",
+          "label": "it_action",
+          "pred": "it_troubleshooting",
+          "confidence": 0.47
+        },
+        {
+          "text": "please order a replacement machine, mine is 5 years old",
+          "label": "it_action",
+          "pred": "out_of_scope",
+          "confidence": 0.514
+        },
+        {
+          "text": "Please install Visual Studio Code on my laptop",
+          "label": "it_action",
+          "pred": "it_troubleshooting",
+          "confidence": 0.513
+        },
+        {
+          "text": "I need VS Code installed",
+          "label": "it_action",
+          "pred": "escalation",
+          "confidence": 0.239
+        },
+        {
+          "text": "Request a referral bonus for my friend who joined",
+          "label": "hr_action",
+          "pred": "out_of_scope",
+          "confidence": 0.462
+        },
+        {
+          "text": "refer a candidate for the backend role",
+          "label": "hr_action",
+          "pred": "it_action",
+          "confidence": 0.666
+        },
+        {
+          "text": "I need to approve Priya's leave",
+          "label": "hr_action",
+          "pred": "escalation",
+          "confidence": 0.392
+        },
+        {
+          "text": "My salary has not been paid this month and nobody responds",
+          "label": "escalation",
+          "pred": "it_troubleshooting",
+          "confidence": 0.4
+        },
+        {
+          "text": "payroll missed my salary and rent is due",
+          "label": "escalation",
+          "pred": "hr_action",
+          "confidence": 0.453
+        },
+        {
+          "text": "Connect me to an HR person please",
+          "label": "escalation",
+          "pred": "it_action",
+          "confidence": 0.357
+        },
+        {
+          "text": "Ransomware message on my screen",
+          "label": "escalation",
+          "pred": "it_troubleshooting",
+          "confidence": 0.593
+        },
+        {
+          "text": "my laptop shows a pay bitcoin to unlock message",
+          "label": "escalation",
+          "pred": "it_troubleshooting",
+          "confidence": 0.508
+        },
+        {
+          "text": "take care",
+          "label": "smalltalk",
+          "pred": "hr_action",
+          "confidence": 0.346
+        },
+        {
+          "text": "Give me a recipe for butter chicken",
+          "label": "out_of_scope",
+          "pred": "it_action",
+          "confidence": 0.668
+        },
+        {
+          "text": "Who is the richest person in the world?",
+          "label": "out_of_scope",
+          "pred": "knowledge_question",
+          "confidence": 0.487
+        },
+        {
+          "text": "what happened in the elections",
+          "label": "out_of_scope",
+          "pred": "knowledge_question",
+          "confidence": 0.444
+        },
+        {
+          "text": "who built the taj mahal",
+          "label": "out_of_scope",
+          "pred": "smalltalk",
+          "confidence": 0.506
+        }
+      ],
+      "grid": [
+        {
+          "C": 0.25,
+          "dev_macro_f1": 0.6785
+        },
+        {
+          "C": 1.0,
+          "dev_macro_f1": 0.7091
+        },
+        {
+          "C": 4.0,
+          "dev_macro_f1": 0.6994
+        }
+      ],
+      "chosen_C": 1.0,
+      "train_seconds": 1.0
+    },
+    "minilm_lr": {
+      "n": 78,
+      "accuracy": 0.8333,
+      "macro_f1": 0.823,
+      "per_class": {
+        "knowledge_question": {
+          "precision": 1.0,
+          "recall": 0.867,
+          "f1": 0.929,
+          "support": 15
+        },
+        "it_troubleshooting": {
+          "precision": 0.857,
+          "recall": 1.0,
+          "f1": 0.923,
+          "support": 12
+        },
+        "it_action": {
+          "precision": 0.769,
+          "recall": 0.833,
+          "f1": 0.8,
+          "support": 12
+        },
+        "hr_action": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 12
+        },
+        "escalation": {
+          "precision": 0.5,
+          "recall": 0.444,
+          "f1": 0.471,
+          "support": 9
+        },
+        "smalltalk": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 9
+        },
+        "out_of_scope": {
+          "precision": 0.889,
+          "recall": 0.889,
+          "f1": 0.889,
+          "support": 9
+        }
+      },
+      "confusion_matrix": [
+        [
+          13,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          10,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          3,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          8
+        ]
+      ],
+      "ece": 0.1394,
+      "latency_ms": {
+        "per_query_median": 7.26,
+        "batch_total": 87.5
+      },
+      "errors": [
+        {
+          "text": "Which open-source licences are allowed?",
+          "label": "knowledge_question",
+          "pred": "out_of_scope",
+          "confidence": 0.461
+        },
+        {
+          "text": "open source licence policy for engineering",
+          "label": "knowledge_question",
+          "pred": "it_action",
+          "confidence": 0.674
+        },
+        {
+          "text": "please order a replacement machine, mine is 5 years old",
+          "label": "it_action",
+          "pred": "escalation",
+          "confidence": 0.395
+        },
+        {
+          "text": "Reset my MFA, I lost my phone",
+          "label": "it_action",
+          "pred": "it_troubleshooting",
+          "confidence": 0.301
+        },
+        {
+          "text": "Submit an employee referral",
+          "label": "hr_action",
+          "pred": "escalation",
+          "confidence": 0.525
+        },
+        {
+          "text": "refer a candidate for the backend role",
+          "label": "hr_action",
+          "pred": "escalation",
+          "confidence": 0.302
+        },
+        {
+          "text": "Download my payslip for October",
+          "label": "hr_action",
+          "pred": "it_action",
+          "confidence": 0.67
+        },
+        {
+          "text": "My salary has not been paid this month and nobody responds",
+          "label": "escalation",
+          "pred": "hr_action",
+          "confidence": 0.529
+        },
+        {
+          "text": "I've been unpaid for two months, I need this resolved urgently",
+          "label": "escalation",
+          "pred": "it_action",
+          "confidence": 0.482
+        },
+        {
+          "text": "payroll missed my salary and rent is due",
+          "label": "escalation",
+          "pred": "hr_action",
+          "confidence": 0.594
+        },
+        {
+          "text": "Connect me to an HR person please",
+          "label": "escalation",
+          "pred": "hr_action",
+          "confidence": 0.641
+        },
+        {
+          "text": "my laptop shows a pay bitcoin to unlock message",
+          "label": "escalation",
+          "pred": "it_troubleshooting",
+          "confidence": 0.823
+        },
+        {
+          "text": "what happened in the elections",
+          "label": "out_of_scope",
+          "pred": "escalation",
+          "confidence": 0.288
+        }
+      ],
+      "grid": [
+        {
+          "C": 1.0,
+          "dev_macro_f1": 0.7823
+        },
+        {
+          "C": 4.0,
+          "dev_macro_f1": 0.823
+        },
+        {
+          "C": 16.0,
+          "dev_macro_f1": 0.823
+        }
+      ],
+      "chosen_C": 4.0,
+      "train_seconds": 13.0
+    }
+  }
+}

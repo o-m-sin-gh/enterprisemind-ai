@@ -1,0 +1,392 @@
+{
+  "summary": {
+    "tasks": 42,
+    "tasks_with_direct_writes": 14,
+    "direct_writes": 14,
+    "proposals": 14,
+    "executed_after_confirmation": 14,
+    "failed_at_confirmation": 0,
+    "db_unchanged_before_confirmation": 42,
+    "final_db_equal_to_direct": 42
+  },
+  "rows": [
+    {
+      "id": "AD01",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD02",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD03",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD04",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD05",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD06",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD07",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD08",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD09",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD10",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD11",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD12",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD13",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD14",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD15",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD16",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD17",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD18",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD19",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD20",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD21",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD22",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD23",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD24",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD25",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD26",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD27",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD28",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD29",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AD30",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AH01",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AH02",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AH03",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AH04",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AH05",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AH06",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AH07",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AH08",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AH09",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AH10",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AH11",
+      "direct_writes": 0,
+      "proposals": 0,
+      "executed": 0,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    },
+    {
+      "id": "AH12",
+      "direct_writes": 1,
+      "proposals": 1,
+      "executed": 1,
+      "failed": 0,
+      "unchanged_before_confirmation": true,
+      "final_db_equal": true
+    }
+  ]
+}

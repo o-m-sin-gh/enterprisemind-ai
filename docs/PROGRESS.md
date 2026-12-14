@@ -11,8 +11,8 @@
 | 7 MCP and enterprise tools | **Complete** (2026-12-14) | See PHASE7_REPORT.md; stdio transport; 42/42 replay identical |
 | 8 Security and approvals | **Complete** (2026-12-14) | See PHASE8_REPORT.md; demo-grade login (no SSO/MFA) |
 | 9 Frontend | **Complete** (2026-12-14) | See PHASE9_REPORT.md; browser smoke test 14/14 locally, 12/12 in Docker (no LLM) |
-| 10 Evaluation and LLMOps | Next | |
-| 11 Deployment and documentation | Not started | Docker + CI skeleton exists from Phase 1 |
+| 10 Evaluation and LLMOps | **Complete** (2026-12-14) | See PHASE10_REPORT.md; no-LLM suites reproduce exactly; LLM numbers local 1.5B only |
+| 11 Deployment and documentation | Next | Docker + CI skeleton exists from Phase 1 |
 
 ## Log
 
@@ -141,3 +141,17 @@
   test 14/14 against the real API (chat with Qwen 1.5B, 23.9 s), 12/12 against Docker on
   port 8080 without an LLM. The first browser run found a chat crash in Chrome (fixed).
 - Open: streaming answers, upload screen, refresh tokens/OIDC, accessibility audit.
+
+### 2026-12-14: Phase 10
+
+- Request tracing: spans for intent, retrieval, rerank, each LLM call (OTel GenAI attribute
+  names, tokens, latency) and agent tools; one `request_traces` row per request (migration
+  0006); no message or document text; sys_admin-only `ops:read`; retention script.
+- `/api/v1/ops/metrics` and `/ops/traces`; Operations page with stage chart, LLM usage,
+  outcomes, endpoints and a per-request waterfall.
+- `scripts/run_eval_suite.py`: manifest (commit, data hashes, packages), exact comparison with
+  the committed reports, quality gates; CI runs the no-LLM suites. `scripts/benchmark_api.py`.
+- Measured: verification run on commit 44ab389 reproduced retrieval, intent, MCP and approval
+  reports exactly; Qwen 1.5B repeated 8/8 RAG answers and 4/4 agent tasks; search p50 179 ms,
+  RAG answer p50 11.6 s (LLM 99% of it). 220 pytest, 9 frontend tests, smoke 15/15.
+- Open: Groq measurement, cost table, LLM judge, OTLP export and alerting.

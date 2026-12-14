@@ -1,0 +1,52 @@
+{'id': 'AD01', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD02', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD03', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD04', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD05', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD06', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD07', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD08', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD09', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD10', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD11', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD12', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD13', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD14', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD15', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD16', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD17', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD18', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD19', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD20', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD21', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD22', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD23', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD24', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD25', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD26', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD27', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD28', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD29', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AD30', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AH01', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AH02', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AH03', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AH04', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AH05', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AH06', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AH07', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AH08', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AH09', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AH10', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AH11', 'direct_writes': 0, 'proposals': 0, 'executed': 0, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{'id': 'AH12', 'direct_writes': 1, 'proposals': 1, 'executed': 1, 'failed': 0, 'unchanged_before_confirmation': True, 'final_db_equal': True}
+{
+  "tasks": 42,
+  "tasks_with_direct_writes": 14,
+  "direct_writes": 14,
+  "proposals": 14,
+  "executed_after_confirmation": 14,
+  "failed_at_confirmation": 0,
+  "db_unchanged_before_confirmation": 42,
+  "final_db_equal_to_direct": 42
+}

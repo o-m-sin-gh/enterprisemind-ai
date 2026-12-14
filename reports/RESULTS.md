@@ -152,15 +152,33 @@ confirmation in 42/42 tasks; final database equal to the direct run in 42/42.
 One safe false positive: naming one's own manager triggered the other-employee block (S11).
 Small set, one small local model; not measured on Groq/OpenAI.
 
+## Reproducibility and latency (Phase 10)
+
+Verification run `reports/runs/20261214T154152Z_phase10` on commit 44ab389 (clean tree):
+retrieval (36 metrics), intent (12), MCP replay (5) and approval replay (8) matched the
+committed reports exactly; all 9 quality gates passed. Qwen2.5-1.5B on CPU repeated its
+Phase 4/6 outputs: 8/8 RAG answers and 4/4 agent tasks identical.
+
+API latency on this sandbox (4 CPUs, warm, concurrency 1; `reports/ops/benchmark_local_qwen1.5b.md`):
+
+| Scenario | p50 | p95 | Notes |
+|---|---|---|---|
+| Smalltalk (intent short-circuit) | 21 ms | 24 ms | no retrieval, no LLM |
+| Search (hybrid + rerank) | 179 ms | 237 ms | rerank 145 ms p50 |
+| Ask (RAG, Qwen 1.5B CPU) | 11.6 s | 17.6 s | LLM 11.5 s p50; 606 tokens in / 60 out |
+| HR agent, read-only (Qwen 1.5B CPU) | 14.7 s | 48.1 s | 2 LLM calls; tools 3 ms |
+
+Search at concurrency 4: p50 630 ms, 6.2 req/s (vs 176 ms, 6.0 req/s at 1): CPU-bound.
+
 ## Tests
 
 | Suite | Result | Command |
 |---|---|---|
-| Unit + API (SQLite, hashing encoder, fake reranker, fake/scripted LLM, fake intent model) | 202 passed, 8 skipped (Phase 9) | `pytest` |
+| Unit + API (SQLite, hashing encoder, fake reranker, fake/scripted LLM, fake intent model) | 220 passed, 8 skipped (Phase 10) | `pytest` |
 | Including PostgreSQL + pgvector integration and real-model tests | 133 passed (Phase 4; not re-run in Phase 5) | `pytest` with `TEST_DATABASE_URL` and `EM_RUN_MODEL_TESTS=1` |
 | Lint / format | clean | `ruff check .`, `ruff format --check .` |
-| Frontend typecheck + component tests (Vitest, jsdom, mocked API) | tsc clean; 7/7 passed (Phase 9) | `cd frontend; npm run typecheck; npm test` |
-| Frontend browser smoke test (headless Chrome, real API on PostgreSQL, Qwen 1.5B for chat) | 14/14 checks passed; chat turn 23.9 s; no console errors (Phase 9) | `cd frontend; npm run smoke` |
+| Frontend typecheck + component tests (Vitest, jsdom, mocked API) | tsc clean; 9/9 passed (Phase 10) | `cd frontend; npm run typecheck; npm test` |
+| Frontend browser smoke test (headless Chrome, real API on PostgreSQL, Qwen 1.5B for chat) | 15/15 checks passed incl. Operations page (Phase 10); Phase 9: 14/14, chat turn 23.9 s | `cd frontend; npm run smoke` |
 | Docker Compose stack (Phase 1) | `/health` ok, `/ready` reports database ok, schema ok, pgvector 1.0.0 | `docker compose up -d --build` |
 | Docker Compose stack (Phase 2) | API image built with `PRELOAD_MODEL=false`; container healthy; `/ready` ok; `POST /api/v1/search/semantic` returned ranked hits (warm query 54.6 ms total; first query 11.3 s incl. model load). The default `PRELOAD_MODEL=true` build failed in the sandbox while downloading model weights (network); not verified elsewhere | `docker compose build --build-arg PRELOAD_MODEL=false api` then `docker compose up -d` |
 | Docker Compose stack (Phase 3) | Rebuilt image (`PRELOAD_MODEL=false`, both models copied into the cache volume); migration 0003 applied (`alembic current` = 0003); `/api/v1/search`, `/keyword` and `/hybrid` returned the P1 service-level section first. Warm hybrid + rerank query 206 ms; the first query took 50.3 s (both models loading cold) | same as Phase 2 |
@@ -174,6 +192,8 @@ Small set, one small local model; not measured on Groq/OpenAI.
 
 | Docker Compose stack (Phase 9) | API image rebuilt; frontend image (nginx) built from mirrored base images (Docker Hub rate-limited in the sandbox); `http://127.0.0.1:8080` served the app with the CSP header; smoke test through nginx without an LLM: 12/12 checks passed | `docker compose up -d --build` |
 
+| Docker Compose stack (Phase 10) | API and frontend images rebuilt; migration 0006; a search through nginx was traced (retrieval 446 ms, rerank 151 ms, caller EMP-120); smoke test 13/13 without an LLM | `docker compose up -d --build` |
+
 CI (`.github/workflows/ci.yml`) is defined but has not run yet, because the repository has
 not been pushed to GitHub.
 
@@ -181,4 +201,4 @@ not been pushed to GitHub.
 
 Groq/OpenAI answer quality and latency · automated
 faithfulness (LLM judge) · intent accuracy on real user messages · agents on Groq/OpenAI · MCP with an external host (Claude Desktop / Inspector) · red-team prompts on a hosted model ·
-end-to-end response latency.
+end-to-end latency on a hosted model.

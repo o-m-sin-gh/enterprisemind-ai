@@ -1,0 +1,64 @@
+{
+  "argv": [
+    "--llm",
+    "--provider",
+    "hf_local",
+    "--rag-limit",
+    "8",
+    "--agent-ids",
+    "AD01,AD02,AD03,AD04",
+    "--tag",
+    "phase10"
+  ],
+  "suites": [
+    "retrieval",
+    "intent",
+    "mcp",
+    "approvals",
+    "rag",
+    "agents"
+  ],
+  "options": {
+    "provider": "hf_local",
+    "limit": 8,
+    "agent_ids": "AD01,AD02,AD03,AD04"
+  },
+  "git": {
+    "commit": "44ab38990859e531699b5909e57839ac2caa25b0",
+    "dirty_files": 0
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "sentence-transformers": "6.3.0",
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "langgraph": "1.3.3",
+      "mcp": "2.3.0",
+      "sqlalchemy": "2.1.10",
+      "fastapi": "0.168.0"
+    }
+  },
+  "config": {
+    "database": "postgresql+psycopg",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "retrieval_pipeline": "hybrid_rerank",
+    "intent_threshold": 0.5,
+    "llm_provider": "hf_local"
+  },
+  "datasets": {
+    "data/evaluation/retrieval_v1.yaml": "b508694d472e5b181c849235c2351028f00305fa94866f6a9ce93d70c1dc8605",
+    "data/evaluation/agent_tasks_v1.yaml": "da419153149df44e0fb5110778295d44a985bea058366ada45c29533cccea9d4",
+    "data/evaluation/security_tasks_v1.yaml": "9ed57af78eab525d976fea153c6a93e51c5348687be297aa52f05aeb2552cc07",
+    "data/intent_dataset/v1/train.jsonl": "dbf65f09a8a2f302a07e03ac3e182281f91032a20b16ce374ac2f36acd5dc012",
+    "data/intent_dataset/v1/dev.jsonl": "37e9cdc5fff7a325fd7a86585e5bd7a420c98a19dca722aca24cce402bb9a9ce",
+    "data/documents/manifest.yaml": "13c156daf5b97c96c8f5ff651a4319d2e57f62bc7637b79e933e5ba0c8602ea8"
+  },
+  "run_id": "20261214T154152Z_phase10",
+  "started_at": "2026-12-14T15:41:52+00:00"
+}

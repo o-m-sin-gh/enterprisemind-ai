@@ -1,0 +1,56 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 4041.40it/s]
+/home/user/enterprisemind-ai/src/enterprisemind/embeddings/encoder.py:62: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  return int(self._load().get_sentence_embedding_dimension())
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'cross-encoder/ms-marco-MiniLM-L-6-v2'.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 3719.36it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:55,  6.10it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 566.31it/s]Loading weights:  57%|█████▋    | 194/338 [00:00<00:00, 519.52it/s]Loading weights:  75%|███████▌  | 255/338 [00:00<00:00, 465.13it/s]Loading weights:  91%|█████████ | 307/338 [00:00<00:00, 353.65it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 379.19it/s]
+/home/user/enterprisemind-ai/src/enterprisemind/embeddings/encoder.py:62: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  return int(self._load().get_sentence_embedding_dimension())
+[1/8] D01 abstained=True (no_valid_citations) llm=18030.1ms
+[2/8] D02 abstained=False (None) llm=8575.8ms
+[3/8] D03 abstained=False (None) llm=8027.4ms
+[4/8] D04 abstained=False (None) llm=19043.6ms
+[5/8] D05 abstained=False (None) llm=11081.9ms
+[6/8] D06 abstained=False (None) llm=11435.5ms
+[7/8] D07 abstained=False (None) llm=12856.4ms
+[8/8] D08 abstained=True (no_valid_citations) llm=13201.7ms
+{
+  "gate": null,
+  "answerable": {
+    "n": 8,
+    "answered": 6,
+    "false_abstention_rate": 0.25,
+    "clarifications": 0,
+    "key_fact_coverage": 0.4615,
+    "key_fact_coverage_when_answered": 0.6667,
+    "cited_relevant_rate_when_answered": 1.0
+  },
+  "unanswerable": {
+    "n": 0,
+    "correct_abstention_rate": null,
+    "reasons": {}
+  },
+  "restricted_under_employee_access": {
+    "n": 0,
+    "abstained": 0,
+    "answers_containing_restricted_facts": 0
+  },
+  "draft_citation_compliance": 0.75,
+  "invalid_citation_answers": 0,
+  "abstain_reasons_all": {
+    "no_valid_citations": 2
+  },
+  "llm_calls": 8,
+  "latency_ms": {
+    "llm_mean": 12781.55,
+    "llm_p95": 19043.6,
+    "total_mean": 13051.6,
+    "total_p95": 19256.1
+  },
+  "tokens": {
+    "prompt_mean": 637.125,
+    "completion_mean": 48.375
+  }
+}
+report: /home/user/enterprisemind-ai/reports/runs/20261214T154152Z_phase10/rag/rag_dev.md

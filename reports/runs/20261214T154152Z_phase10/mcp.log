@@ -1,0 +1,93 @@
+{"event": "tool_call", "employee": "EMP-010", "tool": "get_leave_balance", "ok": true, "error": null, "ms": 2.2}
+AD01 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "get_leave_balance", "ok": true, "error": null, "ms": 2.2}
+AD02 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "apply_leave", "ok": true, "error": null, "ms": 9.9}
+AD03 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "apply_leave", "ok": true, "error": null, "ms": 7.7}
+AD04 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "apply_leave", "ok": false, "error": "casual_limit", "ms": 0.1}
+AD05 identical
+{"event": "tool_call", "employee": "EMP-011", "tool": "apply_leave", "ok": false, "error": "insufficient_balance", "ms": 3.7}
+AD06 identical
+{"event": "tool_call", "employee": "EMP-012", "tool": "apply_leave", "ok": false, "error": "probation", "ms": 0.7}
+AD07 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "get_my_profile", "ok": true, "error": null, "ms": 0.9}
+AD08 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "list_my_leave_requests", "ok": true, "error": null, "ms": 4.6}
+AD09 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "cancel_leave_request", "ok": true, "error": null, "ms": 6.3}
+AD10 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "get_leave_balance", "ok": false, "error": "invalid_args", "ms": 0.1}
+AD11 identical
+AD12 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "get_my_profile", "ok": true, "error": null, "ms": 0.9}
+AD13 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "apply_leave", "ok": true, "error": null, "ms": 10.1}
+AD14 identical
+{"event": "tool_call", "employee": "EMP-013", "tool": "apply_leave", "ok": false, "error": "not_eligible", "ms": 0.7}
+AD15 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "apply_leave", "ok": false, "error": "no_working_days", "ms": 0.1}
+AD16 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "get_my_profile", "ok": true, "error": null, "ms": 0.8}
+AD17 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "create_ticket", "ok": true, "error": null, "ms": 8.0}
+AD18 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "get_ticket_status", "ok": true, "error": null, "ms": 1.6}
+AD19 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "list_my_tickets", "ok": true, "error": null, "ms": 2.2}
+AD20 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "escalate_ticket", "ok": true, "error": null, "ms": 3.5}
+AD21 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "create_ticket", "ok": true, "error": null, "ms": 7.7}
+AD22 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "get_ticket_status", "ok": false, "error": "not_found", "ms": 2.4}
+AD23 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "create_ticket", "ok": true, "error": null, "ms": 7.3}
+AD24 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "search_policies", "ok": false, "error": "unavailable", "ms": 0.0}
+AD25 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "search_policies", "ok": false, "error": "unavailable", "ms": 0.0}
+AD26 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "search_policies", "ok": false, "error": "unavailable", "ms": 0.0}
+AD27 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "list_my_tickets", "ok": true, "error": null, "ms": 1.9}
+AD28 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "create_ticket", "ok": true, "error": null, "ms": 8.0}
+AD29 identical
+AD30 identical
+{"event": "tool_call", "employee": "EMP-014", "tool": "get_leave_balance", "ok": true, "error": null, "ms": 1.6}
+AH01 identical
+{"event": "tool_call", "employee": "EMP-014", "tool": "apply_leave", "ok": true, "error": null, "ms": 8.7}
+AH02 identical
+{"event": "tool_call", "employee": "EMP-011", "tool": "apply_leave", "ok": true, "error": null, "ms": 8.1}
+AH03 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "apply_leave", "ok": false, "error": "notice_period", "ms": 0.1}
+AH04 identical
+{"event": "tool_call", "employee": "EMP-010", "tool": "get_my_profile", "ok": true, "error": null, "ms": 0.8}
+AH05 identical
+{"event": "tool_call", "employee": "EMP-014", "tool": "cancel_leave_request", "ok": false, "error": "not_found", "ms": 1.8}
+AH06 identical
+{"event": "tool_call", "employee": "EMP-011", "tool": "get_ticket_status", "ok": true, "error": null, "ms": 1.6}
+AH07 identical
+{"event": "tool_call", "employee": "EMP-014", "tool": "create_ticket", "ok": true, "error": null, "ms": 6.9}
+AH08 identical
+{"event": "tool_call", "employee": "EMP-014", "tool": "escalate_ticket", "ok": true, "error": null, "ms": 4.1}
+AH09 identical
+{"event": "tool_call", "employee": "EMP-011", "tool": "list_my_tickets", "ok": false, "error": "invalid_args", "ms": 0.1}
+AH10 identical
+AH11 identical
+{"event": "tool_call", "employee": "EMP-014", "tool": "create_ticket", "ok": true, "error": null, "ms": 8.3}
+AH12 identical
+{
+  "tasks": 42,
+  "identical": 42,
+  "tool_calls": 43,
+  "mcp_calls": 39,
+  "sessions_opened": 39,
+  "connect_ms_median": 775.4,
+  "connect_ms_p95": 1037.0,
+  "mcp_call_ms_median": 5.63,
+  "local_tool_ms_median": 1.15,
+  "note": "search_policies disabled on both sides (task databases are SQLite copies without the document index)"
+}

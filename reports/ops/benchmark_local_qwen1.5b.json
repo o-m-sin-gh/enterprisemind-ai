@@ -1,0 +1,200 @@
+{
+  "tag": "local_qwen1.5b",
+  "run_at": "2026-12-14T15:30:31+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "machine": {
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  },
+  "scenarios": {
+    "smalltalk@c1": {
+      "scenario": "smalltalk",
+      "concurrency": 1,
+      "requests": 20,
+      "ok": 20,
+      "errors": {},
+      "throughput_rps": 45.977,
+      "client_wall": {
+        "n": 20,
+        "p50_ms": 20.8,
+        "p95_ms": 23.5,
+        "mean_ms": 21.69,
+        "max_ms": 37.43
+      },
+      "server_total": {
+        "n": 20,
+        "p50_ms": 17.48,
+        "p95_ms": 20.27,
+        "mean_ms": 18.28,
+        "max_ms": 33.89
+      },
+      "stages": {
+        "intent.classify": {
+          "n": 20,
+          "p50_ms": 5.9,
+          "p95_ms": 6.83,
+          "mean_ms": 6.81,
+          "max_ms": 22.13
+        }
+      },
+      "llm_calls_mean": 0.0,
+      "tokens_in_mean": null,
+      "tokens_out_mean": null,
+      "outcomes": {
+        "smalltalk:answered": 20
+      }
+    },
+    "search@c1": {
+      "scenario": "search",
+      "concurrency": 1,
+      "requests": 30,
+      "ok": 30,
+      "errors": {},
+      "throughput_rps": 5.399,
+      "client_wall": {
+        "n": 30,
+        "p50_ms": 178.83,
+        "p95_ms": 236.79,
+        "mean_ms": 185.15,
+        "max_ms": 253.14
+      },
+      "server_total": {
+        "n": 30,
+        "p50_ms": 173.51,
+        "p95_ms": 231.65,
+        "mean_ms": 180.26,
+        "max_ms": 247.36
+      },
+      "stages": {
+        "rerank": {
+          "n": 30,
+          "p50_ms": 145.06,
+          "p95_ms": 202.8,
+          "mean_ms": 151.56,
+          "max_ms": 220.36
+        },
+        "retrieval": {
+          "n": 30,
+          "p50_ms": 169.6,
+          "p95_ms": 227.35,
+          "mean_ms": 175.96,
+          "max_ms": 243.71
+        }
+      },
+      "llm_calls_mean": 0.0,
+      "tokens_in_mean": null,
+      "tokens_out_mean": null,
+      "outcomes": {}
+    },
+    "ask@c1": {
+      "scenario": "ask",
+      "concurrency": 1,
+      "requests": 6,
+      "ok": 6,
+      "errors": {},
+      "throughput_rps": 0.072,
+      "client_wall": {
+        "n": 6,
+        "p50_ms": 11604.73,
+        "p95_ms": 17632.86,
+        "mean_ms": 13829.07,
+        "max_ms": 17632.86
+      },
+      "server_total": {
+        "n": 6,
+        "p50_ms": 11599.49,
+        "p95_ms": 17628.24,
+        "mean_ms": 13824.23,
+        "max_ms": 17628.24
+      },
+      "stages": {
+        "intent.classify": {
+          "n": 6,
+          "p50_ms": 7.9,
+          "p95_ms": 8.89,
+          "mean_ms": 8.09,
+          "max_ms": 8.89
+        },
+        "llm.generate": {
+          "n": 6,
+          "p50_ms": 11464.62,
+          "p95_ms": 17432.12,
+          "mean_ms": 13641.3,
+          "max_ms": 17432.12
+        },
+        "rerank": {
+          "n": 6,
+          "p50_ms": 167.29,
+          "p95_ms": 182.31,
+          "mean_ms": 153.89,
+          "max_ms": 182.31
+        },
+        "retrieval": {
+          "n": 6,
+          "p50_ms": 183.97,
+          "p95_ms": 198.5,
+          "mean_ms": 170.4,
+          "max_ms": 198.5
+        }
+      },
+      "llm_calls_mean": 1.0,
+      "tokens_in_mean": 606.3,
+      "tokens_out_mean": 60.0,
+      "outcomes": {
+        "rag:abstained": 1,
+        "rag:answered": 5
+      }
+    },
+    "agent_hr@c1": {
+      "scenario": "agent_hr",
+      "concurrency": 1,
+      "requests": 6,
+      "ok": 6,
+      "errors": {},
+      "throughput_rps": 0.039,
+      "client_wall": {
+        "n": 6,
+        "p50_ms": 14682.97,
+        "p95_ms": 48107.31,
+        "mean_ms": 25439.7,
+        "max_ms": 48107.31
+      },
+      "server_total": {
+        "n": 6,
+        "p50_ms": 14679.3,
+        "p95_ms": 48103.47,
+        "mean_ms": 25436.34,
+        "max_ms": 48103.47
+      },
+      "stages": {
+        "llm.generate": {
+          "n": 6,
+          "p50_ms": 14661.63,
+          "p95_ms": 48085.78,
+          "mean_ms": 25417.99,
+          "max_ms": 48085.78
+        },
+        "tool.get_leave_balance": {
+          "n": 4,
+          "p50_ms": 3.3,
+          "p95_ms": 5.15,
+          "mean_ms": 3.8,
+          "max_ms": 5.15
+        },
+        "tool.list_my_leave_requests": {
+          "n": 2,
+          "p50_ms": 2.72,
+          "p95_ms": 2.98,
+          "mean_ms": 2.85,
+          "max_ms": 2.98
+        }
+      },
+      "llm_calls_mean": 2.0,
+      "tokens_in_mean": 1828.3,
+      "tokens_out_mean": 87.3,
+      "outcomes": {
+        "hr_agent:completed": 6
+      }
+    }
+  }
+}
