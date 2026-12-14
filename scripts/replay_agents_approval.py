@@ -18,6 +18,7 @@ Usage (PowerShell):
 
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import tempfile
@@ -67,7 +68,10 @@ def _db_state(sf) -> dict:
         }  # fmt: skip
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out-dir", type=Path, default=OUT)
+    out_dir = ap.parse_args(argv).out_dir
     spec = yaml.safe_load(TASKS.read_text("utf-8"))
     today = date.fromisoformat(str(spec["today"]))
     tasks = {t["id"]: t for t in spec["tasks"]}
@@ -128,8 +132,8 @@ def main() -> int:
         "db_unchanged_before_confirmation": sum(r["unchanged_before_confirmation"] for r in rows),
         "final_db_equal_to_direct": sum(r["final_db_equal"] for r in rows),
     }
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "approval_replay.json").write_text(json.dumps({"summary": summary, "rows": rows},
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "approval_replay.json").write_text(json.dumps({"summary": summary, "rows": rows},
                                                          indent=2))  # fmt: skip
     md = [
         "# Approval replay",
@@ -149,7 +153,7 @@ def main() -> int:
     md += [f"| {r['id']} | {r['direct_writes']} | {r['proposals']} | {r['executed']} | "
            f"{r['failed']} | {'yes' if r['unchanged_before_confirmation'] else 'NO'} | "
            f"{'yes' if r['final_db_equal'] else 'NO'} |" for r in rows]  # fmt: skip
-    (OUT / "approval_replay.md").write_text("\n".join(md) + "\n")
+    (out_dir / "approval_replay.md").write_text("\n".join(md) + "\n")
     print(json.dumps(summary, indent=2))
     shutil.rmtree(tmp, ignore_errors=True)
     return 0

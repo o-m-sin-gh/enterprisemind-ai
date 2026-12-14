@@ -11,6 +11,7 @@ import time
 from dataclasses import dataclass, field
 
 from enterprisemind.intent.dataset import LABELS
+from enterprisemind.observability.tracing import span
 
 ROUTES = {
     "knowledge_question": "rag",
@@ -76,7 +77,8 @@ class IntentRouter:
 
     def classify(self, text: str) -> IntentResult:
         t0 = time.perf_counter()
-        proba = self.model.predict_proba([text])[0]
+        with span("intent.classify", model=self.model.name) as s:
+            proba = self.model.predict_proba([text])[0]
         i = int(proba.argmax())
         label, conf = LABELS[i], float(proba[i])
         low = conf < self.threshold
@@ -84,6 +86,7 @@ class IntentRouter:
         if route in SHORT_CIRCUIT and conf < self.shortcircuit_threshold:
             route = FALLBACK_ROUTE
         p_esc = float(proba[LABELS.index("escalation")])
+        s.set(label=label, confidence=round(conf, 4), route=route)
         return IntentResult(
             label=label,
             confidence=round(conf, 4),

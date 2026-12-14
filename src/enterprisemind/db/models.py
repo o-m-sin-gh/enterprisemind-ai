@@ -266,6 +266,6 @@ class DocumentChunk(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
-# Phase 6 and Phase 8 tables live in their own modules; importing them registers them on
-# Base.metadata (employees/leave/tickets/agent runs; accounts/audit log/approvals).
-from enterprisemind.db import enterprise_models, security_models  # noqa: E402, F401
+# Phase 6, 8 and 10 tables live in their own modules; importing them registers them on
+# Base.metadata (employees/leave/tickets/agent runs; accounts/audit log/approvals; traces).
+from enterprisemind.db import enterprise_models, ops_models, security_models  # noqa: E402, F401

@@ -18,6 +18,8 @@ from enterprisemind.ingestion.pipeline import IngestionService
 from enterprisemind.intent.router import IntentRouter
 from enterprisemind.llm.base import LLMClient
 from enterprisemind.llm.factory import make_llm
+from enterprisemind.observability.llm import traced
+from enterprisemind.observability.store import TraceStore
 from enterprisemind.rag.service import RAGService
 from enterprisemind.retrieval.hybrid import (
     CrossEncoderReranker,
@@ -49,6 +51,7 @@ class AppState:
     _intent_checked: bool = False
     _agents: AgentService | None = None
     _security: dict | None = None
+    _traces: TraceStore | None = None
 
     # ------------------------------------------------------------------ security (P8)
     def _sec(self) -> dict:
@@ -67,6 +70,12 @@ class AppState:
                 "approvals": ApprovalStore(self.session_factory, audit, st.approval_ttl_minutes),
             }  # fmt: skip
         return self._security
+
+    @property
+    def traces(self) -> TraceStore:
+        if self._traces is None:
+            self._traces = TraceStore(self.session_factory)
+        return self._traces
 
     def check_security_config(self) -> None:
         """Fail at startup, not on the first request, when auth is not configured."""
@@ -175,6 +184,7 @@ class AppState:
         """Built on first use; raises LLMNotConfigured (-> HTTP 503) if no key/provider."""
         if self.llm is None:
             self.llm = make_llm(self.settings)
+        self.llm = traced(self.llm)  # each call becomes an llm.generate span (Phase 10)
         return self.llm
 
     def rag(self) -> RAGService:

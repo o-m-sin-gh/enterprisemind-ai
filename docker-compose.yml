@@ -49,6 +49,8 @@ services:
       EM_AGENT_WRITE_APPROVAL: ${EM_AGENT_WRITE_APPROVAL:-true}
       # Phase 9: the evaluation dashboard reads the committed report files (read-only mount)
       EM_REPORTS_DIR: /app/published_reports
+      # Phase 10: request traces for the Operations page (no message or document text)
+      EM_TRACING_ENABLED: ${EM_TRACING_ENABLED:-true}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

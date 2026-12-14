@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from enterprisemind.config import Settings
 from enterprisemind.embeddings.encoder import Encoder, SentenceTransformerEncoder
+from enterprisemind.observability.tracing import traced_search
 from enterprisemind.retrieval.hybrid import CrossEncoderReranker, HybridRetriever, RerankedRetriever
 from enterprisemind.retrieval.indexing import IndexingService
 from enterprisemind.retrieval.keyword import BM25Retriever, PgFullTextRetriever
@@ -39,7 +40,7 @@ def build_retriever(
 def snippets(retriever, query: str, top_k: int = 3, filters=None) -> list[dict]:
     """Short passages for the agents' search_policies tool. ``filters`` is the caller's
     document scope (Phase 8); None means the default public + internal documents."""
-    hits = retriever.search(query, top_k=top_k, filters=filters).hits
+    hits = traced_search(retriever, query, top_k, None, filters).hits
     return [
         {
             "source": f"{h.external_id or h.title}: {h.heading_path or ''}".strip(": "),

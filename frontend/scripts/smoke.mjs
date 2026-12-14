@@ -143,6 +143,13 @@ const t0 = Date.now();
 }
 {
   const { ctx, page } = await session("EMP-120");
+  await open(page, "Operations");
+  await page.getByTestId("ops-kpis").waitFor({ timeout: 15000 });
+  const firstTrace = page.locator("table").last().getByRole("button").first();
+  await firstTrace.click();
+  await page.getByTestId("trace-view").waitFor();
+  check("operations dashboard shows traced requests", true);
+  await page.screenshot({ path: `${OUT}/12-operations.png`, fullPage: true });
   await open(page, "Audit log");
   await page.getByText(/^auth\.login/).first().waitFor();
   const n = (await page.getByRole("row").count()) - 1;

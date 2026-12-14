@@ -11,6 +11,7 @@ import { ReviewsPage } from "./pages/Reviews";
 
 // Pages with charts load Recharts on demand, keeping the first download small.
 const MetricsPage = lazy(() => import("./pages/Metrics").then((m) => ({ default: m.MetricsPage })));
+const OperationsPage = lazy(() => import("./pages/Operations").then((m) => ({ default: m.OperationsPage })));
 const WorkspacePage = lazy(() => import("./pages/Workspace").then((m) => ({ default: m.WorkspacePage })));
 
 interface Page {
@@ -29,6 +30,7 @@ export const PAGES: Page[] = [
   { id: "documents", label: "Knowledge base", element: () => <DocumentsPage /> },
   { id: "playground", label: "Retrieval playground", element: () => <PlaygroundPage /> },
   { id: "metrics", label: "Evaluation", element: () => <MetricsPage /> },
+  { id: "ops", label: "Operations", element: () => <OperationsPage />, permission: "ops:read" },
   { id: "audit", label: "Audit log", element: () => <AuditPage />, permission: "audit:read" },
 ];
 

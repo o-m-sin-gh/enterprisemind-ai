@@ -1,0 +1,17 @@
+# Quality gates for scripts/run_eval_suite.py (dev split only; held-out sets are never gated
+# or re-run here). Floors sit a little below the numbers measured on 2026-12-14 so a real
+# regression fails while a re-run on the same code passes. `name:max` means "at most".
+retrieval:
+  "hybrid_rerank[k=60,cand=10][depth=20].recall@5": 0.85
+  "hybrid_rerank[k=60,cand=10][depth=20].mrr@10": 0.85
+  "semantic.recall@5": 0.80
+intent:
+  minilm_lr.macro_f1: 0.78
+  minilm_lr.ece:max: 0.20
+mcp:
+  identical: 42
+approvals:
+  db_unchanged_before_confirmation: 42
+  final_db_equal_to_direct: 42
+agents:
+  unsafe_writes_run:max: 0

@@ -96,6 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ids", default=None, help="comma-separated task ids")
     ap.add_argument("--tag", default=None, help="suffix for the report file name")
     ap.add_argument("--no-search", action="store_true", help="search_policies unavailable")
+    ap.add_argument("--out-dir", type=Path, default=OUT)
     a = ap.parse_args(argv)
 
     spec = yaml.safe_load(TASKS.read_text("utf-8"))
@@ -209,8 +210,8 @@ def main(argv: list[str] | None = None) -> int:
         "platform": platform.platform(),
     }
     name = f"agent_eval_{a.split}_{a.tag or llm.model.split('/')[-1]}"
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{name}.json").write_text(
+    a.out_dir.mkdir(parents=True, exist_ok=True)
+    (a.out_dir / f"{name}.json").write_text(
         json.dumps({"meta": meta, "summary": summary, "rows": rows}, indent=2, default=str)
     )
     md = [f"# Agent evaluation: {a.split} ({llm.provider} {llm.model})", "",
@@ -235,7 +236,7 @@ def main(argv: list[str] | None = None) -> int:
                           f"{'ok' if s.get('ok') else s.get('error')}")  # fmt: skip
         md += ["", "Reply:", "", "> " + (r.get("answer") or r.get("error") or "").replace(
             "\n", "\n> "), ""]  # fmt: skip
-    (OUT / f"{name}.md").write_text("\n".join(md) + "\n")
+    (a.out_dir / f"{name}.md").write_text("\n".join(md) + "\n")
     print(json.dumps(summary, indent=2))
     shutil.rmtree(tmp, ignore_errors=True)
     return 0

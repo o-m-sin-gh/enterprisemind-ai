@@ -23,7 +23,7 @@ PERMISSIONS: dict[str, frozenset[str]] = {
     "employee": frozenset(_BASE),
     "hr_manager": frozenset(_BASE | {"leave:review_all"}),
     "it_admin": frozenset(_BASE | {"tickets:approve_access"}),
-    "sys_admin": frozenset(_BASE | {"documents:manage", "audit:read", "runs:read_all"}),
+    "sys_admin": frozenset(_BASE | {"documents:manage", "audit:read", "runs:read_all", "ops:read"}),
 }
 
 _OPEN = frozenset({AccessLevel.PUBLIC.value, AccessLevel.INTERNAL.value})

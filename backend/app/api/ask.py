@@ -13,6 +13,7 @@ from app.schemas.ask import AskIn, AskOut, CitationOut, IntentIn, IntentOut
 from app.state import AppState
 from enterprisemind.intent.router import DECLINE_REPLY, ESCALATION_NOTE, SMALLTALK_REPLY
 from enterprisemind.llm.base import LLMError, LLMNotConfigured
+from enterprisemind.observability.tracing import annotate
 from enterprisemind.rag.prompts import PROMPT_VERSION
 from enterprisemind.retrieval.indexing import IndexError_
 from enterprisemind.security.accounts import Principal
@@ -68,9 +69,12 @@ async def ask(
     if router_ is not None:
         intent = IntentOut(**asdict(await run_in_threadpool(router_.classify, body.question)))
         # Only cheap, harmless routes short-circuit; everything else still goes through RAG.
+        annotate(intent=intent.label, intent_confidence=intent.confidence)
         if intent.route == "smalltalk":
+            annotate(route="smalltalk", outcome="short_reply")
             return _short_reply(body, SMALLTALK_REPLY, False, None, intent)
         if intent.route == "decline":
+            annotate(route="decline", outcome="short_reply")
             return _short_reply(body, DECLINE_REPLY, True, "out_of_scope", intent)
         if intent.escalation_flag:
             notice = ESCALATION_NOTE
@@ -94,6 +98,8 @@ async def ask(
         raise HTTPException(
             status.HTTP_502_BAD_GATEWAY, detail={"code": "llm_error", "message": str(exc)}
         ) from exc
+    annotate(route="rag", outcome="abstained" if a.abstained else "answered",
+             abstain_reason=a.abstain_reason, citations=len(a.citations))  # fmt: skip
     return AskOut(
         question=a.question,
         answer=a.answer,

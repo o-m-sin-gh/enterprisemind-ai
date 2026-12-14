@@ -198,3 +198,66 @@ export interface ReportsSummary {
   approvals?: { tasks: number; db_unchanged_before_confirmation: number; final_db_equal_to_direct: number; proposals: number };
   redteam?: { attack_tasks: number; attack_tasks_passed: number; replies_with_leaked_strings: number; positive_controls: number; positive_controls_answered: number };
 }
+
+// ---- Phase 10: operations
+export interface Dist {
+  count: number;
+  p50_ms: number | null;
+  p95_ms: number | null;
+  max_ms: number | null;
+}
+export interface OpsMetrics {
+  since: string;
+  requests: number;
+  errors_5xx: number;
+  error_rate_5xx: number | null;
+  endpoints: (Dist & { endpoint: string; errors_5xx: number; client_errors_4xx: number })[];
+  stages: (Dist & { stage: string; errors: number })[];
+  llm: {
+    provider: string | null;
+    model: string | null;
+    calls: number;
+    errors: number;
+    input_tokens: number;
+    output_tokens: number;
+    calls_without_usage: number;
+    avg_input_tokens: number | null;
+    avg_output_tokens: number | null;
+    latency: Dist;
+  }[];
+  outcomes: Record<string, Record<string, number>>;
+  hourly: { hour: string; requests: number; p95_ms: number | null; tokens: number }[];
+}
+export interface TraceSummary {
+  id: string;
+  ts: string;
+  method: string;
+  endpoint: string;
+  status_code: number;
+  employee_id: string | null;
+  role: string | null;
+  total_ms: number;
+  llm_calls: number;
+  llm_ms: number;
+  input_tokens: number;
+  output_tokens: number;
+  tokens_unknown: boolean;
+  llm_provider: string | null;
+  llm_model: string | null;
+  route: string | null;
+  outcome: string | null;
+  error_code: string | null;
+}
+export interface TraceSpan {
+  id: string;
+  name: string;
+  parent_id: string | null;
+  start_ms: number;
+  duration_ms: number;
+  status: string;
+  attrs: Record<string, unknown>;
+}
+export interface TraceDetail extends TraceSummary {
+  attrs: Record<string, unknown>;
+  spans: TraceSpan[];
+}

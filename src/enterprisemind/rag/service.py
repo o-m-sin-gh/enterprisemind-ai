@@ -13,6 +13,7 @@ import time
 from dataclasses import dataclass, field
 
 from enterprisemind.llm.base import LLMClient
+from enterprisemind.observability.tracing import traced_search
 from enterprisemind.rag.citations import check, strip_invalid
 from enterprisemind.rag.context import build_context
 from enterprisemind.rag.prompts import ABSTAIN_TEXT, PROMPT_VERSION, build_messages
@@ -76,7 +77,7 @@ class RAGService:
         index_name: str | None = None,
     ) -> RAGAnswer:
         t0 = time.perf_counter()
-        res = self.retriever.search(question, top_k or self.top_k, index_name, filters)
+        res = traced_search(self.retriever, question, top_k or self.top_k, index_name, filters)
         retrieval_ms = res.timings_ms.get("total_ms", 0.0)
         top = res.hits[0].score if res.hits else None
         base = {

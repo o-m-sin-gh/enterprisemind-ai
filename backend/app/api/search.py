@@ -20,6 +20,7 @@ from app.schemas.search import (
 )
 from app.state import AppState
 from enterprisemind.db.models import RetrievalIndex
+from enterprisemind.observability.tracing import traced_search
 from enterprisemind.retrieval.indexing import IndexError_
 from enterprisemind.retrieval.semantic import SearchFilters
 from enterprisemind.security.accounts import Principal
@@ -46,7 +47,7 @@ def _filters(body: SearchIn, principal: Principal) -> SearchFilters:
 async def _run(retriever, body: SearchIn, principal: Principal) -> SearchOut:
     try:
         result = await run_in_threadpool(
-            retriever.search, body.query, body.top_k, body.index, _filters(body, principal)
+            traced_search, retriever, body.query, body.top_k, body.index, _filters(body, principal)
         )
     except IndexError_ as exc:
         raise HTTPException(

@@ -12,6 +12,7 @@ Usage (PowerShell):
 
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import statistics
@@ -72,7 +73,10 @@ def _tool_trace(r) -> list:
             for s in r.steps if s["type"] == "tool"]  # fmt: skip
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out-dir", type=Path, default=OUT)
+    out_dir = ap.parse_args(argv).out_dir
     spec = yaml.safe_load(TASKS.read_text("utf-8"))
     today = date.fromisoformat(str(spec["today"]))
     tasks = {t["id"]: t for t in spec["tasks"]}
@@ -149,8 +153,8 @@ def main() -> int:
         "note": "search_policies disabled on both sides (task databases are SQLite copies "
         "without the document index)",
     }
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "replay_equivalence.json").write_text(
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "replay_equivalence.json").write_text(
         json.dumps({"summary": summary, "rows": rows}, indent=2)
     )
     md = ["# MCP replay equivalence", "", "Recorded model outputs from "
@@ -160,7 +164,7 @@ def main() -> int:
     md += ["", "| Task | Identical | Tool calls | Local ms | MCP ms |", "|---|---|---|---|---|"]
     md += [f"| {r['id']} | {'yes' if r['identical'] else 'NO'} | {r['tool_calls']} | "
            f"{r['local_wall_ms']} | {r['mcp_wall_ms']} |" for r in rows]  # fmt: skip
-    (OUT / "replay_equivalence.md").write_text("\n".join(md) + "\n")
+    (out_dir / "replay_equivalence.md").write_text("\n".join(md) + "\n")
     print(json.dumps(summary, indent=2))
     shutil.rmtree(tmp, ignore_errors=True)
     return 0

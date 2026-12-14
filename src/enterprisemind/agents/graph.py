@@ -33,6 +33,7 @@ from enterprisemind.intent.router import (
     IntentRouter,
 )
 from enterprisemind.llm.base import ChatMessage, LLMClient
+from enterprisemind.observability.tracing import span
 
 ROUTES = ("knowledge", "hr_agent", "it_agent", "smalltalk", "decline")
 # Intent label → graph node. it_troubleshooting now goes to the IT agent, which can search the
@@ -250,7 +251,9 @@ def build_graph(
             step = {"type": "tool", "tool": name, "args": args, "ok": False,
                     "error": "write_limit", "executed": False}  # fmt: skip
         else:
-            o = execute(agent, name, args, ctx)
+            with span(f"tool.{name}", agent=agent) as sp:
+                o = execute(agent, name, args, ctx)
+                sp.set(ok=o.ok, error=o.error)
             seen.append(key)
             obs = o.observation()
             step = {"type": "tool", "tool": name, "args": args, "ok": o.ok, "error": o.error,

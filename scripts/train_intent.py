@@ -32,6 +32,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", default="tfidf_lr,tfidf_svc,minilm_lr,distilbert")
     ap.add_argument("--out", type=Path, default=PROJECT_ROOT / "reports" / "intent")
+    ap.add_argument("--artifacts", type=Path, default=ART, help="where trained models go")
     args = ap.parse_args(argv)
     train, dev = read_jsonl(DATA / "train.jsonl"), read_jsonl(DATA / "dev.jsonl")
     tx, ty = [e.text for e in train], [e.label for e in train]
@@ -54,10 +55,10 @@ def main(argv=None) -> int:
                 if best is None or f1 > best[0]:
                     best = (f1, C, m)
             model, extra = best[2], {"grid": grid, "chosen_C": best[1]}
-            model.save(ART / name)
+            model.save(args.artifacts / name)
         else:
-            info = finetune(tx, ty, dx, dy, ART / name)
-            model, extra = TransformerIntent(ART / name), {"finetune": info}
+            info = finetune(tx, ty, dx, dy, args.artifacts / name)
+            model, extra = TransformerIntent(args.artifacts / name), {"finetune": info}
         r = evaluate(model, dev)
         r.pop("_conf"), r.pop("_correct")
         r.update(extra, train_seconds=round(time.perf_counter() - t0, 1))

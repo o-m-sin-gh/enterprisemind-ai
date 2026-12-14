@@ -22,6 +22,7 @@ from enterprisemind.enterprise.hr import HRService
 from enterprisemind.enterprise.it import ITService
 from enterprisemind.intent.router import IntentRouter
 from enterprisemind.llm.base import LLMClient
+from enterprisemind.observability.tracing import annotate
 
 
 @dataclass
@@ -197,6 +198,8 @@ class AgentService:
             s.add(row)
             s.flush()
             result.run_id = row.id
+        annotate(route=result.route, outcome=result.status, agent_run_id=result.run_id,
+                 tool_backend=result.tool_backend, tool_calls=result.tool_calls)  # fmt: skip
         result.pending_approvals = [
             a["result"] for a in result.actions
             if a["result"].get("status") == "awaiting_confirmation"

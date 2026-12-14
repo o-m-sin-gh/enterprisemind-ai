@@ -17,6 +17,7 @@ import time
 from dataclasses import replace
 from typing import Protocol
 
+from enterprisemind.observability.tracing import span
 from enterprisemind.retrieval.base import SearchFilters, SearchHit, SearchResult
 
 
@@ -147,7 +148,8 @@ class RerankedRetriever:
         res = self.base.search(query, max(self.depth, top_k), index_name, filters)
         t = time.perf_counter()
         # The reranker sees the same text as the embedding: "Title > heading" + content.
-        scores = self.reranker.score(query, [f"{h.context}\n{h.content}" for h in res.hits])
+        with span("rerank", candidates=len(res.hits), depth=self.depth):
+            scores = self.reranker.score(query, [f"{h.context}\n{h.content}" for h in res.hits])
         order = sorted(
             range(len(res.hits)), key=lambda i: (-scores[i], res.hits[i].rank, res.hits[i].chunk_id)
         )[:top_k]

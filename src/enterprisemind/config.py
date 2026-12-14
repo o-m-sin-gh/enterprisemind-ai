@@ -96,6 +96,10 @@ class Settings(BaseSettings):
     agent_tool_backend: str = Field(default="local", pattern="^(local|mcp)$")
     # Committed evaluation reports, read by the dashboard (Phase 9).
     reports_dir: Path = PROJECT_ROOT / "reports"
+
+    # Phase 10: per-request traces (timings, token counts; never message or document text)
+    tracing_enabled: bool = True
+    trace_retention_days: int = Field(default=14, ge=1, le=365)
     # Security (Phase 8). The API refuses to start without a JWT secret of 32+ characters.
     # Generate one: python -c "import secrets; print(secrets.token_urlsafe(48))"
     jwt_secret: SecretStr | None = None
