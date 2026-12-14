@@ -8,8 +8,8 @@
 | 4 RAG | **Complete** (2026-12-13) | See PHASE4_REPORT.md; Groq path not yet measured (no key in sandbox) |
 | 5 Custom NLP models | **Complete** (2026-12-13) | See PHASE5_REPORT.md; synthetic data only |
 | 6 Agentic AI | **Complete** (2026-12-14) | See PHASE6_REPORT.md; measured with a local 1.5B model only |
-| 7 MCP and enterprise tools | Next | Expose the HR/IT service methods as MCP tools |
-| 8 Security and approvals | Not started | |
+| 7 MCP and enterprise tools | **Complete** (2026-12-14) | See PHASE7_REPORT.md; stdio transport; 42/42 replay identical |
+| 8 Security and approvals | Next | Auth, RBAC, approvals for writes |
 | 9 Frontend | Not started | |
 | 10 Evaluation and LLMOps | Not started | |
 | 11 Deployment and documentation | Not started | Docker + CI skeleton exists from Phase 1 |
@@ -101,3 +101,16 @@
 - 173 tests passing by default (33 new).
 - Open: Groq measurement; refuse messages naming another employee before the LLM call (AH05);
   claim-detector false positives; intent data for personal lookups.
+
+### 2026-12-14: Phase 7
+
+- MCP server (official SDK `mcp==2.3.0`): 10 typed tools with schemas generated from the
+  Pydantic argument models, annotations, identity bound at start (no employee id argument),
+  hr/it/all toolsets, per-session write cap; resources (profile, policy catalog, policy
+  documents without restricted/superseded ones) and two prompts.
+- MCP client backend for the agents (`EM_AGENT_TOOL_BACKEND=mcp`): contract check, lazy
+  connection, least-privilege environment (no LLM keys, no `.env`), 503 `tools_unavailable`.
+- Replay of the 42 recorded agent runs: 42/42 identical; connect median 923 ms, call median
+  7.5 ms vs 1.4 ms in process. Checked live on the host API and inside Docker.
+- 182 tests passing by default (9 new).
+- Open: HTTP transport + auth (Phase 8); conversation guards are client-side only.

@@ -89,6 +89,7 @@ class AgentState(TypedDict, total=False):
     rag: dict | None
     flags: list[str]
     others: list[str]
+    remote: Any  # MCP session call, when tools run on the MCP server
 
 
 def describe_action(o: dict) -> str:
@@ -114,7 +115,7 @@ def describe_action(o: dict) -> str:
 def build_graph(
     *,
     llm_factory: Callable[[], LLMClient],
-    tool_context: Callable[[str, str, tuple[str, ...]], ToolContext],
+    tool_context: Callable[..., ToolContext],
     rag_answer: Callable[[str], dict] | None,
     intent_router: IntentRouter | None,
     limits: Limits,
@@ -211,7 +212,12 @@ def build_graph(
             [h.get("content", "") for h in state.get("history", []) if h.get("role") == "user"]
             + [state["message"]]
         )
-        ctx = tool_context(state["employee"]["employee_id"], said, tuple(state.get("others", [])))
+        ctx = tool_context(
+            state["employee"]["employee_id"],
+            said,
+            tuple(state.get("others", [])),
+            state.get("remote"),
+        )
         if key in seen:
             obs = json.dumps(
                 {

@@ -6,10 +6,12 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
+from typing import Any
 
 from sqlalchemy.orm import Session, sessionmaker
 
 from enterprisemind.agents.graph import ROUTES, Limits, build_graph
+from enterprisemind.agents.mcp_client import MCPToolSession
 from enterprisemind.agents.prompts import AGENT_PROMPT_VERSION
 from enterprisemind.agents.tools import ToolContext
 from enterprisemind.db.enterprise_models import AgentRun
@@ -38,6 +40,28 @@ class AgentResult:
     total_ms: float
     citations: list[dict] = field(default_factory=list)
     prompt_version: str = AGENT_PROMPT_VERSION
+    tool_backend: str = "local"
+    mcp: dict | None = None
+
+
+class _LazyMCP:
+    def __init__(self, factory: Callable[[], MCPToolSession]) -> None:
+        self.factory, self.session = factory, None
+
+    def call(self, name: str, args: Any):
+        if self.session is None:
+            self.session = self.factory().__enter__()
+        return self.session.call(name, args)
+
+    @property
+    def stats(self) -> dict:
+        if self.session is None:
+            return {"connect_ms": 0.0, "calls": 0, "call_ms": 0.0, "connected": False}
+        return {**self.session.stats, "connected": True}
+
+    def close(self) -> None:
+        if self.session is not None:
+            self.session.__exit__(None, None, None)
 
 
 class AgentService:
@@ -51,7 +75,11 @@ class AgentService:
         intent_router: IntentRouter | None = None,
         limits: Limits | None = None,
         today: date | None = None,
+        mcp_target: Callable[[str], Any] | None = None,
     ) -> None:
+        """``mcp_target(employee_id)`` returns where the MCP server is (stdio parameters, URL
+        or an in-process server). When set, tools run on the MCP server (Phase 7)."""
+        self.mcp_target = mcp_target
         self.sf = session_factory
         self._today = today
         self.hr = HRService(session_factory, today=today)
@@ -59,8 +87,8 @@ class AgentService:
         self.limits = limits or Limits()
         self.graph = build_graph(
             llm_factory=llm_factory,
-            tool_context=lambda emp, said, others: ToolContext(
-                emp, self.hr, self.it, search, said, others
+            tool_context=lambda emp, said, others, remote: ToolContext(
+                emp, self.hr, self.it, search, said, others, remote
             ),
             rag_answer=rag_answer,
             intent_router=intent_router,
@@ -85,7 +113,21 @@ class AgentService:
         except ServiceError as exc:
             raise LookupError(exc.message) from exc
         t0 = time.perf_counter()
-        state = self.graph.invoke(
+        session = None
+        if self.mcp_target is not None:
+            # Connected on the first tool call only: smalltalk, declines and RAG answers never
+            # start an MCP server.
+            session = _LazyMCP(lambda: MCPToolSession(self.mcp_target(employee_id)))
+        try:
+            state = self._invoke(message, history, employee, route, session)
+        finally:
+            if session is not None:
+                session.close()
+        total = round((time.perf_counter() - t0) * 1000, 1)
+        return self._record(employee_id, message, state, total, session)
+
+    def _invoke(self, message, history, employee, route, session) -> dict:
+        return self.graph.invoke(
             {
                 "message": message,
                 "history": history or [],
@@ -93,11 +135,13 @@ class AgentService:
                 "today": self.today,
                 "route": route or "",
                 "forced_route": route is not None,
-                "others": self.hr.other_employees_mentioned(employee_id, message),
+                "others": self.hr.other_employees_mentioned(employee["employee_id"], message),
+                "remote": session.call if session is not None else None,
             },
             config={"recursion_limit": self.limits.recursion_limit},
         )
-        total = round((time.perf_counter() - t0) * 1000, 1)
+
+    def _record(self, employee_id, message, state, total, session) -> AgentResult:
         rag = state.get("rag") or {}
         steps = state.get("steps", [])
         result = AgentResult(
@@ -115,6 +159,8 @@ class AgentService:
             llm_tokens=state.get("llm_tokens") or {},
             total_ms=total,
             citations=rag.get("citations", []),
+            tool_backend="mcp" if session is not None else "local",
+            mcp=session.stats if session is not None else None,
         )
         with session_scope(self.sf) as s:
             row = AgentRun(

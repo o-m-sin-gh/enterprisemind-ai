@@ -34,6 +34,8 @@ class AgentChatOut(BaseModel):
     llm_tokens: dict[str, Any]
     total_ms: float
     prompt_version: str
+    tool_backend: str = "local"
+    mcp: dict[str, Any] | None = None
 
 
 class AgentRunOut(BaseModel):

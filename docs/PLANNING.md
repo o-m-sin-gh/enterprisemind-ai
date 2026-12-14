@@ -143,10 +143,10 @@ response + metrics.
 | 11 | ≥50 reviewed retrieval evaluation queries + metrics | 2–3 | Implemented (60 questions) |
 | 12 | FastAPI endpoints | 1+ | Documents, search, ask, intent, agents implemented |
 | 13 | Basic React chat UI | 9 (minimal version earlier) | Planned |
-| 14 | Automated tests | 1+ | Implemented through Phase 6 |
+| 14 | Automated tests | 1+ | Implemented through Phase 7 |
 | 15 | Reproducible README | 1+ | Implemented |
 
-After the MVP: intent classifier → LangGraph agents → MCP → approvals (in that order).
+After the MVP: intent classifier → LangGraph agents → MCP → approvals (in that order). Intent, agents and MCP are implemented (Phases 5–7).
 
 ---
 
@@ -201,8 +201,8 @@ enterprisemind-ai/
 │   ├── rag/, llm/, prompts/          # planned (P4)
 │   ├── nlp/                          # planned (P5)
 │   ├── enterprise/, agents/          # implemented (P6): HR/IT services, tools, LangGraph supervisor
+│   ├── mcp_server/                   # implemented (P7): MCP server (tools, resources, prompts)
 │   ├── security/, evaluation/, monitoring/   # planned
-├── mcp_server/                       # planned (P7)
 ├── backend/app/                      # implemented: main, api/{health,documents}, schemas, deps, state
 ├── backend/Dockerfile                # implemented
 ├── frontend/                         # planned (P9)

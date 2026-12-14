@@ -92,6 +92,8 @@ class Settings(BaseSettings):
     agent_max_tokens: int = Field(default=300, ge=32, le=2000)
     # Fixed "today" for demos and reproducible evaluation; None = the real date.
     agent_today: date | None = None
+    # Where agent tools run (Phase 7): in process, or on the MCP server over stdio.
+    agent_tool_backend: str = Field(default="local", pattern="^(local|mcp)$")
 
     @property
     def max_upload_bytes(self) -> int:

@@ -114,11 +114,27 @@ Database changes matched the reported actions in every run. Held-out: one wrong 
 shown). Intent routing on the same messages picked the right agent for 24/30 dev and 7/12
 held-out. Sources: `reports/agents/*.md`, docs/PHASE6_REPORT.md.
 
+## MCP tools (Phase 7)
+
+Replay of the recorded Phase 6 v3 model outputs for all 42 agent tasks, tools in process vs
+on the MCP server over stdio, each on a fresh database copy (`scripts/replay_agents_mcp.py`).
+
+| Metric | Value |
+|---|---|
+| Identical tool results, actions, answer, status and database | 42/42 |
+| Tool calls reaching the server | 39 of 43 (4 stopped by client-side guards/limits) |
+| Server start + handshake | median 923 ms, p95 1038 ms |
+| Tool call latency | MCP median 7.5 ms vs in process 1.4 ms |
+
+`search_policies` was disabled on both sides (SQLite task databases); checked separately on
+PostgreSQL with `scripts/mcp_demo.py`. Equivalence only: no new model runs. Source:
+`reports/mcp/replay_equivalence.md`.
+
 ## Tests
 
 | Suite | Result | Command |
 |---|---|---|
-| Unit + API (SQLite, hashing encoder, fake reranker, fake/scripted LLM, fake intent model) | 173 passed, 8 skipped (Phase 6) | `pytest` |
+| Unit + API (SQLite, hashing encoder, fake reranker, fake/scripted LLM, fake intent model) | 182 passed, 8 skipped (Phase 7) | `pytest` |
 | Including PostgreSQL + pgvector integration and real-model tests | 133 passed (Phase 4; not re-run in Phase 5) | `pytest` with `TEST_DATABASE_URL` and `EM_RUN_MODEL_TESTS=1` |
 | Lint / format | clean | `ruff check .`, `ruff format --check .` |
 | Docker Compose stack (Phase 1) | `/health` ok, `/ready` reports database ok, schema ok, pgvector 1.0.0 | `docker compose up -d --build` |
@@ -128,11 +144,13 @@ held-out. Sources: `reports/agents/*.md`, docs/PHASE6_REPORT.md.
 | Docker Compose stack (Phase 5) | Image rebuilt; host-trained `minilm_lr` mounted read-only; `/ready` ok. `POST /api/v1/intent` returned `it_action` 0.47 (low confidence → RAG, escalation flag) for an MFA-reset message; first call 52.8 s (encoder loading cold), warm call 22.6 ms classify time. `/ask` answered "hi there!" with the smalltalk reply (no retrieval) and declined "write me a poem about cats" (out_of_scope 0.91); a policy question went to RAG and returned 503 `llm_unavailable` (no key) | same as Phase 2 |
 | Docker Compose stack (Phase 6) | Image rebuilt with langgraph; migration 0004 applied and Postgres seeded; `/ready` ok; `GET /api/v1/me` returned the seeded profile, balances and tickets; `/agent/chat` answered "hello!" as smalltalk with 0 LLM calls; a forced HR request returned 503 `llm_unavailable` (no key); unknown employee 404. No agent answer generated in the container | same as Phase 2 |
 
+| Docker Compose stack (Phase 7) | Image rebuilt with `mcp`; stack up with `EM_AGENT_TOOL_BACKEND=mcp`; `/ready` ok. `scripts/mcp_demo.py` in the container (EMP-011, `get_ticket_status` INC-2003) connected over stdio in 1485 ms and returned `pending_user` in 6.8 ms. Smalltalk via `/agent/chat` reported `tool_backend: mcp`, 0 calls, 1738 ms connect (measured before the lazy-connect change, which was not re-checked in Docker) | same as Phase 2 |
+
 CI (`.github/workflows/ci.yml`) is defined but has not run yet, because the repository has
 not been pushed to GitHub.
 
 ## Not measured yet (later phases)
 
 Groq/OpenAI answer quality and latency · automated
-faithfulness (LLM judge) · intent accuracy on real user messages · agents on Groq/OpenAI · MCP tools · unauthorized-access test results ·
+faithfulness (LLM judge) · intent accuracy on real user messages · agents on Groq/OpenAI · MCP with an external host (Claude Desktop / Inspector) · unauthorized-access test results ·
 end-to-end response latency.

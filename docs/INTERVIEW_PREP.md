@@ -590,12 +590,55 @@ instead of creating a duplicate, so a network retry or a looping model cannot do
    Real authentication (Phase 8), a confirmation step before writes (LangGraph interrupt),
    native function calling on the hosted model, tracing (Phase 10), and per-user rate limits.
 
+## Phase 7: MCP server and client
+
+**What is MCP?** An open protocol (JSON-RPC) for connecting LLM applications to tools and
+data. A **host** (the app with the model) runs one **client** per **server**. Servers expose
+**tools** (actions the model chooses), **resources** (read-only context the app chooses, by
+URI) and **prompts** (templates the user chooses).
+
+**MCP vs function calling?** Function calling is the model's output format for "call this
+function". MCP standardises how tools are discovered, described (JSON Schema, annotations),
+called and how errors come back, across processes and vendors. In this project the model
+still emits JSON actions; MCP is the transport between the agent and the tools.
+
+**stdio vs Streamable HTTP?** stdio: the host spawns the server as a child process; simple,
+no network, one user per process (that is how identity is bound here). HTTP: one long-lived
+server, many clients, needs real authentication (OAuth). We use stdio now; HTTP with auth is
+Phase 8 work.
+
+**Why does no tool take an employee id?** Arguments are chosen by the model, and the model
+can be steered by injected text. Identity comes from the server's start-up configuration (and
+later from a verified token), so a model cannot act as someone else. A spoofed
+`employee_id` argument fails schema validation (`additionalProperties: false`).
+
+**Where do the schemas come from?** The same Pydantic models that validate the arguments
+(`model_json_schema()`). One source of truth, and a contract check on connect fails loudly if
+client and server disagree.
+
+**What are tool annotations?** Hints such as read-only, destructive, idempotent, open-world.
+Hosts can use them (e.g. ask before a destructive call). They are not security: the server
+still enforces everything.
+
+**Which guards run where?** Guards that need the conversation (did the user actually give
+this ticket id or these dates? is the user asking about someone else?) run in the agent. Guards
+that need only the request (allow-list, validation, identity, business rules, write cap) run in
+the server. Honest limitation: an external MCP host skips the conversation guards, which is
+why writes need human approval in Phase 8.
+
+**How did you prove MCP did not change behaviour?** Replayed the 42 recorded model outputs
+through both backends: 42/42 identical tool results, answers, statuses and database states.
+Cost: about 0.9 s to start the server per message that uses a tool, 7.5 ms vs 1.4 ms per call.
+
+**Security of the server process?** It gets an allow-listed environment (no LLM keys), does
+not read `.env`, logs to stderr only (stdout is the protocol), hides internal errors, and
+restricted or superseded documents answer "not found" rather than "forbidden".
+
 ---
 
 ## Upcoming phases: questions to answer once implemented
 
-**Phase 7–8 (MCP, security):** MCP host/client/server, tools/resources/prompts, MCP vs function
-calling; human approval bound to exact parameters; idempotency keys; RBAC enforcement points.
+**Phase 8 (security):** Human approval bound to exact parameters; idempotency keys; RBAC enforcement points.
 
 **Phase 10–11 (LLMOps):** Token and latency monitoring, evaluation with LLM judges and
 their bias, scaling, limitations, what you would change for production.

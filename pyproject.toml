@@ -27,6 +27,7 @@ dependencies = [
   "scikit-learn>=1.10",  # intent classifier (Phase 5); LogisticRegression(alpha=...)
   "joblib>=1.5",
   "langgraph>=1.0",  # agent graph (Phase 6)
+  "mcp>=2.3,<3",  # MCP server and client (Phase 7)
 ]
 
 [project.optional-dependencies]

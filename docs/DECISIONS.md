@@ -336,3 +336,49 @@ Format: context → decision → consequences. Newest last.
 - **Why:** Authentication and RBAC are Phase 8. The header lets the agents be built and
   tested now; the API stays bound to 127.0.0.1, and the code path (identity injected by the
   server, never by the model) is the same one a real token will use.
+
+## D-036 MCP server on the official low-level SDK, schemas from Pydantic (Phase 7)
+
+- **Decision:** Use `mcp==2.3.0` (`mcp.server.lowlevel.Server`) and generate each tool's input
+  schema from the Pydantic argument model used for validation (`additionalProperties: false`).
+- **Why:** The low-level server lets us reuse the existing registry instead of redeclaring
+  tools with decorators; one schema source means discovery and validation cannot drift.
+
+## D-037 Identity bound when the server starts (Phase 7)
+
+- **Decision:** `EM_MCP_EMPLOYEE_ID` is required at start; no tool has an employee argument;
+  one stdio process serves one employee.
+- **Why:** Same rule as Phase 6: the model never supplies identity. With stdio, one process
+  per user is the simplest correct binding. HTTP transport will take identity from a verified
+  token instead (Phase 8).
+
+## D-038 Guards split between agent and server (Phase 7)
+
+- **Decision:** Conversation-dependent guards (other-employee writes, ticket/date grounding,
+  loop and write-per-message limits) stay in the agent; allow-list, validation, identity,
+  business rules and a per-session write cap are in the server.
+- **Why:** The server never sees the conversation, so it cannot check grounding. Documented
+  limitation: external MCP hosts skip the agent guards; Phase 8 approvals cover writes.
+
+## D-039 Least-privilege server environment (Phase 7)
+
+- **Decision:** The client passes an allow-listed environment (database, model and offline
+  settings); the server builds `Settings(_env_file=None)`.
+- **Why:** The tool server never needs LLM keys, so it should never hold them, even by reading
+  `.env` from the working directory.
+
+## D-040 Contract check and lazy connection in the client (Phase 7)
+
+- **Decision:** On connect the client compares the server's tool names and schemas with the
+  local registry and refuses a mismatch. The session opens on the first tool call that passes
+  the agent guards.
+- **Why:** A version mismatch should fail loudly, not produce odd tool errors. Starting a
+  server costs about 0.9 s, so messages that need no tool should not pay it.
+
+## D-041 In-process tools remain the default backend (Phase 7)
+
+- **Decision:** `EM_AGENT_TOOL_BACKEND=local` by default; `mcp` is opt-in.
+- **Why:** Results are identical (42/42 replay) and local is about 0.9 s faster per tool-using
+  message. MCP is the integration surface for other hosts and the path to a separately
+  deployed, separately permissioned tool service.
+

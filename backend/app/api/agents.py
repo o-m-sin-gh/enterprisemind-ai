@@ -16,6 +16,7 @@ from starlette.concurrency import run_in_threadpool
 from app.deps import get_state
 from app.schemas.agents import AgentChatIn, AgentChatOut, AgentRunOut, MeOut
 from app.state import AppState
+from enterprisemind.agents.mcp_client import MCPConnectError
 from enterprisemind.db.enterprise_models import AgentRun
 from enterprisemind.db.session import session_scope
 from enterprisemind.enterprise.errors import ServiceError
@@ -50,6 +51,11 @@ async def agent_chat(
         raise HTTPException(
             status.HTTP_503_SERVICE_UNAVAILABLE,
             detail={"code": "llm_unavailable", "message": str(exc)},
+        ) from exc
+    except MCPConnectError as exc:
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail={"code": "tools_unavailable", "message": str(exc)},
         ) from exc
     except IndexError_ as exc:
         raise HTTPException(

@@ -8,7 +8,7 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 > All documents and records are **synthetic**. They describe a fictional company
 > ("Orbitra Solutions") and contain no real or confidential company data.
 
-## Current status: Phase 6 complete (ingestion, hybrid search, grounded RAG, intent routing, HR/IT agents)
+## Current status: Phase 7 complete (ingestion, hybrid search, grounded RAG, intent routing, HR/IT agents, MCP tools)
 
 | Component | Status |
 |---|---|
@@ -22,11 +22,12 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 | RAG `/api/v1/ask`: cited answers, abstention, provider-swappable LLM (Groq default, OpenAI, Ollama) | Implemented; evaluated with a local 1.5B model (no Groq key in the build sandbox) |
 | Intent classifier (TF-IDF, MiniLM + LR, fine-tuned DistilBERT) with confidence routing, `/api/v1/intent` | Implemented and evaluated on synthetic data (Phase 5) |
 | LangGraph supervisor + HR and IT agents (allow-listed, validated tools; loop guards; run log), synthetic HR/IT records | Implemented and evaluated with a local 1.5B model (Phase 6) |
-| MCP, auth/RBAC, approvals, frontend | Planned (Phases 7–9) |
+| MCP server (10 typed HR/IT tools, resources, prompts; stdio) + MCP client backend for the agents | Implemented and tested; replay of all 42 agent tasks identical to in-process tools (Phase 7) |
+| Auth/RBAC, approvals, frontend | Planned (Phases 8–9) |
 
 Measured results live in [reports/RESULTS.md](reports/RESULTS.md). The full plan is in
 [docs/PLANNING.md](docs/PLANNING.md), with the Phase 1 report in
-[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md) and [docs/PHASE6_REPORT.md](docs/PHASE6_REPORT.md).
+[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md), [docs/PHASE6_REPORT.md](docs/PHASE6_REPORT.md) and [docs/PHASE7_REPORT.md](docs/PHASE7_REPORT.md).
 
 Headline (dev split, 40 scored questions): hybrid + rerank reaches nDCG@5 0.855 vs 0.805 for
 semantic search alone, at about 310 ms p95 on CPU; 0 restricted-document leaks.
@@ -146,6 +147,19 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/agent/chat -Hea
 Uploading the same bytes again returns HTTP 200 with `"duplicate": true` and the existing
 document ID. Unsupported types return 415, files over the limit 413.
 
+### Use the MCP server
+
+The HR/IT tools are also an MCP server (one process per employee, stdio transport):
+
+```powershell
+python scripts\mcp_demo.py --employee EMP-010                          # list tools, resources, prompts
+python scripts\mcp_demo.py --employee EMP-010 --call get_leave_balance
+$env:EM_AGENT_TOOL_BACKEND = "mcp"     # agents call their tools through MCP (default: local)
+python scripts\replay_agents_mcp.py    # local vs MCP equivalence on the 42 recorded agent runs
+```
+
+See [docs/PHASE7_REPORT.md](docs/PHASE7_REPORT.md) for an MCP Inspector / Claude Desktop config.
+
 ### Run the tests
 
 ```powershell
@@ -195,7 +209,7 @@ local use only, which is why Docker Compose binds ports to `127.0.0.1`.
 ## Project layout
 
 ```
-src/enterprisemind/     core library (config, db, ingestion, embeddings, retrieval, llm, rag, intent, enterprise, agents)
+src/enterprisemind/     core library (config, db, ingestion, embeddings, retrieval, llm, rag, intent, enterprise, agents, mcp_server)
 backend/app/            FastAPI layer (routers, schemas, dependency injection)
 migrations/             Alembic migrations
 data/documents/         manifest.yaml, corpus/ (MD/TXT + generated PDFs), pdf_sources/
@@ -209,7 +223,7 @@ docs/                   plan, progress, decisions, interview prep, phase reports
 ## Documentation
 
 - [docs/PLANNING.md](docs/PLANNING.md): requirements, architecture, MVP, stack, datasets, roadmap
-- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md), [docs/PHASE6_REPORT.md](docs/PHASE6_REPORT.md): what each phase delivered, with actual results
+- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md), [docs/PHASE6_REPORT.md](docs/PHASE6_REPORT.md), [docs/PHASE7_REPORT.md](docs/PHASE7_REPORT.md): what each phase delivered, with actual results
 - [reports/retrieval/](reports/retrieval/), [reports/rag/](reports/rag/): retrieval and answer evaluation reports
 - [docs/DECISIONS.md](docs/DECISIONS.md): technical decision log
 - [docs/PROGRESS.md](docs/PROGRESS.md): development progress

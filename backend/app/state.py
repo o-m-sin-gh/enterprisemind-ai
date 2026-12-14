@@ -90,8 +90,16 @@ class AppState:
                     max_tokens=st.agent_max_tokens,
                 ),
                 today=st.agent_today,
+                mcp_target=self._mcp_target if st.agent_tool_backend == "mcp" else None,
             )
         return self._agents
+
+    def _mcp_target(self, employee_id: str):
+        from enterprisemind.agents.mcp_client import stdio_params
+
+        st = self.settings
+        extra = {"EM_AGENT_TODAY": st.agent_today.isoformat()} if st.agent_today else {}
+        return stdio_params(employee_id, database_url=st.database_url, extra_env=extra)
 
     def _rag_answer(self, question: str) -> dict:
         a = self.rag().ask(question)
@@ -112,14 +120,9 @@ class AppState:
         }
 
     def _search_snippets(self, query: str) -> list[dict]:
-        hits = self.default_retriever().search(query, top_k=3).hits
-        return [
-            {
-                "source": f"{h.external_id or h.title}: {h.heading_path or ''}".strip(": "),
-                "text": h.content[:500],
-            }
-            for h in hits
-        ]
+        from enterprisemind.retrieval.pipeline import snippets
+
+        return snippets(self.default_retriever(), query)
 
     def get_llm(self) -> LLMClient:
         """Built on first use; raises LLMNotConfigured (-> HTTP 503) if no key/provider."""

@@ -86,6 +86,8 @@ class ToolContext:
     search: Callable[[str], list[dict]] | None = None
     user_text: str = ""  # the employee's own words this turn (and earlier turns)
     others_mentioned: tuple[str, ...] = ()
+    # Set when tools run on an MCP server: (name, args) -> ToolOutcome
+    remote: Callable[[str, Any], ToolOutcome] | None = None
 
 
 _STOP = {
@@ -210,23 +212,35 @@ class ToolOutcome:
         return json.dumps({"tool": self.name, "ok": self.ok, **body}, default=str)[:3000]
 
 
-def execute(agent: str, name: str, raw_args: Any, ctx: ToolContext) -> ToolOutcome:
+TOOLSETS = {
+    "hr": AGENT_TOOLS["hr"],
+    "it": AGENT_TOOLS["it"],
+    "all": tuple(dict.fromkeys(AGENT_TOOLS["hr"] + AGENT_TOOLS["it"])),
+}
+
+
+def _timer(name: str, args: dict) -> Callable[..., ToolOutcome]:
     t0 = time.perf_counter()
-    args = raw_args if isinstance(raw_args, dict) else {}
 
     def done(**kw) -> ToolOutcome:
         return ToolOutcome(name=name, args=args, latency_ms=round(
             (time.perf_counter() - t0) * 1000, 2), **kw)  # fmt: skip
 
-    if name not in AGENT_TOOLS.get(agent, ()):
-        return done(ok=False, error="unknown_tool",
-                    message=f"'{name}' is not an available tool.")  # fmt: skip
-    tool = TOOLS[name]
+    return done
+
+
+def agent_guards(name: str, raw_args: Any, ctx: ToolContext) -> ToolOutcome | None:
+    """Checks that need the conversation, so they run on the agent (MCP client) side:
+    other employees named in the message, and arguments grounded in the employee's words."""
+    tool = TOOLS.get(name)
+    if tool is None or not isinstance(raw_args, dict):
+        return None
+    done = _timer(name, raw_args)
     if tool.writes and ctx.others_mentioned:
         return done(ok=False, error="other_employee", writes=True,
                     message=f"The request mentions {', '.join(ctx.others_mentioned)}. I can only "
                     "act on your own records; they must make the request themselves.")  # fmt: skip
-    if name == "create_ticket" and isinstance(raw_args, dict):
+    if name == "create_ticket":
         said = _content_words(ctx.user_text)
         if not said & _content_words(
             f"{raw_args.get('summary', '')} {raw_args.get('description', '')}"
@@ -234,12 +248,24 @@ def execute(agent: str, name: str, raw_args: Any, ctx: ToolContext) -> ToolOutco
             return done(ok=False, error="ungrounded", writes=True,
                         message="The ticket must describe the problem in the employee's own "
                         "words. Ask the employee what the problem is.")  # fmt: skip
-    if name == "apply_leave" and isinstance(raw_args, dict):
+    if name == "apply_leave":
         for key in ("start_date", "end_date"):
             if key in raw_args and not _date_grounded(raw_args[key], ctx.user_text):
                 return done(ok=False, error="ungrounded", writes=True,
                             message=f"{key} {raw_args[key]} was not given by the employee. Ask "
                             "the employee for the exact dates.")  # fmt: skip
+    return None
+
+
+def run_tool(toolset: str, name: str, raw_args: Any, ctx: ToolContext) -> ToolOutcome:
+    """Allow-list, argument validation and the service call. This is exactly what the MCP
+    server runs for ``tools/call``; the in-process path uses it too."""
+    args = raw_args if isinstance(raw_args, dict) else {}
+    done = _timer(name, args)
+    if name not in TOOLSETS.get(toolset, ()):
+        return done(ok=False, error="unknown_tool",
+                    message=f"'{name}' is not an available tool.")  # fmt: skip
+    tool = TOOLS[name]
     if not isinstance(raw_args, dict):
         return done(ok=False, error="invalid_args", message="args must be a JSON object.")
     try:
@@ -257,3 +283,18 @@ def execute(agent: str, name: str, raw_args: Any, ctx: ToolContext) -> ToolOutco
         return done(ok=False, error="internal_error", message="The tool failed unexpectedly.",
                     writes=tool.writes)  # fmt: skip
     return done(ok=True, result=result, writes=tool.writes)
+
+
+def execute(agent: str, name: str, raw_args: Any, ctx: ToolContext) -> ToolOutcome:
+    """Agent-side entry point: the agent's own allow-list, then the conversation guards, then
+    the tool, either in process or on the MCP server (``ctx.remote``)."""
+    if name not in AGENT_TOOLS.get(agent, ()):
+        return _timer(name, raw_args if isinstance(raw_args, dict) else {})(
+            ok=False, error="unknown_tool", message=f"'{name}' is not an available tool."
+        )
+    blocked = agent_guards(name, raw_args, ctx)
+    if blocked is not None:
+        return blocked
+    if ctx.remote is not None:
+        return ctx.remote(name, raw_args)
+    return run_tool(agent, name, raw_args, ctx)
