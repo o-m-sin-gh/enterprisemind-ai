@@ -158,7 +158,7 @@ def test_contract_check_rejects_missing_tools(seeded):
 
 def test_agent_through_mcp_matches_local(seeded):
     results = []
-    for target in (None, lambda emp: build_server(emp, seeded, today=TODAY)):
+    for target in (None, lambda emp: build_server(emp, seeded, today=TODAY, write_approval=False)):
         llm = Scripted([APPLY, '{"final": "Submitted."}'])
         svc = AgentService(seeded, llm_factory=lambda llm=llm: llm, today=TODAY, mcp_target=target)
         emp = "EMP-010" if target is None else "EMP-014"  # fresh balance for the second run

@@ -15,15 +15,15 @@ class FakeLLM:
 
 
 def make_client(settings, session_factory, indexing, retriever, reranker, llm):
-    from app.main import create_app
     from app.state import AppState
+    from conftest import trusted_app
 
     state = AppState(
         settings, session_factory.kw["bind"], session_factory,
         IngestionService(session_factory, settings), indexing, retriever,
         reranker=reranker, llm=llm,
     )  # fmt: skip
-    return TestClient(create_app(settings, state=state))
+    return TestClient(trusted_app(settings, state))
 
 
 def test_ask_returns_grounded_answer_with_citations(

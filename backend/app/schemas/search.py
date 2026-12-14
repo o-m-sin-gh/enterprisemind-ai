@@ -8,10 +8,11 @@ from enterprisemind.db.models import AccessLevel
 
 
 class SearchFiltersIn(BaseModel):
-    access_levels: list[AccessLevel] = Field(
-        default_factory=lambda: [AccessLevel.PUBLIC, AccessLevel.INTERNAL],
+    access_levels: list[AccessLevel] | None = Field(
+        None,
         description=(
-            "Until RBAC (Phase 8) the caller states its clearance; least privilege by default."
+            "Optional narrowing. Default: every level your role may read. Levels your role "
+            "may not read are ignored (Phase 8 RBAC; filtering happens in SQL)."
         ),
     )
     departments: list[str] | None = None

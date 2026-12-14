@@ -36,6 +36,7 @@ class AgentChatOut(BaseModel):
     prompt_version: str
     tool_backend: str = "local"
     mcp: dict[str, Any] | None = None
+    pending_approvals: list[dict[str, Any]] = []
 
 
 class AgentRunOut(BaseModel):

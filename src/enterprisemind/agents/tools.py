@@ -88,6 +88,9 @@ class ToolContext:
     others_mentioned: tuple[str, ...] = ()
     # Set when tools run on an MCP server: (name, args) -> ToolOutcome
     remote: Callable[[str, Any], ToolOutcome] | None = None
+    # Phase 8: when set, writes are checked (dry run) and stored for the employee to confirm
+    # instead of being executed (see agents/approvals.py).
+    approvals: Any = None
 
 
 _STOP = {
@@ -275,6 +278,8 @@ def run_tool(toolset: str, name: str, raw_args: Any, ctx: ToolContext) -> ToolOu
             f"{'.'.join(str(p) for p in e['loc']) or 'args'}: {e['msg']}" for e in exc.errors()
         )
         return done(ok=False, error="invalid_args", message=errs[:400], writes=tool.writes)
+    if tool.writes and ctx.approvals is not None:
+        return _propose(tool, parsed, ctx, done)
     try:
         result = tool.fn(ctx, parsed)
     except ServiceError as exc:
@@ -283,6 +288,29 @@ def run_tool(toolset: str, name: str, raw_args: Any, ctx: ToolContext) -> ToolOu
         return done(ok=False, error="internal_error", message="The tool failed unexpectedly.",
                     writes=tool.writes)  # fmt: skip
     return done(ok=True, result=result, writes=tool.writes)
+
+
+def _propose(tool: Tool, parsed: _Args, ctx: ToolContext, done) -> ToolOutcome:
+    """Run the write as a dry run (all business rules, nothing committed), then store it for
+    the employee to confirm. The model is told plainly that nothing has changed yet."""
+    from enterprisemind.agents.approvals import AWAITING
+    from enterprisemind.db.session import dry_run
+
+    try:
+        with dry_run():
+            preview = tool.fn(ctx, parsed)
+    except ServiceError as exc:
+        return done(ok=False, error=exc.code, message=exc.message, writes=True)
+    except Exception:
+        return done(ok=False, error="internal_error", message="The tool failed unexpectedly.",
+                    writes=True)  # fmt: skip
+    appr = ctx.approvals.create(ctx.employee_id, tool.name, parsed.model_dump(mode="json"),
+                                preview)  # fmt: skip
+    return done(ok=True, writes=True, result={
+        "status": AWAITING, "approval_id": appr["approval_id"], "summary": appr["summary"],
+        "expires_at": appr["expires_at"],
+        "note": "Nothing has changed yet. The employee must confirm this request in the app.",
+    })  # fmt: skip
 
 
 def execute(agent: str, name: str, raw_args: Any, ctx: ToolContext) -> ToolOutcome:

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from sqlalchemy import select
+from sqlalchemy import and_, false, or_, select, true
 from sqlalchemy.orm import Session, sessionmaker
 
 from enterprisemind.db.models import (
@@ -30,6 +30,9 @@ class SearchFilters:
     departments: frozenset[str] | None = None
     document_ids: frozenset[str] | None = None  # internal UUIDs or manifest doc_ids
     include_superseded: bool = False
+    # Phase 8: (access levels, departments or None) pairs from the caller's role. When set,
+    # a document must match at least one grant (in addition to the filters above).
+    grants: tuple[tuple[frozenset[str], frozenset[str] | None], ...] | None = None
 
 
 @dataclass
@@ -96,6 +99,19 @@ class BaseRetriever:
             conds.append(Document.lifecycle_status == "active")
         if f.departments:
             conds.append(Document.department.in_(sorted(d.lower() for d in f.departments)))
+        if f.grants is not None:
+            conds.append(
+                or_(
+                    false(),
+                    *(
+                        and_(
+                            Document.access_level.in_(sorted(levels)),
+                            Document.department.in_(sorted(depts)) if depts else true(),
+                        )
+                        for levels, depts in f.grants
+                    ),
+                )
+            )
         if f.document_ids:
             ids = sorted(f.document_ids)
             conds.append(Document.id.in_(ids) | Document.external_id.in_(ids))

@@ -41,7 +41,9 @@ def test_search_filters_and_validation(client, indexing):
         "/api/v1/search/semantic",
         json={"query": "wifi", "filters": {"access_levels": ["restricted"]}},
     )
-    assert len(r.json()["hits"]) == 2
+    # Phase 8: asking for a level the role may not read no longer works (sys_admin has no
+    # grant for restricted documents); tests/test_security.py covers the HR manager grant.
+    assert r.json()["hits"] == []
     assert client.post("/api/v1/search/semantic", json={"query": ""}).status_code == 422
     assert (
         client.post("/api/v1/search/semantic", json={"query": "x", "top_k": 500}).status_code == 422

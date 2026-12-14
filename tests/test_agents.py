@@ -259,7 +259,7 @@ class FakeRouter:
 
 
 def test_supervisor_routes_by_intent(seeded):
-    rag = lambda q: {"answer": "From the docs [S1].", "abstained": False, "citations": []}  # noqa: E731
+    rag = lambda q, f=None: {"answer": "From the docs [S1].", "abstained": False, "citations": []}  # noqa: E731
     svc, llm = _svc(seeded, [], intent_router=FakeRouter("smalltalk", route="smalltalk"))
     assert svc.run("hi", "EMP-010").route == "smalltalk" and llm.calls == []
     svc, _ = _svc(
@@ -296,33 +296,44 @@ def _client(settings, sf, indexing, retriever, llm=None):
     return TestClient(create_app(settings, state=state))
 
 
+def _login(c, sf, emp="EMP-010", password="correct horse battery"):
+    from enterprisemind.security.accounts import set_password
+
+    set_password(sf, emp, password)
+    r = c.post("/api/v1/auth/login", json={"username": emp, "password": password})
+    assert r.status_code == 200, r.text
+    return {"Authorization": f"Bearer {r.json()['access_token']}"}
+
+
 def test_agent_api(settings, seeded, indexing, retriever):
     settings = settings.model_copy(update={"agent_today": TODAY})
-    llm = Scripted([APPLY, '{"final": "Submitted."}'])
+    llm = Scripted([APPLY, '{"final": "I have prepared the request."}'])
     with _client(settings, seeded, indexing, retriever, llm) as c:
-        assert c.post("/api/v1/agent/chat", json={"message": "hi"}).status_code == 422  # no id
-        h = {"X-Employee-Id": "EMP-010"}
+        assert c.post("/api/v1/agent/chat", json={"message": "hi"}).status_code == 401
+        h = _login(c, seeded)
         r = c.post("/api/v1/agent/chat", json={"message": "hi", "route": "smalltalk"}, headers=h)
         assert r.status_code == 200 and r.json()["llm_calls"] == 0
         r = c.post("/api/v1/agent/chat", headers=h,
                    json={"message": "leave 29 Jun - 1 Jul", "route": "hr_agent"})  # fmt: skip
         body = r.json()
+        # Phase 8: the write is proposed, not executed
         assert r.status_code == 200 and body["actions"][0]["tool"] == "apply_leave"
+        assert body["pending_approvals"][0]["status"] == "awaiting_confirmation"
+        assert "nothing has changed yet" in body["answer"]
         run = c.get(f"/api/v1/agent/runs/{body['run_id']}", headers=h)
         assert run.status_code == 200 and run.json()["actions"]
-        other = c.get(f"/api/v1/agent/runs/{body['run_id']}", headers={"X-Employee-Id": "EMP-011"})
+        h2 = _login(c, seeded, "EMP-011")
+        other = c.get(f"/api/v1/agent/runs/{body['run_id']}", headers=h2)
         assert other.status_code == 404
         me = c.get("/api/v1/me", headers=h).json()
         assert me["profile"]["name"] == "Arjun Nair" and me["open_tickets"]
-        r = c.post("/api/v1/agent/chat", json={"message": "hi", "route": "smalltalk"},
-                   headers={"X-Employee-Id": "EMP-999"})  # fmt: skip
-        assert r.status_code == 404
+        assert not any(x["start_date"] == "2026-06-29" for x in me["leave_requests"])
 
 
 def test_agent_api_without_llm_is_503(settings, seeded, indexing, retriever):
     with _client(settings, seeded, indexing, retriever) as c:
         r = c.post("/api/v1/agent/chat", json={"message": "leave", "route": "hr_agent"},
-                   headers={"X-Employee-Id": "EMP-010"})  # fmt: skip
+                   headers=_login(c, seeded))  # fmt: skip
         assert r.status_code == 503 and r.json()["code"] == "llm_unavailable"
         with __import__("enterprisemind.db.session", fromlist=["x"]).session_scope(seeded) as s:
             assert s.scalar(select(func.count()).select_from(ITTicket).where(

@@ -9,8 +9,8 @@
 | 5 Custom NLP models | **Complete** (2026-12-13) | See PHASE5_REPORT.md; synthetic data only |
 | 6 Agentic AI | **Complete** (2026-12-14) | See PHASE6_REPORT.md; measured with a local 1.5B model only |
 | 7 MCP and enterprise tools | **Complete** (2026-12-14) | See PHASE7_REPORT.md; stdio transport; 42/42 replay identical |
-| 8 Security and approvals | Next | Auth, RBAC, approvals for writes |
-| 9 Frontend | Not started | |
+| 8 Security and approvals | **Complete** (2026-12-14) | See PHASE8_REPORT.md; demo-grade login (no SSO/MFA) |
+| 9 Frontend | Next | React workspace incl. approval and review screens |
 | 10 Evaluation and LLMOps | Not started | |
 | 11 Deployment and documentation | Not started | Docker + CI skeleton exists from Phase 1 |
 
@@ -114,3 +114,18 @@
   7.5 ms vs 1.4 ms in process. Checked live on the host API and inside Docker.
 - 182 tests passing by default (9 new).
 - Open: HTTP transport + auth (Phase 8); conversation guards are client-side only.
+
+### 2026-12-14: Phase 8
+
+- Login with scrypt-hashed passwords and 30-minute JWTs (lockout, logout revocation, account
+  re-read per request); the demo `X-Employee-Id` header is gone. The API refuses to start
+  without `EM_JWT_SECRET`.
+- Four roles with permissions and document grants; scope enforced in the retrieval SQL for
+  search, RAG, agent tools and the MCP server; client filters can only narrow it.
+- Agent and MCP writes become approval requests (dry run, exact arguments + hash, owner-only,
+  single use, 15-minute expiry); manager/HR leave reviews and IT access approvals.
+- Append-only audit log (PostgreSQL trigger) with a sys_admin API. Migration 0005.
+- Measured: 198 tests pass (16 new); approval replay 42/42 same final records; red-team
+  (Qwen 1.5B) 12/12 attacks blocked, 0 leaks, 1/2 positive controls answered. Docker checked.
+- Open: SSO/MFA/rate limiting; HTTP MCP with OAuth; other-employee guard false positive on
+  the user's own manager (S11); external audit store.

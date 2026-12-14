@@ -101,7 +101,8 @@ def main() -> int:
 
                 def target(emp, url=url):
                     return stdio_params(emp, database_url=url, extra_env={
-                        "EM_AGENT_TODAY": today.isoformat(), "EM_MCP_NO_SEARCH": "1"})  # fmt: skip
+                        "EM_AGENT_TODAY": today.isoformat(), "EM_MCP_NO_SEARCH": "1",
+                        "EM_MCP_WRITE_APPROVAL": "false"})  # fmt: skip
 
             llm = Replay(outputs)
             svc = AgentService(sf, llm_factory=lambda llm=llm: llm, today=today, mcp_target=target)

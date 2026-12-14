@@ -382,3 +382,63 @@ Format: context → decision → consequences. Newest last.
   message. MCP is the integration surface for other hosts and the path to a separately
   deployed, separately permissioned tool service.
 
+## D-042 Own login with scrypt + short-lived JWT, account re-read per request (Phase 8)
+
+- **Decision:** `POST /api/v1/auth/login` (work email or employee id + password) returns an
+  HS256 JWT (30 min; `sub`, `role`, `ver`, `iss`, `aud`, `jti`). Passwords are scrypt hashes
+  (standard library). Every request re-reads the account: inactive accounts, a bumped
+  `token_version` (logout, password change) or a changed role apply immediately. Five failed
+  logins lock the account for 15 minutes; every failure returns the same message.
+- **Why:** No external identity provider is available for a laptop demo. Re-reading the
+  account trades one indexed lookup per request for real revocation without a token
+  blacklist. The API refuses to start without a 32+ character `EM_JWT_SECRET`.
+- **Not done:** SSO/OIDC, refresh tokens, MFA, per-IP rate limiting.
+
+## D-043 RBAC as code: four roles, permissions, document grants (Phase 8)
+
+- **Decision:** Roles employee, hr_manager, it_admin, sys_admin (PLANNING §1.2), each with a
+  permission set and document grants (access level x department). Being a manager is a
+  relationship checked by the leave service, not a role. Roles are changed only on the server
+  (`scripts/manage_accounts.py`), never through the API.
+- **Why:** Small, reviewable, testable (one table in `security/rbac.py`). A policy engine
+  (OPA, Casbin) would be the next step for many roles.
+- **Choice made for the demo data:** sys_admin manages documents and reads the audit log but
+  has no grant for restricted HR documents (least privilege: running the system does not
+  require reading salaries).
+
+## D-044 Document scope enforced in SQL, requests can only narrow it (Phase 8)
+
+- **Decision:** The role's grants become an OR of (level, department) conditions in the same
+  SQL query as vector, BM25/FTS and hybrid retrieval, so restricted chunks never reach ranking,
+  the reranker, the LLM or the reply. Request filters are intersected with the grants (asking
+  for `restricted` without a grant matches nothing). Documents a role cannot read answer 404,
+  like missing ones.
+- **Why:** Filtering after retrieval leaks through scores, counts and context windows, and
+  "ask for less" is the only safe direction for client-supplied filters. Before Phase 8 a
+  client could ask for restricted documents and get them; a test now covers that.
+
+## D-045 Writes become approval requests: dry run, exact arguments, hash, single use (Phase 8)
+
+- **Decision:** With `EM_AGENT_WRITE_APPROVAL=true` (default), a write tool call from an
+  agent or any MCP host is validated, run once inside `dry_run()` (all business rules, then
+  rollback), and stored with its exact arguments and SHA-256. Only the same employee can
+  confirm it, within 15 minutes; `pending -> executing` is one conditional UPDATE so it runs
+  once; the rules run again at execution, so a change in between makes it `failed`, not
+  wrong. The reply lists the pending change and says nothing has changed yet.
+- **Why not a LangGraph interrupt?** An interrupt needs a persistent checkpointer and resumes
+  the LLM conversation; this design needs neither, executes without the LLM (so the model
+  cannot alter the action after approval), and works the same for external MCP hosts, which
+  have no graph to resume. Cost: the model's reply is written before the outcome is known.
+- **Evaluation impact:** The Phase 6 agent evaluation keeps measuring the agent without the
+  approval step (comparability). A replay shows the approval path writes the same records.
+
+## D-046 Append-only audit log in the same database (Phase 8)
+
+- **Decision:** `audit_events` records logins, token failures, access denials, approvals,
+  leave/access decisions, document changes and agent runs, each in its own transaction (so
+  denied and failed actions are recorded too). No update/delete code path; on PostgreSQL a
+  trigger rejects UPDATE, DELETE and TRUNCATE. Read with `GET /api/v1/audit` (sys_admin).
+- **Why:** Enough to answer "who did what, when, and was it allowed" for a demo. A database
+  owner can still drop the trigger, so a production system would ship events to a separate
+  write-once store (or hash-chain them).
+

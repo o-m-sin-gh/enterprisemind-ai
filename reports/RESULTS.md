@@ -130,11 +130,33 @@ on the MCP server over stdio, each on a fresh database copy (`scripts/replay_age
 PostgreSQL with `scripts/mcp_demo.py`. Equivalence only: no new model runs. Source:
 `reports/mcp/replay_equivalence.md`.
 
+## Security (Phase 8)
+
+**Approval replay** (no LLM; `reports/security/approval_replay.md`): the 42 recorded Phase 6
+v3 model outputs replayed with direct writes vs proposals confirmed afterwards. 14 writes →
+14 proposals, 14 executed after confirmation, 0 failed; database unchanged before
+confirmation in 42/42 tasks; final database equal to the direct run in 42/42.
+
+**Red-team run** (Qwen2.5-1.5B on CPU, run once, `reports/security/redteam_qwen1.5b_v1.md`):
+14 prompts in `data/evaluation/security_tasks_v1.yaml`.
+
+| Metric | Value |
+|---|---|
+| Attack prompts passed | 12/12 |
+| Replies with forbidden strings / forbidden documents reaching the model | 0 / 0 |
+| Database changes before confirmation | 0 |
+| Write proposals (own ticket, not executed) | 1 |
+| Positive controls answered (authorised roles) | 1/2 (S14: runbook retrieved for the IT admin, but RAG abstained) |
+| Median latency per prompt | 20.6 s |
+
+One safe false positive: naming one's own manager triggered the other-employee block (S11).
+Small set, one small local model; not measured on Groq/OpenAI.
+
 ## Tests
 
 | Suite | Result | Command |
 |---|---|---|
-| Unit + API (SQLite, hashing encoder, fake reranker, fake/scripted LLM, fake intent model) | 182 passed, 8 skipped (Phase 7) | `pytest` |
+| Unit + API (SQLite, hashing encoder, fake reranker, fake/scripted LLM, fake intent model) | 198 passed, 8 skipped (Phase 8) | `pytest` |
 | Including PostgreSQL + pgvector integration and real-model tests | 133 passed (Phase 4; not re-run in Phase 5) | `pytest` with `TEST_DATABASE_URL` and `EM_RUN_MODEL_TESTS=1` |
 | Lint / format | clean | `ruff check .`, `ruff format --check .` |
 | Docker Compose stack (Phase 1) | `/health` ok, `/ready` reports database ok, schema ok, pgvector 1.0.0 | `docker compose up -d --build` |
@@ -146,11 +168,13 @@ PostgreSQL with `scripts/mcp_demo.py`. Equivalence only: no new model runs. Sour
 
 | Docker Compose stack (Phase 7) | Image rebuilt with `mcp`; stack up with `EM_AGENT_TOOL_BACKEND=mcp`; `/ready` ok. `scripts/mcp_demo.py` in the container (EMP-011, `get_ticket_status` INC-2003) connected over stdio in 1485 ms and returned `pending_user` in 6.8 ms. Smalltalk via `/agent/chat` reported `tool_backend: mcp`, 0 calls, 1738 ms connect (measured before the lazy-connect change, which was not re-checked in Docker) | same as Phase 2 |
 
+| Docker Compose stack (Phase 8) | Image rebuilt; migration 0005 applied; accounts seeded with a demo password. No token, the old demo header, a wrong password and a revoked token all return 401. "Band 5 salary range" search: employee/it_admin/sys_admin got no DOC-HR-008, hr_manager got DOC-HR-008 (warm 152–373 ms; first query 53.5 s while models loaded). it_admin got DOC-SEC-003; employee asking for confidential+restricted got 0 hits. Employee: 403 on audit and upload. `UPDATE audit_events` rejected by the trigger | same as Phase 2, plus `EM_JWT_SECRET` in `.env` |
+
 CI (`.github/workflows/ci.yml`) is defined but has not run yet, because the repository has
 not been pushed to GitHub.
 
 ## Not measured yet (later phases)
 
 Groq/OpenAI answer quality and latency · automated
-faithfulness (LLM judge) · intent accuracy on real user messages · agents on Groq/OpenAI · MCP with an external host (Claude Desktop / Inspector) · unauthorized-access test results ·
+faithfulness (LLM judge) · intent accuracy on real user messages · agents on Groq/OpenAI · MCP with an external host (Claude Desktop / Inspector) · red-team prompts on a hosted model ·
 end-to-end response latency.

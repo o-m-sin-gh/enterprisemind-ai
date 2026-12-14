@@ -1,7 +1,8 @@
-"""Document management endpoints (Phase 1).
+"""Document management endpoints (Phase 1; RBAC since Phase 8).
 
-Note: authentication/RBAC arrive in Phase 8. Until then the API is intended for local
-development only (Docker Compose binds it to 127.0.0.1).
+Reading (list, detail, status) returns only documents the caller's role may read; others
+answer 404 exactly like missing ones. Upload, delete and reindex need ``documents:manage``
+(system administrators).
 """
 
 from __future__ import annotations
@@ -9,13 +10,23 @@ from __future__ import annotations
 from datetime import date
 from typing import Literal
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    Form,
+    HTTPException,
+    Query,
+    Request,
+    UploadFile,
+    status,
+)
 from fastapi.responses import JSONResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
-from app.deps import get_session, get_state
+from app.deps import client_ip, get_session, get_state, require
 from app.schemas.documents import (
     DocumentDetailOut,
     DocumentListOut,
@@ -31,8 +42,24 @@ from enterprisemind.db.models import AccessLevel, Document, IngestionJob, Ingest
 from enterprisemind.ingestion.errors import ValidationError
 from enterprisemind.ingestion.pipeline import DocumentMetadataIn
 from enterprisemind.retrieval.indexing import IndexError_
+from enterprisemind.security.accounts import Principal
+from enterprisemind.security.rbac import DOCUMENT_GRANTS, can_read_document
 
 router = APIRouter(prefix="/api/v1/documents", tags=["documents"])
+Reader = Depends(require("documents:read"))
+Manager = Depends(require("documents:manage"))
+
+
+def _readable(role: str):
+    """SQL condition: the document matches one of the role's grants."""
+    from sqlalchemy import and_, false, or_, true
+
+    return or_(false(), *(
+        and_(Document.access_level.in_(sorted(levels)),
+             Document.department.in_(sorted(depts)) if depts else true())
+        for levels, depts in DOCUMENT_GRANTS.get(role, ())
+    ))  # fmt: skip
+
 
 _VALIDATION_STATUS = {
     "file_too_large": status.HTTP_413_CONTENT_TOO_LARGE,
@@ -69,6 +96,7 @@ async def _read_limited(upload: UploadFile, max_bytes: int) -> bytes:
     },
 )
 async def upload_document(
+    request: Request,
     file: UploadFile = File(...),
     title: str | None = Form(None, max_length=300),
     department: str = Form("general", min_length=1, max_length=64),
@@ -77,6 +105,7 @@ async def upload_document(
     created_on: date | None = Form(None),
     updated_on: date | None = Form(None),
     lifecycle_status: Literal["active", "superseded"] = Form("active"),
+    principal: Principal = Manager,
     state: AppState = Depends(get_state),
 ):
     data = await _read_limited(file, state.settings.max_upload_bytes)
@@ -108,6 +137,11 @@ async def upload_document(
         token_count=result.token_count,
         timings_ms=result.timings_ms,
     )
+    state.audit.record("document.upload", "success" if result.status == "completed" else "failure",
+                       principal, resource_type="document", resource_id=result.document_id,
+                       client_ip=client_ip(request),
+                       details={"access_level": access_level.value, "department": department,
+                                "duplicate": result.duplicate})  # fmt: skip
     if result.duplicate:
         return JSONResponse(body.model_dump(), status_code=status.HTTP_200_OK)
     if result.status == "completed" and state.settings.auto_index_on_upload:
@@ -131,9 +165,10 @@ def list_documents(
     q: str | None = Query(None, max_length=200, description="Case-insensitive title filter"),
     limit: int = Query(50, ge=1, le=200),
     offset: int = Query(0, ge=0),
+    principal: Principal = Reader,
     session: Session = Depends(get_session),
 ) -> DocumentListOut:
-    stmt = select(Document)
+    stmt = select(Document).where(_readable(principal.role))
     if department:
         stmt = stmt.where(Document.department == department.lower())
     if access_level:
@@ -151,9 +186,9 @@ def list_documents(
     )
 
 
-def _get_or_404(session: Session, document_id: str) -> Document:
+def _get_or_404(session: Session, document_id: str, principal: Principal) -> Document:
     doc = session.get(Document, document_id)
-    if doc is None:
+    if doc is None or not can_read_document(principal.role, doc.access_level, doc.department):
         raise HTTPException(
             status.HTTP_404_NOT_FOUND,
             detail={"code": "not_found", "message": "Document not found."},
@@ -165,9 +200,10 @@ def _get_or_404(session: Session, document_id: str) -> Document:
 def get_document(
     document_id: str,
     include_sections: bool = False,
+    principal: Principal = Reader,
     session: Session = Depends(get_session),
 ) -> DocumentDetailOut:
-    doc = _get_or_404(session, document_id)
+    doc = _get_or_404(session, document_id, principal)
     out = DocumentDetailOut.model_validate(doc, from_attributes=True)
     out.sections = (
         [SectionOut.model_validate(s) for s in doc.sections] if include_sections else None
@@ -176,8 +212,10 @@ def get_document(
 
 
 @router.get("/{document_id}/status", response_model=StatusOut)
-def get_status(document_id: str, session: Session = Depends(get_session)) -> StatusOut:
-    doc = _get_or_404(session, document_id)
+def get_status(
+    document_id: str, principal: Principal = Reader, session: Session = Depends(get_session)
+) -> StatusOut:
+    doc = _get_or_404(session, document_id, principal)
     job = session.scalars(
         select(IngestionJob)
         .where(IngestionJob.document_id == doc.id)
@@ -193,24 +231,32 @@ def get_status(document_id: str, session: Session = Depends(get_session)) -> Sta
 
 
 @router.delete("/{document_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_document(document_id: str, state: AppState = Depends(get_state)) -> None:
+def delete_document(
+    document_id: str,
+    request: Request,
+    principal: Principal = Manager,
+    state: AppState = Depends(get_state),
+) -> None:
     if not state.ingestion.delete_document(document_id):
         raise HTTPException(
             status.HTTP_404_NOT_FOUND,
             detail={"code": "not_found", "message": "Document not found."},
         )
+    state.audit.record("document.delete", "success", principal, resource_type="document",
+                       resource_id=document_id, client_ip=client_ip(request))  # fmt: skip
 
 
 @router.post("/{document_id}/reindex", response_model=ReindexOut)
 async def reindex_document(
     document_id: str,
     index: str | None = Query(None, description="Index name; defaults to the active index"),
+    principal: Principal = Manager,
     state: AppState = Depends(get_state),
     session: Session = Depends(get_session),
 ) -> ReindexOut:
     """Re-chunk and re-embed one document (e.g. after a parser fix). Idempotent: the
     document's old chunks in that index are replaced in the same transaction."""
-    _get_or_404(session, document_id)
+    _get_or_404(session, document_id, principal)
     idx = index or getattr(state.indexing.active_index(session), "name", None)
     if idx is None:
         raise HTTPException(

@@ -21,6 +21,7 @@ from enterprisemind.db.enterprise_models import (
     LeaveBalance,
     LeaveRequest,
 )
+from enterprisemind.db.security_models import UserAccount
 from enterprisemind.db.session import session_scope
 from enterprisemind.enterprise.workdays import is_working_day, working_days
 
@@ -74,6 +75,10 @@ TITLES = {
 }
 HEADS = {"engineering": "EMP-002", "hr": "EMP-003", "it": "EMP-004", "finance": "EMP-005",
          "sales": "EMP-006", "operations": "EMP-001"}  # fmt: skip
+
+# Phase 8 roles (PLANNING §1.2). The system administrator is the first generated IT
+# "Systems Administrator", so the assignment is deterministic for a given seed.
+ROLE_ASSIGNMENTS = {"EMP-003": "hr_manager", "EMP-004": "it_admin"}
 
 KEY_TICKETS = [
     # employee, category, priority, summary, status, days ago
@@ -187,6 +192,14 @@ def seed(session_factory: sessionmaker[Session], today: date | None = None,
             s.add(ITTicket(id=f"INC-{2001 + i}", employee_id=emp, category=cat, priority=pri,
                            summary=summary, status=status, requires_approval=cat == "access",
                            created_by="seed", created_at=ts, updated_at=ts))  # fmt: skip
+        # Phase 8: one login account per employee (no password until one is set), with roles.
+        roles = dict(ROLE_ASSIGNMENTS)
+        admins = [e.id for e, _, _ in plan if e.title == "Systems Administrator"]
+        sysadmin = admins[0] if admins else None
+        if sysadmin:
+            roles[sysadmin] = "sys_admin"
+        for e, _, _ in plan:
+            s.add(UserAccount(employee_id=e.id, role=roles.get(e.id, "employee")))
         s.flush()
         problems = validate(s)
         if problems:
@@ -195,6 +208,8 @@ def seed(session_factory: sessionmaker[Session], today: date | None = None,
             "employees": len(plan),
             "leave_requests": req_no - 1001,
             "tickets": len(KEY_TICKETS),
+            "accounts": len(plan),
+            "roles": {k: v for k, v in sorted(roles.items())},
             "today": today.isoformat(),
         }
 
@@ -209,6 +224,9 @@ def validate(s: Session) -> list[str]:
             problems.append(f"{e.id} has no manager")
         if e.manager_id and e.manager_id not in ids:
             problems.append(f"{e.id} manager missing")
+    accounts = {a.employee_id for a in s.scalars(select(UserAccount)).all()}
+    if accounts and accounts != ids:
+        problems.append("employees and login accounts differ")
     for b in s.scalars(select(LeaveBalance)).all():
         if b.used + b.pending > b.entitled:
             problems.append(f"{b.employee_id} {b.year} {b.leave_type} over entitlement")

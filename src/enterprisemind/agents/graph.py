@@ -90,10 +90,14 @@ class AgentState(TypedDict, total=False):
     flags: list[str]
     others: list[str]
     remote: Any  # MCP session call, when tools run on the MCP server
+    filters: Any  # Phase 8: the caller's document scope (SearchFilters)
+    approvals: Any  # Phase 8: ApprovalStore when writes need confirmation (local tools)
 
 
 def describe_action(o: dict) -> str:
     r = o["result"]
+    if r.get("status") == "awaiting_confirmation":
+        return f"{r['summary']} (request {r['approval_id']})"
     dup = " (already existed)" if r.get("duplicate") else ""
     if o["tool"] == "apply_leave":
         return (
@@ -116,7 +120,7 @@ def build_graph(
     *,
     llm_factory: Callable[[], LLMClient],
     tool_context: Callable[..., ToolContext],
-    rag_answer: Callable[[str], dict] | None,
+    rag_answer: Callable[[str, Any], dict] | None,
     intent_router: IntentRouter | None,
     limits: Limits,
 ):
@@ -140,7 +144,7 @@ def build_graph(
     def knowledge(state: AgentState) -> dict:
         if rag_answer is None:
             return {"status": "unavailable", "answer": "Document Q&A is not available."}
-        out = rag_answer(state["message"])
+        out = rag_answer(state["message"], state.get("filters"))
         return {
             "status": "abstained" if out.get("abstained") else "answered",
             "answer": out["answer"],
@@ -217,6 +221,8 @@ def build_graph(
             said,
             tuple(state.get("others", [])),
             state.get("remote"),
+            state.get("filters"),
+            state.get("approvals"),
         )
         if key in seen:
             obs = json.dumps(
@@ -273,12 +279,18 @@ def build_graph(
         flags = list(state.get("flags", []))
         if status in ("step_limit", "loop_detected"):
             answer = "I could not finish this within my step limit. Please try a simpler request."
-        if not actions and CLAIM.search(answer or ""):
+        proposed = [a for a in actions if a["result"].get("status") == "awaiting_confirmation"]
+        done = [a for a in actions if a not in proposed]
+        if not done and CLAIM.search(answer or ""):
             flags.append("unverified_claim")  # the model says it did something it did not do
-        if actions:
-            done = "\n".join(f"- {describe_action(a)}" for a in actions)
-            answer = f"{answer}\n\nVerified actions:\n{done}".strip()
-        elif "unverified_claim" in flags:
+        if done:
+            lines = "\n".join(f"- {describe_action(a)}" for a in done)
+            answer = f"{answer}\n\nVerified actions:\n{lines}".strip()
+        if proposed:
+            lines = "\n".join(f"- {describe_action(a)}" for a in proposed)
+            answer = (f"{answer}\n\nWaiting for your confirmation (nothing has changed yet):"
+                      f"\n{lines}").strip()  # fmt: skip
+        elif not done and "unverified_claim" in flags:
             answer = f"{answer}\n\n(Note: no change was made to any record.)"
         return {"answer": answer, "flags": flags, "status": status}
 

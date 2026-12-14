@@ -286,3 +286,52 @@ class HRService:
                     bal.used = max(0.0, bal.used - r.working_days)
             r.status = "cancelled"
             return self._request_dict(r)
+
+    # ------------------------------------------------------------- reviewers (Phase 8)
+    def team_requests(self, reviewer_id: str, review_all: bool = False,
+                      status: str | None = "pending") -> dict:  # fmt: skip
+        """Leave requests the reviewer may decide: their direct reports' (managers) or
+        everyone's except their own (HR managers)."""
+        with session_scope(self.sf) as s:
+            q = select(LeaveRequest, Employee).join(
+                Employee, Employee.id == LeaveRequest.employee_id
+            )
+            q = q.where(LeaveRequest.employee_id != reviewer_id)
+            if not review_all:
+                q = q.where(Employee.manager_id == reviewer_id)
+            if status:
+                q = q.where(LeaveRequest.status == status)
+            rows = s.execute(q.order_by(LeaveRequest.start_date).limit(100)).all()
+            return {"requests": [{**self._request_dict(r), "employee_id": e.id,
+                                  "employee_name": e.name} for r, e in rows]}  # fmt: skip
+
+    def decide_leave(self, reviewer_id: str, request_id: str, approve: bool,
+                     review_all: bool = False) -> dict:  # fmt: skip
+        """Approve or reject a pending request (Leave Policy §6.3: the manager approves).
+        Nobody decides their own request; a manager only their direct reports'."""
+        with session_scope(self.sf) as s:
+            r = s.get(LeaveRequest, request_id)
+            owner = s.get(Employee, r.employee_id) if r is not None else None
+            allowed = (
+                r is not None
+                and r.employee_id != reviewer_id
+                and (review_all or owner.manager_id == reviewer_id)
+            )
+            if not allowed:  # same answer: don't reveal other teams' requests
+                raise ServiceError("not_found", f"No leave request {request_id} to review.")
+            if r.status != "pending":
+                raise ServiceError("not_pending", f"{request_id} is already {r.status}.")
+            bal = s.scalars(
+                select(LeaveBalance).where(
+                    LeaveBalance.employee_id == r.employee_id,
+                    LeaveBalance.year == r.start_date.year,
+                    LeaveBalance.leave_type == r.leave_type,
+                )
+            ).first()
+            if bal is not None:
+                bal.pending = max(0.0, bal.pending - r.working_days)
+                if approve:
+                    bal.used += r.working_days
+            r.status = "approved" if approve else "rejected"
+            r.approver_id = reviewer_id
+            return {**self._request_dict(r), "employee_id": r.employee_id}

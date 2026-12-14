@@ -36,9 +36,10 @@ def build_retriever(
     return semantic
 
 
-def snippets(retriever, query: str, top_k: int = 3) -> list[dict]:
-    """Short passages for the agents' search_policies tool (employee access levels only)."""
-    hits = retriever.search(query, top_k=top_k).hits
+def snippets(retriever, query: str, top_k: int = 3, filters=None) -> list[dict]:
+    """Short passages for the agents' search_policies tool. ``filters`` is the caller's
+    document scope (Phase 8); None means the default public + internal documents."""
+    hits = retriever.search(query, top_k=top_k, filters=filters).hits
     return [
         {
             "source": f"{h.external_id or h.title}: {h.heading_path or ''}".strip(": "),

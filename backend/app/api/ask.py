@@ -8,15 +8,17 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from starlette.concurrency import run_in_threadpool
 
 from app.api.search import _filters
-from app.deps import get_state
+from app.deps import get_state, require
 from app.schemas.ask import AskIn, AskOut, CitationOut, IntentIn, IntentOut
 from app.state import AppState
 from enterprisemind.intent.router import DECLINE_REPLY, ESCALATION_NOTE, SMALLTALK_REPLY
 from enterprisemind.llm.base import LLMError, LLMNotConfigured
 from enterprisemind.rag.prompts import PROMPT_VERSION
 from enterprisemind.retrieval.indexing import IndexError_
+from enterprisemind.security.accounts import Principal
 
 router = APIRouter(prefix="/api/v1", tags=["rag"])
+Assistant = Depends(require("assistant:use"))
 
 
 ACTION_NOTE = (
@@ -26,7 +28,9 @@ ACTION_NOTE = (
 
 
 @router.post("/intent", response_model=IntentOut)
-async def classify_intent(body: IntentIn, state: AppState = Depends(get_state)) -> IntentOut:
+async def classify_intent(
+    body: IntentIn, principal: Principal = Assistant, state: AppState = Depends(get_state)
+) -> IntentOut:
     router_ = await run_in_threadpool(state.get_intent)
     if router_ is None:
         raise HTTPException(
@@ -55,7 +59,10 @@ def _short_reply(body: AskIn, answer: str, abstained: bool, reason, intent) -> A
 
 
 @router.post("/ask", response_model=AskOut)
-async def ask(body: AskIn, state: AppState = Depends(get_state)) -> AskOut:
+async def ask(
+    body: AskIn, principal: Principal = Assistant, state: AppState = Depends(get_state)
+) -> AskOut:
+    """Answers only from documents the caller's role may read (filtered in SQL)."""
     intent, notice = None, None
     router_ = await run_in_threadpool(state.get_intent) if state.settings.intent_routing else None
     if router_ is not None:
@@ -71,7 +78,9 @@ async def ask(body: AskIn, state: AppState = Depends(get_state)) -> AskOut:
             notice = ACTION_NOTE.format(who="HR" if intent.route == "hr_agent" else "IT")
     try:
         rag = state.rag()
-        a = await run_in_threadpool(rag.ask, body.question, _filters(body), body.top_k, body.index)
+        a = await run_in_threadpool(
+            rag.ask, body.question, _filters(body, principal), body.top_k, body.index
+        )
     except LLMNotConfigured as exc:
         raise HTTPException(
             status.HTTP_503_SERVICE_UNAVAILABLE,

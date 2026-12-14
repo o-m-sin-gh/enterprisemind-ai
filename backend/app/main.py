@@ -15,7 +15,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.api import agents, ask, documents, health, search
+from app.api import agents, approvals, ask, audit, auth, documents, health, search
 from app.state import AppState
 from enterprisemind import __version__
 from enterprisemind.config import Settings, get_settings
@@ -31,6 +31,7 @@ def create_app(settings: Settings | None = None, state: AppState | None = None) 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.container = state or AppState.build(settings)
+        app.state.container.check_security_config()  # no JWT secret: refuse to start
         yield
         app.state.container.engine.dispose()
 
@@ -39,7 +40,7 @@ def create_app(settings: Settings | None = None, state: AppState | None = None) 
         version=__version__,
         description=(
             "Intelligent Enterprise Knowledge and Agentic Automation Platform "
-            "(Phase 2: ingestion + semantic search)."
+            "(authenticated with bearer tokens: POST /api/v1/auth/login)."
         ),
         lifespan=lifespan,
     )
@@ -104,6 +105,9 @@ def create_app(settings: Settings | None = None, state: AppState | None = None) 
     app.include_router(search.router)
     app.include_router(ask.router)
     app.include_router(agents.router)
+    app.include_router(auth.router)
+    app.include_router(approvals.router)
+    app.include_router(audit.router)
     return app
 
 

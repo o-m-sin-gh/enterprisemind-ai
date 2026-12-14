@@ -8,7 +8,7 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 > All documents and records are **synthetic**. They describe a fictional company
 > ("Orbitra Solutions") and contain no real or confidential company data.
 
-## Current status: Phase 7 complete (ingestion, hybrid search, grounded RAG, intent routing, HR/IT agents, MCP tools)
+## Current status: Phase 8 complete (ingestion, hybrid search, grounded RAG, intent routing, HR/IT agents, MCP tools, auth, RBAC, approvals, audit)
 
 | Component | Status |
 |---|---|
@@ -23,11 +23,12 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 | Intent classifier (TF-IDF, MiniLM + LR, fine-tuned DistilBERT) with confidence routing, `/api/v1/intent` | Implemented and evaluated on synthetic data (Phase 5) |
 | LangGraph supervisor + HR and IT agents (allow-listed, validated tools; loop guards; run log), synthetic HR/IT records | Implemented and evaluated with a local 1.5B model (Phase 6) |
 | MCP server (10 typed HR/IT tools, resources, prompts; stdio) + MCP client backend for the agents | Implemented and tested; replay of all 42 agent tasks identical to in-process tools (Phase 7) |
-| Auth/RBAC, approvals, frontend | Planned (Phases 8–9) |
+| Login (JWT), RBAC with role-scoped retrieval, human approval of agent writes, manager/IT reviews, append-only audit log | Implemented and tested; red-team prompts run with a local 1.5B model (Phase 8) |
+| Frontend | Planned (Phase 9) |
 
 Measured results live in [reports/RESULTS.md](reports/RESULTS.md). The full plan is in
 [docs/PLANNING.md](docs/PLANNING.md), with the Phase 1 report in
-[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md), [docs/PHASE6_REPORT.md](docs/PHASE6_REPORT.md) and [docs/PHASE7_REPORT.md](docs/PHASE7_REPORT.md).
+[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md), [docs/PHASE6_REPORT.md](docs/PHASE6_REPORT.md), [docs/PHASE7_REPORT.md](docs/PHASE7_REPORT.md) and [docs/PHASE8_REPORT.md](docs/PHASE8_REPORT.md).
 
 Headline (dev split, 40 scored questions): hybrid + rerank reaches nDCG@5 0.855 vs 0.805 for
 semantic search alone, at about 310 ms p95 on CPU; 0 restricted-document leaks.
@@ -46,6 +47,9 @@ semantic search alone, at about 310 ms p95 on CPU; 0 restricted-document leaks.
 git clone <your-repo-url> enterprisemind-ai
 cd enterprisemind-ai
 Copy-Item .env.example .env          # edit POSTGRES_PASSWORD if you like
+# Required since Phase 8: a random JWT secret (and a demo password for the synthetic accounts)
+python -c "import secrets; print('EM_JWT_SECRET=' + secrets.token_urlsafe(48))" | Add-Content .env
+Add-Content .env "EM_DEMO_PASSWORD=<choose 10+ characters>"
 docker compose up -d --build         # starts PostgreSQL+pgvector and the API (runs migrations)
 docker compose ps                    # both services should show "healthy"
 
@@ -53,6 +57,7 @@ docker compose ps                    # both services should show "healthy"
 docker compose exec api python scripts/build_corpus.py
 docker compose exec api python scripts/ingest_corpus.py
 docker compose exec api python scripts/build_index.py --name structure-200-40 --strategy structure --size 200 --overlap 40 --activate
+docker compose exec api python scripts/seed_synthetic.py   # employees, leave, tickets, login accounts
 docker compose cp api:/app/reports/ingestion/ingestion_report.json reports/ingestion/
 
 Invoke-RestMethod http://127.0.0.1:8000/ready
@@ -73,6 +78,7 @@ pip install -r requirements-dev.txt
 pip install --no-deps -e .
 
 Copy-Item .env.example .env
+# Set EM_JWT_SECRET (required) and EM_DEMO_PASSWORD in .env, see Option A for a one-liner
 # For /api/v1/ask: get a free Groq key (https://console.groq.com/keys) and set EM_LLM_API_KEY in .env
 docker compose up -d db              # PostgreSQL + pgvector on 127.0.0.1:5432
 alembic upgrade head                 # create the schema
@@ -93,32 +99,55 @@ uvicorn app.main:app --app-dir backend --reload
 
 ### Try the API
 
+Every `/api/v1` route needs a bearer token (Phase 8). Log in as one of the synthetic users
+with the `EM_DEMO_PASSWORD` you set before seeding:
+
+| User | Login | Role |
+|---|---|---|
+| Arjun Nair | `EMP-010` or arjun.nair@orbitra.example | employee (manager: Vikram Mehta, `EMP-002`) |
+| Priya Sharma | `EMP-003` | hr_manager (reads restricted HR documents, reviews all leave) |
+| Rahul Verma | `EMP-004` | it_admin (reads confidential IT/security documents, approves access tickets) |
+| `EMP-120` | `EMP-120` | sys_admin (uploads/deletes documents, reads the audit log) |
+
+```powershell
+function Login($user) {
+  $pw = Read-Host "Password for $user"
+  $b = @{ username = $user; password = $pw } | ConvertTo-Json
+  $t = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/auth/login -ContentType "application/json" -Body $b
+  @{ Authorization = "Bearer $($t.access_token)" }
+}
+$h = Login "EMP-010"          # employee
+$admin = Login "EMP-120"      # sys_admin, for uploads
+Invoke-RestMethod http://127.0.0.1:8000/api/v1/auth/me -Headers $h
+```
+
 ```powershell
 # Upload a document (PowerShell 7+: Invoke-RestMethod -Form; curl.exe works in any version)
-curl.exe -F "file=@data/documents/corpus/vpn_troubleshooting.md;filename=vpn.md" `
+curl.exe -H "Authorization: $($admin.Authorization)" `
+         -F "file=@data/documents/corpus/vpn_troubleshooting.md;filename=vpn.md" `
          -F "department=it" -F "access_level=internal" `
          http://127.0.0.1:8000/api/v1/documents/upload
 
-Invoke-RestMethod "http://127.0.0.1:8000/api/v1/documents?department=hr"
-Invoke-RestMethod "http://127.0.0.1:8000/api/v1/documents/<id>?include_sections=true"
-Invoke-RestMethod "http://127.0.0.1:8000/api/v1/documents/<id>/status"
-Invoke-RestMethod -Method Delete "http://127.0.0.1:8000/api/v1/documents/<id>"
+Invoke-RestMethod "http://127.0.0.1:8000/api/v1/documents?department=hr" -Headers $h
+Invoke-RestMethod "http://127.0.0.1:8000/api/v1/documents/<id>?include_sections=true" -Headers $h
+Invoke-RestMethod "http://127.0.0.1:8000/api/v1/documents/<id>/status" -Headers $h
+Invoke-RestMethod -Method Delete "http://127.0.0.1:8000/api/v1/documents/<id>" -Headers $admin
 ```
 
 Search (PowerShell). `/api/v1/search` uses the default pipeline (hybrid + rerank):
 
 ```powershell
 $body = @{ query = "What is the first response time for a P1 incident?"; top_k = 3 } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search -ContentType "application/json" -Body $body
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search/semantic -ContentType "application/json" -Body $body
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search/keyword -ContentType "application/json" -Body $body
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search -ContentType "application/json" -Body $body -Headers $h
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search/semantic -ContentType "application/json" -Body $body -Headers $h
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/search/keyword -ContentType "application/json" -Body $body -Headers $h
 ```
 
 Ask a question (needs `EM_LLM_PROVIDER` + key in `.env`; returns 503 `llm_unavailable` otherwise):
 
 ```powershell
 $q = @{ question = "How many days of annual leave do employees get?" } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/ask -ContentType "application/json" -Body $q
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/ask -ContentType "application/json" -Body $q -Headers $h
 ```
 
 Intent classifier (train once, ~15 s on CPU; the model is not in git):
@@ -126,22 +155,31 @@ Intent classifier (train once, ~15 s on CPU; the model is not in git):
 ```powershell
 python scripts\train_intent.py --models minilm_lr      # writes artifacts\intent\minilm_lr
 $t = @{ text = "please reset my MFA, I lost my phone" } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/intent -ContentType "application/json" -Body $t
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/intent -ContentType "application/json" -Body $t -Headers $h
 ```
 
 Once a model exists, `/api/v1/ask` classifies first: greetings and off-topic requests are
 answered without retrieval, everything else still goes through RAG (with an escalation or
 "agent planned" notice where relevant).
 
-Agents (needs an LLM provider; seed the demo HR/IT records once):
+Agents (needs an LLM provider; seed the demo HR/IT records and accounts once):
 
 ```powershell
 alembic upgrade head
-python scripts\seed_synthetic.py
-$h = @{ "X-Employee-Id" = "EMP-010" }   # demo identity (Arjun Nair); real auth arrives in Phase 8
+$env:EM_DEMO_PASSWORD = "<the demo password>"; python scripts\seed_synthetic.py
 Invoke-RestMethod -Uri http://127.0.0.1:8000/api/v1/me -Headers $h
 $m = @{ message = "How many annual leave days do I have left?" } | ConvertTo-Json
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/agent/chat -Headers $h -ContentType "application/json" -Body $m
+
+# Writes are proposed, not executed: confirm (or reject) the exact request
+$m = @{ message = "Apply annual leave from 29 June to 1 July"; route = "hr_agent" } | ConvertTo-Json
+$r = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/agent/chat -Headers $h -ContentType "application/json" -Body $m
+$r.pending_approvals
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/api/v1/approvals/$($r.pending_approvals[0].approval_id)/approve" -Headers $h
+
+# The manager (Vikram Mehta) then approves the leave itself
+$mgr = Login "EMP-002"
+Invoke-RestMethod http://127.0.0.1:8000/api/v1/leave-requests/review -Headers $mgr
 ```
 
 Uploading the same bytes again returns HTTP 200 with `"duplicate": true` and the existing
@@ -159,6 +197,10 @@ python scripts\replay_agents_mcp.py    # local vs MCP equivalence on the 42 reco
 ```
 
 See [docs/PHASE7_REPORT.md](docs/PHASE7_REPORT.md) for an MCP Inspector / Claude Desktop config.
+Since Phase 8 the server only starts for an employee with an active account, its search and
+resources follow that employee's role, and write tools return a proposal that the employee
+confirms with `POST /api/v1/approvals/{id}/approve` (`EM_MCP_WRITE_APPROVAL=false` turns this
+off). The start-up identity is still not authentication: whoever starts the process picks it.
 
 ### Run the tests
 
@@ -190,9 +232,18 @@ must match `POSTGRES_PASSWORD` in your `.env` (`change-me-locally` in `.env.exam
 | GET | `/api/v1/documents/{id}/status` | Ingestion status + latest job with per-step timings |
 | DELETE | `/api/v1/documents/{id}` | Delete document, sections, jobs, chunks and stored file |
 | POST | `/api/v1/documents/{id}/reindex` | Re-chunk and re-embed one document into the active (or named) index |
-| POST | `/api/v1/agent/chat` | Supervisor graph: routes to RAG, the HR agent or the IT agent; returns answer, verified actions, steps (header `X-Employee-Id`) |
-| GET | `/api/v1/agent/runs/{id}` | Stored trace of one agent run (own runs only) |
-| GET | `/api/v1/me` | Profile, leave balance, leave requests and open tickets for the demo identity |
+| POST | `/api/v1/auth/login` | Work email or employee id + password; returns a 30-minute bearer token |
+| POST | `/api/v1/auth/logout` | Revokes all of the caller's tokens |
+| GET | `/api/v1/auth/me` | Caller's identity, role and permissions |
+| POST | `/api/v1/agent/chat` | Supervisor graph: routes to RAG, the HR agent or the IT agent; returns answer, verified actions, pending approvals, steps |
+| GET | `/api/v1/agent/runs/{id}` | Stored trace of one agent run (own runs; sys_admin any) |
+| GET | `/api/v1/me` | Profile, leave balance, leave requests and open tickets of the caller |
+| GET | `/api/v1/approvals` | The caller's proposed changes (`status=pending` etc.) |
+| POST | `/api/v1/approvals/{id}/approve`, `/reject` | Confirm or reject one proposed change (owner only, single use, expires) |
+| GET | `/api/v1/leave-requests/review` | Leave to review: direct reports (managers) or everyone (hr_manager) |
+| POST | `/api/v1/leave-requests/{id}/decision` | `{"approve": true\|false}`; never your own request |
+| GET/POST | `/api/v1/it/access-requests`, `/{id}/decision` | Access tickets awaiting approval (it_admin) |
+| GET | `/api/v1/audit` | Audit log, filter by actor, action prefix, outcome, time (sys_admin) |
 | POST | `/api/v1/intent` | Intent label, confidence, route and probabilities (503 until a model is trained) |
 | POST | `/api/v1/ask` | Grounded answer with `[S#]` citations, abstention reason, token usage, timings (needs an LLM provider) |
 | POST | `/api/v1/search` | Default pipeline (`EM_RETRIEVAL_PIPELINE`, hybrid + rerank); same body as below |
@@ -203,13 +254,16 @@ must match `POSTGRES_PASSWORD` in your `.env` (`change-me-locally` in `.env.exam
 
 Every response carries an `X-Request-ID` header; errors return `{code, message, request_id}`.
 
-**Security note:** authentication and RBAC arrive in Phase 8. Until then the API is for
-local use only, which is why Docker Compose binds ports to `127.0.0.1`.
+**Security:** every `/api/v1` route needs a bearer token; search, RAG, the agents and the MCP
+server only see documents the caller's role may read (filtered in SQL); agent writes wait
+for the employee's confirmation; security events go to an append-only audit log. This is a
+demo setup (own login, no SSO/MFA, no TLS), so Docker Compose still binds to `127.0.0.1`.
+See [docs/PHASE8_REPORT.md](docs/PHASE8_REPORT.md).
 
 ## Project layout
 
 ```
-src/enterprisemind/     core library (config, db, ingestion, embeddings, retrieval, llm, rag, intent, enterprise, agents, mcp_server)
+src/enterprisemind/     core library (config, db, ingestion, embeddings, retrieval, llm, rag, intent, enterprise, agents, mcp_server, security)
 backend/app/            FastAPI layer (routers, schemas, dependency injection)
 migrations/             Alembic migrations
 data/documents/         manifest.yaml, corpus/ (MD/TXT + generated PDFs), pdf_sources/
@@ -223,7 +277,7 @@ docs/                   plan, progress, decisions, interview prep, phase reports
 ## Documentation
 
 - [docs/PLANNING.md](docs/PLANNING.md): requirements, architecture, MVP, stack, datasets, roadmap
-- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md), [docs/PHASE6_REPORT.md](docs/PHASE6_REPORT.md), [docs/PHASE7_REPORT.md](docs/PHASE7_REPORT.md): what each phase delivered, with actual results
+- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md), [docs/PHASE6_REPORT.md](docs/PHASE6_REPORT.md), [docs/PHASE7_REPORT.md](docs/PHASE7_REPORT.md), [docs/PHASE8_REPORT.md](docs/PHASE8_REPORT.md): what each phase delivered, with actual results
 - [reports/retrieval/](reports/retrieval/), [reports/rag/](reports/rag/): retrieval and answer evaluation reports
 - [docs/DECISIONS.md](docs/DECISIONS.md): technical decision log
 - [docs/PROGRESS.md](docs/PROGRESS.md): development progress

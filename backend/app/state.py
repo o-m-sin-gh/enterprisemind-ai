@@ -7,8 +7,10 @@ from dataclasses import dataclass
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
+from enterprisemind.agents.approvals import ApprovalStore
 from enterprisemind.agents.graph import Limits
 from enterprisemind.agents.service import AgentService
+from enterprisemind.agents.tools import ToolContext
 from enterprisemind.config import Settings
 from enterprisemind.db.session import make_engine, make_session_factory
 from enterprisemind.embeddings.encoder import Encoder, SentenceTransformerEncoder
@@ -26,6 +28,9 @@ from enterprisemind.retrieval.hybrid import (
 from enterprisemind.retrieval.indexing import IndexingService
 from enterprisemind.retrieval.keyword import BM25Retriever, PgFullTextRetriever
 from enterprisemind.retrieval.semantic import SemanticRetriever
+from enterprisemind.security.accounts import AccountService
+from enterprisemind.security.audit import AuditLog
+from enterprisemind.security.tokens import TokenService
 
 
 @dataclass
@@ -43,6 +48,46 @@ class AppState:
     intent: IntentRouter | None = None
     _intent_checked: bool = False
     _agents: AgentService | None = None
+    _security: dict | None = None
+
+    # ------------------------------------------------------------------ security (P8)
+    def _sec(self) -> dict:
+        if self._security is None:
+            st = self.settings
+            secret = st.jwt_secret.get_secret_value() if st.jwt_secret else ""
+            tokens = TokenService(secret, st.jwt_ttl_minutes)  # raises if missing or short
+            audit = AuditLog(self.session_factory)
+            self._security = {
+                "tokens": tokens,
+                "audit": audit,
+                "accounts": AccountService(
+                    self.session_factory, tokens, audit,
+                    max_failures=st.login_max_failures, lockout_minutes=st.login_lockout_minutes,
+                ),
+                "approvals": ApprovalStore(self.session_factory, audit, st.approval_ttl_minutes),
+            }  # fmt: skip
+        return self._security
+
+    def check_security_config(self) -> None:
+        """Fail at startup, not on the first request, when auth is not configured."""
+        self._sec()
+
+    @property
+    def accounts(self) -> AccountService:
+        return self._sec()["accounts"]
+
+    @property
+    def audit(self) -> AuditLog:
+        return self._sec()["audit"]
+
+    @property
+    def approvals(self) -> ApprovalStore:
+        return self._sec()["approvals"]
+
+    def tool_context(self, employee_id: str) -> ToolContext:
+        """For executing a confirmed approval: the real tools, no approval store."""
+        svc = self.agents()
+        return ToolContext(employee_id, svc.hr, svc.it)
 
     def __post_init__(self) -> None:
         if self.bm25 is None:
@@ -91,6 +136,7 @@ class AppState:
                 ),
                 today=st.agent_today,
                 mcp_target=self._mcp_target if st.agent_tool_backend == "mcp" else None,
+                approvals=self.approvals if st.agent_write_approval else None,
             )
         return self._agents
 
@@ -99,10 +145,11 @@ class AppState:
 
         st = self.settings
         extra = {"EM_AGENT_TODAY": st.agent_today.isoformat()} if st.agent_today else {}
+        extra["EM_MCP_WRITE_APPROVAL"] = "true" if st.agent_write_approval else "false"
         return stdio_params(employee_id, database_url=st.database_url, extra_env=extra)
 
-    def _rag_answer(self, question: str) -> dict:
-        a = self.rag().ask(question)
+    def _rag_answer(self, question: str, filters=None) -> dict:
+        a = self.rag().ask(question, filters)
         return {
             "answer": a.answer,
             "abstained": a.abstained,
@@ -119,10 +166,10 @@ class AppState:
             ],
         }
 
-    def _search_snippets(self, query: str) -> list[dict]:
+    def _search_snippets(self, query: str, filters=None) -> list[dict]:
         from enterprisemind.retrieval.pipeline import snippets
 
-        return snippets(self.default_retriever(), query)
+        return snippets(self.default_retriever(), query, filters=filters)
 
     def get_llm(self) -> LLMClient:
         """Built on first use; raises LLMNotConfigured (-> HTTP 503) if no key/provider."""

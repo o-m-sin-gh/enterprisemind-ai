@@ -43,6 +43,10 @@ services:
       EM_AGENT_MAX_LLM_CALLS: ${EM_AGENT_MAX_LLM_CALLS:-6}
       EM_AGENT_MAX_TOOL_CALLS: ${EM_AGENT_MAX_TOOL_CALLS:-4}
       EM_AGENT_TOOL_BACKEND: ${EM_AGENT_TOOL_BACKEND:-local}
+      # Phase 8: required; compose stops with this message if it is not set in .env
+      EM_JWT_SECRET: ${EM_JWT_SECRET:?Set EM_JWT_SECRET in .env (see .env.example)}
+      EM_JWT_TTL_MINUTES: ${EM_JWT_TTL_MINUTES:-30}
+      EM_AGENT_WRITE_APPROVAL: ${EM_AGENT_WRITE_APPROVAL:-true}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

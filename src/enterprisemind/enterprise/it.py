@@ -151,3 +151,26 @@ class ITService:
             t.escalated, t.escalation_reason = True, reason
             t.updated_at = datetime.now(UTC)
             return self._ticket_dict(t)
+
+    # ------------------------------------------------------------ IT admins (Phase 8)
+    def access_queue(self, admin_id: str) -> dict:
+        """Access requests waiting for approval (IT support procedure §5)."""
+        with session_scope(self.sf) as s:
+            rows = s.scalars(
+                select(ITTicket)
+                .where(ITTicket.status == "pending_approval", ITTicket.employee_id != admin_id)
+                .order_by(ITTicket.created_at)
+            ).all()
+            return {"tickets": [{**self._ticket_dict(t), "employee_id": t.employee_id}
+                                for t in rows]}  # fmt: skip
+
+    def decide_access(self, admin_id: str, ticket_id: str, approve: bool) -> dict:
+        with session_scope(self.sf) as s:
+            t = s.get(ITTicket, ticket_id.upper())
+            if t is None or t.employee_id == admin_id:  # nobody approves their own access
+                raise ServiceError("not_found", f"No access request {ticket_id} to review.")
+            if t.status != "pending_approval":
+                raise ServiceError("not_pending", f"{t.id} is {t.status}, not awaiting approval.")
+            t.status = "assigned" if approve else "closed"
+            t.updated_at = datetime.now(UTC)
+            return {**self._ticket_dict(t), "employee_id": t.employee_id}

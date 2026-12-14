@@ -94,6 +94,15 @@ class Settings(BaseSettings):
     agent_today: date | None = None
     # Where agent tools run (Phase 7): in process, or on the MCP server over stdio.
     agent_tool_backend: str = Field(default="local", pattern="^(local|mcp)$")
+    # Security (Phase 8). The API refuses to start without a JWT secret of 32+ characters.
+    # Generate one: python -c "import secrets; print(secrets.token_urlsafe(48))"
+    jwt_secret: SecretStr | None = None
+    jwt_ttl_minutes: int = Field(default=30, ge=5, le=720)
+    login_max_failures: int = Field(default=5, ge=1, le=50)
+    login_lockout_minutes: int = Field(default=15, ge=1, le=1440)
+    # Agent and MCP writes need the employee's confirmation (approval request) by default.
+    agent_write_approval: bool = True
+    approval_ttl_minutes: int = Field(default=15, ge=1, le=1440)
 
     @property
     def max_upload_bytes(self) -> int:

@@ -191,14 +191,14 @@ def test_escalation_floor_flags_even_when_another_label_wins():
 
 
 def _client(settings, session_factory, indexing, retriever, intent=None):
-    from app.main import create_app
     from app.state import AppState
+    from conftest import trusted_app
 
     state = AppState(
         settings, session_factory.kw["bind"], session_factory,
         IngestionService(session_factory, settings), indexing, retriever, intent=intent,
     )  # fmt: skip
-    return TestClient(create_app(settings, state=state))
+    return TestClient(trusted_app(settings, state))
 
 
 ROUTER = IntentRouter(
@@ -242,8 +242,8 @@ def test_ask_escalation_still_goes_through_rag(settings, session_factory, indexi
 def test_escalation_notice_attached_to_rag_answer(
     settings, session_factory, indexing, retriever, reranker
 ):
-    from app.main import create_app
     from app.state import AppState
+    from conftest import trusted_app
 
     from enterprisemind.ingestion.chunker import ChunkingConfig
 
@@ -252,7 +252,7 @@ def test_escalation_notice_attached_to_rag_answer(
         IngestionService(session_factory, settings), indexing, retriever,
         reranker=reranker, llm=FakeLLM(), intent=ROUTER,
     )  # fmt: skip
-    with TestClient(create_app(settings, state=state)) as c:
+    with TestClient(trusted_app(settings, state)) as c:
         indexing.build("main", ChunkingConfig("structure", 64, 8), activate=True)
         c.post("/api/v1/documents/upload", files={"file": ("faq.md", MD)},
                data={"department": "it"})  # fmt: skip

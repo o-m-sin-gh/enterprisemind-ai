@@ -2,14 +2,16 @@
 
 One server process acts for exactly one employee, fixed when the host starts it
 (``EM_MCP_EMPLOYEE_ID``). Tools never take an employee id, so a model connected through any
-MCP host can only read and change that employee's own records. Phase 8 replaces the
-start-up identity with an authenticated principal (OAuth on the HTTP transport).
+MCP host can only read and change that employee's own records. The employee's role (Phase 8)
+decides which documents search and resources can return, and writes become proposals the
+employee confirms in the app. The start-up identity is not authentication: whoever starts
+the process chooses it (an HTTP transport with OAuth would replace it).
 
 Exposed:
 * tools: the same allow-listed HR/IT tools the agents use, with JSON Schemas generated from
   the same Pydantic models, and MCP tool annotations (read-only / idempotent hints);
 * resources: ``employee://me/profile``, ``policy://catalog`` and
-  ``policy://documents/{doc_id}`` (public and internal, current versions only);
+  ``policy://documents/{doc_id}`` (current versions the employee's role may read);
 * prompts: ``request_leave`` and ``report_it_issue``.
 
 All protocol traffic is on stdout, so logs go to stderr only.
@@ -33,16 +35,19 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from enterprisemind import __version__
+from enterprisemind.agents.approvals import ApprovalStore
 from enterprisemind.agents.tools import TOOLS, TOOLSETS, ToolContext, run_tool
-from enterprisemind.db.models import AccessLevel, Document, DocumentSection, IngestionStatus
+from enterprisemind.db.models import Document, DocumentSection, IngestionStatus
+from enterprisemind.db.security_models import UserAccount
 from enterprisemind.db.session import session_scope
 from enterprisemind.enterprise.errors import ServiceError
 from enterprisemind.enterprise.hr import HRService
 from enterprisemind.enterprise.it import ITService
+from enterprisemind.security.audit import AuditLog
+from enterprisemind.security.rbac import can_read_document, scoped_filters
 
 log = logging.getLogger("enterprisemind.mcp")
 
-EMPLOYEE_ACCESS = (AccessLevel.PUBLIC.value, AccessLevel.INTERNAL.value)
 DESTRUCTIVE = {"cancel_leave_request"}  # removes a pending/approved request
 IDEMPOTENT = {"apply_leave", "create_ticket", "escalate_ticket", "cancel_leave_request"}
 
@@ -101,10 +106,14 @@ def build_server(
     session_factory: sessionmaker[Session],
     *,
     toolset: str = "all",
-    search: Callable[[str], list[dict]] | None = None,
+    search: Callable[[str, Any], list[dict]] | None = None,
     today: date | None = None,
     max_writes: int = 20,
+    write_approval: bool = True,
 ) -> Server:
+    """``write_approval`` (default on, Phase 8): write tools return a proposal that the
+    employee must confirm in the EnterpriseMind app; nothing changes until then. This also
+    covers external MCP hosts, which do not run the agent's conversation guards."""
     if toolset not in TOOLSETS:
         raise ValueError(f"toolset must be one of {sorted(TOOLSETS)}")
     hr, it = HRService(session_factory, today=today), ITService(session_factory)
@@ -112,7 +121,17 @@ def build_server(
         hr.get_profile(employee_id)
     except ServiceError as exc:  # refuse to start for an unknown identity
         raise ValueError(f"unknown employee {employee_id}") from exc
-    ctx = ToolContext(employee_id, hr, it, search)
+    with session_scope(session_factory) as s:
+        acc = s.get(UserAccount, employee_id)
+        role = acc.role if acc is not None and acc.is_active else None
+    if role is None:  # no active account: no tools
+        raise ValueError(f"no active account for {employee_id}")
+    scope = scoped_filters(role)
+    audit = AuditLog(session_factory)
+    approvals = ApprovalStore(session_factory, audit, source="mcp") if write_approval else None
+    ctx = ToolContext(employee_id, hr, it,
+                      (lambda q: search(q, scope)) if search is not None else None,
+                      approvals=approvals)  # fmt: skip
     state = {"writes": 0, "calls": 0}
     tools = tool_definitions(toolset)
 
@@ -162,12 +181,15 @@ def build_server(
             ]
         )  # fmt: skip
 
-    def _readable():
-        return select(Document).where(
-            Document.access_level.in_(EMPLOYEE_ACCESS),
+    def _readable_docs(s: Session, doc_id: str | None = None) -> list[Document]:
+        q = select(Document).where(
             Document.lifecycle_status == "active",
             Document.status == IngestionStatus.COMPLETED.value,
         )
+        if doc_id is not None:
+            q = q.where(Document.external_id == doc_id)
+        docs = s.scalars(q.order_by(Document.external_id)).all()
+        return [d for d in docs if can_read_document(role, d.access_level, d.department)]
 
     async def read_resource(_ctx, params: types.ReadResourceRequestParams):
         uri = str(params.uri)
@@ -175,7 +197,7 @@ def build_server(
             text, mime = _json(hr.get_profile(employee_id)), "application/json"
         elif uri == "policy://catalog":
             with session_scope(session_factory) as s:
-                docs = s.scalars(_readable().order_by(Document.external_id)).all()
+                docs = _readable_docs(s)
                 text = _json(
                     [
                         {
@@ -192,7 +214,8 @@ def build_server(
         elif uri.startswith("policy://documents/"):
             doc_id = uri.removeprefix("policy://documents/")
             with session_scope(session_factory) as s:
-                doc = s.scalars(_readable().where(Document.external_id == doc_id)).first()
+                found = _readable_docs(s, doc_id)
+                doc = found[0] if found else None
                 if doc is None:  # restricted, superseded and missing look the same
                     raise MCPError(INVALID_PARAMS, f"Document {doc_id} not found")
                 secs = s.scalars(
@@ -261,12 +284,12 @@ def main() -> None:  # pragma: no cover - exercised by the stdio test
     sf = make_session_factory(make_engine(settings.database_url))
     retriever = {}
 
-    def search(query: str) -> list[dict]:  # models load on the first search only
+    def search(query: str, filters) -> list[dict]:  # models load on the first search only
         from enterprisemind.retrieval.pipeline import build_retriever, snippets
 
         if "r" not in retriever:
             retriever["r"] = build_retriever(settings, sf)
-        return snippets(retriever["r"], query)
+        return snippets(retriever["r"], query, filters=filters)
 
     server = build_server(
         employee,
@@ -275,6 +298,7 @@ def main() -> None:  # pragma: no cover - exercised by the stdio test
         search=None if os.environ.get("EM_MCP_NO_SEARCH") else search,
         today=settings.agent_today,
         max_writes=int(os.environ.get("EM_MCP_MAX_WRITES", "20")),
+        write_approval=os.environ.get("EM_MCP_WRITE_APPROVAL", "true").lower() != "false",
     )
 
     async def run() -> None:

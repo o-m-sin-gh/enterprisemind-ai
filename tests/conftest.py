@@ -28,7 +28,22 @@ def settings(tmp_path: Path) -> Settings:
         ingestion_config_path=PROJECT_ROOT / "configs" / "ingestion.yaml",
         intent_model_dir=tmp_path / "no-intent-model",
         llm_provider="none",
+        jwt_secret="test-only-secret-0123456789-abcdefghijklmnop",
     )
+
+
+def trusted_app(settings, state, role: str = "sys_admin"):
+    """The app with authentication replaced by a fixed principal. For tests of features
+    other than auth; tests/test_security.py exercises the real login and token checks."""
+    from app.deps import get_principal
+    from app.main import create_app
+
+    from enterprisemind.security.accounts import Principal
+
+    app = create_app(settings, state=state)
+    principal = Principal("EMP-900", role, "Test User", "it")
+    app.dependency_overrides[get_principal] = lambda: principal
+    return app
 
 
 @pytest.fixture
@@ -76,7 +91,6 @@ def reranker() -> OverlapReranker:
 
 @pytest.fixture
 def client(settings: Settings, session_factory, indexing, retriever):
-    from app.main import create_app
     from app.state import AppState
 
     engine = session_factory.kw["bind"]
@@ -89,7 +103,7 @@ def client(settings: Settings, session_factory, indexing, retriever):
         retriever,
         reranker=OverlapReranker(),
     )
-    with TestClient(create_app(settings, state=state)) as c:
+    with TestClient(trusted_app(settings, state)) as c:
         yield c
 
 

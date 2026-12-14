@@ -28,6 +28,7 @@ dependencies = [
   "joblib>=1.5",
   "langgraph>=1.0",  # agent graph (Phase 6)
   "mcp>=2.3,<3",  # MCP server and client (Phase 7)
+  "PyJWT>=2.10,<3",  # signed access tokens (Phase 8)
 ]
 
 [project.optional-dependencies]
