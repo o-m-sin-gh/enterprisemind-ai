@@ -7,8 +7,8 @@
 | 3 Hybrid retrieval and reranking | **Complete** (2026-12-13) | See PHASE3_REPORT.md |
 | 4 RAG | **Complete** (2026-12-13) | See PHASE4_REPORT.md; Groq path not yet measured (no key in sandbox) |
 | 5 Custom NLP models | **Complete** (2026-12-13) | See PHASE5_REPORT.md; synthetic data only |
-| 6 Agentic AI | Next | LangGraph IT/HR agents behind the intent router |
-| 7 MCP and enterprise tools | Not started | |
+| 6 Agentic AI | **Complete** (2026-12-14) | See PHASE6_REPORT.md; measured with a local 1.5B model only |
+| 7 MCP and enterprise tools | Next | Expose the HR/IT service methods as MCP tools |
 | 8 Security and approvals | Not started | |
 | 9 Frontend | Not started | |
 | 10 Evaluation and LLMOps | Not started | |
@@ -86,3 +86,18 @@
 - 141 tests passing by default (16 new), 8 skipped (PostgreSQL / real-model suites, not
   re-run this phase).
 - Open: escalation keyword safety net; re-compare MiniLM vs DistilBERT on a fresh split.
+
+### 2026-12-14: Phase 6
+
+- Added synthetic HR/IT records (migration 0004, deterministic seed with a validator) and
+  validated HR/IT service methods implementing Leave Policy v3.0 and the IT support procedure.
+- Built a LangGraph supervisor (intent router → RAG, HR agent, IT agent, smalltalk, decline)
+  with allow-listed typed tools, identity injected by the server, loop/step/write limits,
+  verified-action summaries and a run log (`agent_runs`); `/api/v1/agent/chat`, `/agent/runs`,
+  `/me`.
+- 42 agent tasks (30 dev, 12 held-out). Three dev iterations (18/30 → 22/30, unwanted writes
+  5 → 0) added code guards; held-out run once: 9/12, 0 unwanted writes. All with Qwen2.5-1.5B
+  on CPU.
+- 173 tests passing by default (33 new).
+- Open: Groq measurement; refuse messages naming another employee before the LLM call (AH05);
+  claim-detector false positives; intent data for personal lookups.

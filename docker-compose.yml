@@ -40,6 +40,8 @@ services:
       # Intent routing (Phase 5). The model is trained on the host and mounted read-only.
       EM_INTENT_ROUTING: ${EM_INTENT_ROUTING:-true}
       EM_INTENT_THRESHOLD: ${EM_INTENT_THRESHOLD:-0.5}
+      EM_AGENT_MAX_LLM_CALLS: ${EM_AGENT_MAX_LLM_CALLS:-6}
+      EM_AGENT_MAX_TOOL_CALLS: ${EM_AGENT_MAX_TOOL_CALLS:-4}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

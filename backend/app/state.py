@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
+from enterprisemind.agents.graph import Limits
+from enterprisemind.agents.service import AgentService
 from enterprisemind.config import Settings
 from enterprisemind.db.session import make_engine, make_session_factory
 from enterprisemind.embeddings.encoder import Encoder, SentenceTransformerEncoder
@@ -40,6 +42,7 @@ class AppState:
     llm: LLMClient | None = None
     intent: IntentRouter | None = None
     _intent_checked: bool = False
+    _agents: AgentService | None = None
 
     def __post_init__(self) -> None:
         if self.bm25 is None:
@@ -69,6 +72,54 @@ class AppState:
                     st.intent_escalation_floor,
                 )
         return self.intent
+
+    def agents(self) -> AgentService:
+        """Supervisor graph + HR/IT agents. The LLM is resolved per call, so the service can
+        be built (and smalltalk/decline answered) without a key."""
+        if self._agents is None:
+            st = self.settings
+            self._agents = AgentService(
+                self.session_factory,
+                llm_factory=self.get_llm,
+                rag_answer=self._rag_answer,
+                search=self._search_snippets,
+                intent_router=self.get_intent() if st.intent_routing else None,
+                limits=Limits(
+                    max_llm_calls=st.agent_max_llm_calls,
+                    max_tool_calls=st.agent_max_tool_calls,
+                    max_tokens=st.agent_max_tokens,
+                ),
+                today=st.agent_today,
+            )
+        return self._agents
+
+    def _rag_answer(self, question: str) -> dict:
+        a = self.rag().ask(question)
+        return {
+            "answer": a.answer,
+            "abstained": a.abstained,
+            "abstain_reason": a.abstain_reason,
+            "llm": a.llm,
+            "citations": [
+                {
+                    "id": c.sid,
+                    "external_id": c.hit.external_id,
+                    "title": c.hit.title,
+                    "heading_path": c.hit.heading_path,
+                }
+                for c in a.citations
+            ],
+        }
+
+    def _search_snippets(self, query: str) -> list[dict]:
+        hits = self.default_retriever().search(query, top_k=3).hits
+        return [
+            {
+                "source": f"{h.external_id or h.title}: {h.heading_path or ''}".strip(": "),
+                "text": h.content[:500],
+            }
+            for h in hits
+        ]
 
     def get_llm(self) -> LLMClient:
         """Built on first use; raises LLMNotConfigured (-> HTTP 503) if no key/provider."""

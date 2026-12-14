@@ -285,3 +285,54 @@ Format: context → decision → consequences. Newest last.
 - **Evidence (dev):** at 0.5, 78% of messages are routed by intent with 88.5% accuracy;
   short-circuit at 0.6 kept 15/18 correct with 0 wrong; escalation floor 0.15 flagged 7/9
   escalations with 7/69 false notices. Escalation was the weakest class (dev F1 0.47).
+
+## D-031 Agents act only through validated service methods with injected identity (Phase 6)
+
+- **Decision:** HR and IT agents call allow-listed tools (`agents/tools.py`) that wrap
+  `HRService` / `ITService`. Each tool has a Pydantic argument model with `extra="forbid"`.
+  The acting employee id is injected from the request context; no tool accepts an employee
+  id from the model. There is no SQL, shell, file or free network tool.
+- **Why:** The model is untrusted input. Business rules (balance, notice period, casual-leave
+  limit, probation, overlap, eligibility, ownership of tickets) are enforced in code, so a
+  wrong or manipulated model output produces an error message, not a bad record. Asking for
+  another person's data cannot work because there is no parameter to pass it through.
+- **Consequence:** Writes are limited to things that are themselves requests (a leave
+  request pending manager approval, a ticket, an escalation, cancelling your own request).
+  Access requests become tickets in `pending_approval`; the agent never grants access.
+
+## D-032 Prompt-based JSON actions instead of native function calling (Phase 6)
+
+- **Decision:** The model replies with one JSON object, `{"tool": ..., "args": ...}` or
+  `{"final": ...}`, parsed by `agents/parse.py`; one repair attempt on invalid output.
+- **Why:** It works identically on Groq, OpenAI, Ollama and the local transformers model used
+  for offline evaluation (which has no function-calling API), and keeps the protocol
+  visible for testing with a scripted fake LLM. Native tool calling would give more reliable
+  formatting on hosted models; it is a later swap behind the same tool registry.
+
+## D-033 LangGraph supervisor with loop guards in code (Phase 6)
+
+- **Decision:** A `StateGraph` with nodes supervisor → knowledge | hr_agent | it_agent |
+  smalltalk | decline; agents loop through a `tools` node. Guards: max 6 LLM calls, max 4 tool
+  calls, at most one successful write per message, identical calls are not executed twice
+  (two repeats end the run as `loop_detected`), one repair for invalid output, and the
+  LangGraph recursion limit (30) as a backstop. Every run is stored in `agent_runs`.
+- **Why:** Small models loop and repeat calls; limits must not depend on the model obeying
+  the prompt. One write per message bounds the damage of a misread request and makes each
+  change traceable to one user message.
+- **Routing:** `it_troubleshooting` now goes to the IT agent (it can search documented fixes
+  and offer a ticket); low-confidence messages still go to RAG.
+
+## D-034 Verified-action summary appended by code (Phase 6)
+
+- **Decision:** The reply ends with "Verified actions" generated from successful tool
+  results, not from the model's text. If the model claims an action ("I have raised a
+  ticket") and no write happened, the run is flagged `unverified_claim` and the reply says no
+  record was changed.
+- **Why:** The model's final text can be wrong; the database is the source of truth.
+
+## D-035 Demo identity header until Phase 8 (Phase 6)
+
+- **Decision:** `X-Employee-Id` selects the acting employee. It is not authentication.
+- **Why:** Authentication and RBAC are Phase 8. The header lets the agents be built and
+  tested now; the API stays bound to 127.0.0.1, and the code path (identity injected by the
+  server, never by the model) is the same one a real token will use.

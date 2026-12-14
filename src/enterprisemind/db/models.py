@@ -264,3 +264,7 @@ class DocumentChunk(Base):
     truncated: Mapped[bool] = mapped_column(Boolean, default=False)
     embedding: Mapped[np.ndarray] = mapped_column(EmbeddingVector)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+# Phase 6 tables live in their own module; importing it registers them on Base.metadata.
+from enterprisemind.db import enterprise_models  # noqa: E402, F401

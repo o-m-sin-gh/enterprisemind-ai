@@ -8,7 +8,7 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 > All documents and records are **synthetic**. They describe a fictional company
 > ("Orbitra Solutions") and contain no real or confidential company data.
 
-## Current status: Phase 5 complete (ingestion, hybrid search, grounded RAG answers, intent routing)
+## Current status: Phase 6 complete (ingestion, hybrid search, grounded RAG, intent routing, HR/IT agents)
 
 | Component | Status |
 |---|---|
@@ -21,11 +21,12 @@ agents, MCP tools, human approval, evaluation and LLMOps.
 | BM25 + PostgreSQL full-text search, RRF hybrid retrieval, cross-encoder reranking | Implemented and evaluated (Phase 3) |
 | RAG `/api/v1/ask`: cited answers, abstention, provider-swappable LLM (Groq default, OpenAI, Ollama) | Implemented; evaluated with a local 1.5B model (no Groq key in the build sandbox) |
 | Intent classifier (TF-IDF, MiniLM + LR, fine-tuned DistilBERT) with confidence routing, `/api/v1/intent` | Implemented and evaluated on synthetic data (Phase 5) |
-| Agents, MCP, auth/RBAC, frontend | Planned (Phases 6–9) |
+| LangGraph supervisor + HR and IT agents (allow-listed, validated tools; loop guards; run log), synthetic HR/IT records | Implemented and evaluated with a local 1.5B model (Phase 6) |
+| MCP, auth/RBAC, approvals, frontend | Planned (Phases 7–9) |
 
 Measured results live in [reports/RESULTS.md](reports/RESULTS.md). The full plan is in
 [docs/PLANNING.md](docs/PLANNING.md), with the Phase 1 report in
-[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md) and [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md).
+[docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md) and [docs/PHASE6_REPORT.md](docs/PHASE6_REPORT.md).
 
 Headline (dev split, 40 scored questions): hybrid + rerank reaches nDCG@5 0.855 vs 0.805 for
 semantic search alone, at about 310 ms p95 on CPU; 0 restricted-document leaks.
@@ -131,6 +132,17 @@ Once a model exists, `/api/v1/ask` classifies first: greetings and off-topic req
 answered without retrieval, everything else still goes through RAG (with an escalation or
 "agent planned" notice where relevant).
 
+Agents (needs an LLM provider; seed the demo HR/IT records once):
+
+```powershell
+alembic upgrade head
+python scripts\seed_synthetic.py
+$h = @{ "X-Employee-Id" = "EMP-010" }   # demo identity (Arjun Nair); real auth arrives in Phase 8
+Invoke-RestMethod -Uri http://127.0.0.1:8000/api/v1/me -Headers $h
+$m = @{ message = "How many annual leave days do I have left?" } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/agent/chat -Headers $h -ContentType "application/json" -Body $m
+```
+
 Uploading the same bytes again returns HTTP 200 with `"duplicate": true` and the existing
 document ID. Unsupported types return 415, files over the limit 413.
 
@@ -164,6 +176,9 @@ must match `POSTGRES_PASSWORD` in your `.env` (`change-me-locally` in `.env.exam
 | GET | `/api/v1/documents/{id}/status` | Ingestion status + latest job with per-step timings |
 | DELETE | `/api/v1/documents/{id}` | Delete document, sections, jobs, chunks and stored file |
 | POST | `/api/v1/documents/{id}/reindex` | Re-chunk and re-embed one document into the active (or named) index |
+| POST | `/api/v1/agent/chat` | Supervisor graph: routes to RAG, the HR agent or the IT agent; returns answer, verified actions, steps (header `X-Employee-Id`) |
+| GET | `/api/v1/agent/runs/{id}` | Stored trace of one agent run (own runs only) |
+| GET | `/api/v1/me` | Profile, leave balance, leave requests and open tickets for the demo identity |
 | POST | `/api/v1/intent` | Intent label, confidence, route and probabilities (503 until a model is trained) |
 | POST | `/api/v1/ask` | Grounded answer with `[S#]` citations, abstention reason, token usage, timings (needs an LLM provider) |
 | POST | `/api/v1/search` | Default pipeline (`EM_RETRIEVAL_PIPELINE`, hybrid + rerank); same body as below |
@@ -180,7 +195,7 @@ local use only, which is why Docker Compose binds ports to `127.0.0.1`.
 ## Project layout
 
 ```
-src/enterprisemind/     core library (config, db, ingestion, embeddings, retrieval, llm, rag, intent; agents later)
+src/enterprisemind/     core library (config, db, ingestion, embeddings, retrieval, llm, rag, intent, enterprise, agents)
 backend/app/            FastAPI layer (routers, schemas, dependency injection)
 migrations/             Alembic migrations
 data/documents/         manifest.yaml, corpus/ (MD/TXT + generated PDFs), pdf_sources/
@@ -194,7 +209,7 @@ docs/                   plan, progress, decisions, interview prep, phase reports
 ## Documentation
 
 - [docs/PLANNING.md](docs/PLANNING.md): requirements, architecture, MVP, stack, datasets, roadmap
-- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md): what each phase delivered, with actual results
+- [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md), [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md), [docs/PHASE4_REPORT.md](docs/PHASE4_REPORT.md), [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md), [docs/PHASE6_REPORT.md](docs/PHASE6_REPORT.md): what each phase delivered, with actual results
 - [reports/retrieval/](reports/retrieval/), [reports/rag/](reports/rag/): retrieval and answer evaluation reports
 - [docs/DECISIONS.md](docs/DECISIONS.md): technical decision log
 - [docs/PROGRESS.md](docs/PROGRESS.md): development progress

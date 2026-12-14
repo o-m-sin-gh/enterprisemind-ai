@@ -8,6 +8,7 @@ versioned YAML files under ``configs/`` so that experiments are reproducible.
 from __future__ import annotations
 
 import os
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -85,6 +86,12 @@ class Settings(BaseSettings):
     intent_shortcircuit_threshold: float = Field(default=0.6, ge=0, le=1)
     intent_escalation_floor: float = Field(default=0.15, ge=0, le=1)
     intent_routing: bool = True
+    # Agents (Phase 6). Loop guards are enforced in code (enterprisemind.agents.graph).
+    agent_max_llm_calls: int = Field(default=6, ge=1, le=20)
+    agent_max_tool_calls: int = Field(default=4, ge=1, le=10)
+    agent_max_tokens: int = Field(default=300, ge=32, le=2000)
+    # Fixed "today" for demos and reproducible evaluation; None = the real date.
+    agent_today: date | None = None
 
     @property
     def max_upload_bytes(self) -> int:

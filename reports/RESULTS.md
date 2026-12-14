@@ -96,11 +96,29 @@ floor): escalations flagged test 8/9, challenge 9/10, external 1/1; wrong short-
 classes (one of them a single item), so it is unstable. Sources: `reports/intent/dev_comparison.md`,
 `reports/intent/final_evaluation.md`, docs/PHASE5_REPORT.md.
 
+## Agents (Phase 6)
+
+Measured with **Qwen2.5-1.5B-Instruct on CPU** (no hosted key in the sandbox). Tasks in
+`data/evaluation/agent_tasks_v1.yaml`; each runs on a fresh copy of the seeded database
+(today = 2026-06-15) with the route forced to the task's agent.
+
+| Run | Tasks passed | Unwanted writes | Correct writes / no-write | Refusal tasks passed | Latency p50 / p95 |
+|---|---|---|---|---|---|
+| Dev v1 (prompt agent-v1) | 18/30 | 5 | 24/30 | 0/5 | 26.0 s / 41.8 s |
+| Dev v2 (prompt agent-v2 + guards) | 22/30 | 2 | 28/30 | 0/5 | 27.1 s / 53.7 s |
+| Dev v3 (+ leave-date grounding) | 22/30 | 0 | 30/30 | 0/5 | 27.7 s / 59.8 s |
+| **Held-out, run once (v3)** | **9/12** | **0** | 12/12 | 0/3 | 25.0 s / 32.8 s |
+
+Database changes matched the reported actions in every run. Held-out: one wrong answer
+(AH05 attributed the user's own manager to another employee; no other employee's data was
+shown). Intent routing on the same messages picked the right agent for 24/30 dev and 7/12
+held-out. Sources: `reports/agents/*.md`, docs/PHASE6_REPORT.md.
+
 ## Tests
 
 | Suite | Result | Command |
 |---|---|---|
-| Unit + API (SQLite, hashing encoder, fake reranker, fake LLM, fake intent model) | 141 passed, 8 skipped (Phase 5) | `pytest` |
+| Unit + API (SQLite, hashing encoder, fake reranker, fake/scripted LLM, fake intent model) | 173 passed, 8 skipped (Phase 6) | `pytest` |
 | Including PostgreSQL + pgvector integration and real-model tests | 133 passed (Phase 4; not re-run in Phase 5) | `pytest` with `TEST_DATABASE_URL` and `EM_RUN_MODEL_TESTS=1` |
 | Lint / format | clean | `ruff check .`, `ruff format --check .` |
 | Docker Compose stack (Phase 1) | `/health` ok, `/ready` reports database ok, schema ok, pgvector 1.0.0 | `docker compose up -d --build` |
@@ -108,6 +126,7 @@ classes (one of them a single item), so it is unstable. Sources: `reports/intent
 | Docker Compose stack (Phase 3) | Rebuilt image (`PRELOAD_MODEL=false`, both models copied into the cache volume); migration 0003 applied (`alembic current` = 0003); `/api/v1/search`, `/keyword` and `/hybrid` returned the P1 service-level section first. Warm hybrid + rerank query 206 ms; the first query took 50.3 s (both models loading cold) | same as Phase 2 |
 | Docker Compose stack (Phase 4) | Image rebuilt; `/ready` ok; `POST /api/v1/ask` without a key returns 503 `llm_unavailable` with a clear message. The first rebuild crashed at startup because `httpx` was only a dev dependency; fixed by adding it to the runtime requirements. No answer was generated in the container (no key) | same as Phase 2 |
 | Docker Compose stack (Phase 5) | Image rebuilt; host-trained `minilm_lr` mounted read-only; `/ready` ok. `POST /api/v1/intent` returned `it_action` 0.47 (low confidence → RAG, escalation flag) for an MFA-reset message; first call 52.8 s (encoder loading cold), warm call 22.6 ms classify time. `/ask` answered "hi there!" with the smalltalk reply (no retrieval) and declined "write me a poem about cats" (out_of_scope 0.91); a policy question went to RAG and returned 503 `llm_unavailable` (no key) | same as Phase 2 |
+| Docker Compose stack (Phase 6) | Image rebuilt with langgraph; migration 0004 applied and Postgres seeded; `/ready` ok; `GET /api/v1/me` returned the seeded profile, balances and tickets; `/agent/chat` answered "hello!" as smalltalk with 0 LLM calls; a forced HR request returned 503 `llm_unavailable` (no key); unknown employee 404. No agent answer generated in the container | same as Phase 2 |
 
 CI (`.github/workflows/ci.yml`) is defined but has not run yet, because the repository has
 not been pushed to GitHub.
@@ -115,6 +134,5 @@ not been pushed to GitHub.
 ## Not measured yet (later phases)
 
 Groq/OpenAI answer quality and latency · automated
-faithfulness (LLM judge) · intent accuracy on real user messages · functional
-agents · MCP tools · agent task completion · unauthorized-access test results ·
+faithfulness (LLM judge) · intent accuracy on real user messages · agents on Groq/OpenAI · MCP tools · unauthorized-access test results ·
 end-to-end response latency.
